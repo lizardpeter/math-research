@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can one plane withstand outliers in more than one location without an expensive build? Check new distributions and both kinds of adversarial input. [Research log](reports/2026-12-30.md)
+**Next decision.** Can idle GPU lanes share sparse fallback work cheaply? Compare local redistribution, global queues and ordinary branching with all synchronization and output ordering charged. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -27,7 +27,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Generate change flags and coverage from moving rectangles](experiments/geometry/weighted-motion/). Charge for invalidation and test overlapping blockers and unequal tap weights.
 - [ ] Include binning from an unassigned scene and arbitrary blocker layers. Check the invalidation of a changing base as well as coverage.
 - [x] [Compare min/max, three planes and their intersection](experiments/geometry/paired-bounds/). Measure total time and account for storage and logical reads with and without packing.
-- [ ] Fit a plane that tolerates outliers at arbitrary locations. Include the fit cost and test on new distributions.
+- [x] [Test robust fits and the first receiver](experiments/geometry/receiver-plane/) on new outlier distributions, changing slopes and abrupt jumps. Charge for construction.
+- [ ] Produce the first direct answer during the build. Measure the cost of tracking a changed receiver direction and rebuilding.
 - [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
 
@@ -107,3 +108,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [24 · Choose one motion or several online](experiments/linear-algebra/piecewise-motion/) with an exact chain solver, equal probe budgets and a follow-up on new masks and changing motion.
 - [x] [25 · Project two moving blockers](experiments/geometry/weighted-motion/) and prove weighted sums including exact overlap, cold start, key invalidation and synchronization.
 - [x] [26 · Compare two depth bounds](experiments/geometry/paired-bounds/) with two storage widths, three plane fits and matched grouped and shuffled cases.
+- [x] [27 · Anchor a plane to the first receiver](experiments/geometry/receiver-plane/) and compare robust estimates and exact residual bounds on fresh outliers, drift and abrupt changes.

@@ -30,6 +30,7 @@ def verify_records():
         "geometry/masked-depth/bench.py",
         "geometry/motion-expiry/bench.py",
         "geometry/paired-bounds/bench.py",
+        "geometry/receiver-plane/bench.py",
         "geometry/weighted-motion/bench.py",
         "hardware/layout-search/bench.py",
         "hardware/layout-search/offset.py",
