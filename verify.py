@@ -15,6 +15,7 @@ CHECKS = [
     ROOT / "approximation" / "panel-algebra" / "fit.py",
     ROOT / "linear-algebra" / "moving-shadow" / "rank_check.py",
     ROOT / "geometry" / "depth-bounds" / "depth_check.py",
+    ROOT / "geometry" / "weighted-motion" / "enumerate_rects.py",
 ]
 
 
@@ -28,6 +29,7 @@ def verify_records():
         "approximation/panel-algebra/bench.py",
         "geometry/masked-depth/bench.py",
         "geometry/motion-expiry/bench.py",
+        "geometry/weighted-motion/bench.py",
         "hardware/layout-search/bench.py",
         "hardware/layout-search/offset.py",
         "hardware/shadow-packets/bench.py",

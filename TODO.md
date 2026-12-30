@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does a proof still pay when moving geometry must generate its own coverage masks? Include overlapping blockers, unequal sample weights and setup against a direct control. [Research log](reports/2026-12-30.md)
+**Next decision.** Do two conservative bounds justify their storage and reads? Compare extrema, fitted planes and their intersection, including corner outliers. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -24,7 +24,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [ ] Add irregular fallback, both original working sets and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
 - [x] [Update moving and disappearing occluders](experiments/hardware/shadow-updates/) at 0%, 1%, 5%, 25%, 50% and 100%, plus a fine sweep at high change. Detect state transitions on the GPU from exact flags.
 - [x] [Test query-only depth with changing subsets of taps](experiments/geometry/masked-depth/). Count passing taps with a split proof and compare against direct reconstruction.
-- [ ] Generate conservative change flags and coverage masks from moving geometry. Charge for invalidation and test overlapping blockers and unequal tap weights.
+- [x] [Generate change flags and coverage from moving rectangles](experiments/geometry/weighted-motion/). Charge for invalidation and test overlapping blockers and unequal tap weights.
+- [ ] Include binning from an unassigned scene and arbitrary blocker layers. Check the invalidation of a changing base as well as coverage.
 - [ ] Compare min/max alone, plane bounds alone and their intersection. Include the storage and bandwidth cost of carrying both summaries.
 - [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
@@ -103,3 +104,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [22 · Recheck sharing against the faster shader](experiments/rendering/repriced-shading/) with identical geometry gates, looped and unrolled endpoint controls and same-run direct comparisons.
 - [x] [23 · Track missing samples without future evidence](experiments/linear-algebra/online-shadows/) and spend eight direct checks per frame on uncertain positions or potential light leaks.
 - [x] [24 · Choose one motion or several online](experiments/linear-algebra/piecewise-motion/) with an exact chain solver, equal probe budgets and a follow-up on new masks and changing motion.
+- [x] [25 · Project two moving blockers](experiments/geometry/weighted-motion/) and prove weighted sums including exact overlap, cold start, key invalidation and synchronization.

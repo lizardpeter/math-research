@@ -34,6 +34,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Sharing after simplifying the shader](experiments/rendering/repriced-shading/) | Same-run factorial comparison of direct, corner and directional shading | A 23.62% corner-sharing win on isolated spikes became a 1.54% loss. Perfect per-profile choice could save another 3.31% on average. |
 | [Where to check a moving shadow](experiments/linear-algebra/online-shadows/) | Causal motion estimates, online rank two, disagreement and direct probes | With eight probes, prioritizing disagreement cut hidden errors from 6.75% to 1.97% on crossing shadows. A completely hidden arrival still defeated the predictor. |
 | [How many motions to remember](experiments/linear-algebra/piecewise-motion/) | Piecewise translation, exact chain costs, global ambiguity and delayed model changes | Two independent shifts cut crossing errors from 1.97% to 0.87% but doubled errors on rigid slats. A short memory helped retain competing motions through gaps. |
+| [Weighted coverage from moving geometry](experiments/geometry/weighted-motion/) | Orthographic projection, overlapping rectangles, bit planes, prefix sums and invalidation | Projection and exact overlap still saved 33.38% on the fast ramp over eight batches. Caching coverage lost even when every key repeated. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
