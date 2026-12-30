@@ -39,6 +39,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [A plane aligned to the receiver](experiments/geometry/receiver-plane/) | Robust slopes, residual selection, least squares and a first-query anchor | Equal slopes guarantee every uniform decision. Five random spikes cost 74.98% less over eight batches, while a slope jump cost 18.90% more than direct. |
 | [Sharing fallback within GPU subgroups](experiments/hardware/gpu-fallback/) | Ballots, local shuffles, three queue widths, indirect dispatch and a hybrid | One unresolved query per subgroup took 31.79% less than the earlier tuned shader. The hybrid saved 5.48% on average over twelve fresh inputs. Whole groups lost. |
 | [Refreshing a proof during fallback](experiments/geometry/refresh-on-fallback/) | Direct first result, residual updates, threshold and uniform-only policies | A single direction change favored updating, saving 63.31% against direct. Alternating directions made the same policy 14.12% slower than direct. |
+| [Isolating motion outliers](experiments/geometry/motion-outliers/) | AVX2 exception scans, staggered local grids, dynamically updated bounding volume trees | Four fast objects out of 640 took 66.41% less time than the best earlier control. All fast lost 19.76%. Staggered refresh reduced typical late peaks but raised total time. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

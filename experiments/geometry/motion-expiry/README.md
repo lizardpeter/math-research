@@ -4,7 +4,7 @@
 
 The result depends on the motion. With fast independent objects, rebuilding every two ticks took **2,655.7 μs**. Holding the candidate list for 32 ticks took **38,667.5 μs**. Each list had to cover almost any future encounter.
 
-[Generator, kernels and reference](motion.cpp) · [Runner](bench.py) · [All timings](results/times.csv) · [Pair tests, contacts and list sizes](results/counts.csv)
+[Generator, kernels and reference](motion.hpp) · [Timing driver](motion.cpp) · [Runner](bench.py) · [All timings](results/times.csv) · [Pair tests, contacts and list sizes](results/counts.csv)
 
 ## What was timed
 

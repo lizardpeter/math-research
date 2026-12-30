@@ -29,6 +29,7 @@ def verify_records():
         "approximation/panel-algebra/bench.py",
         "geometry/masked-depth/bench.py",
         "geometry/motion-expiry/bench.py",
+        "geometry/motion-outliers/bench.py",
         "geometry/paired-bounds/bench.py",
         "geometry/receiver-plane/bench.py",
         "geometry/refresh-on-fallback/bench.py",
