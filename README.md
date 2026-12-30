@@ -20,6 +20,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Reusing depth summaries across batches](experiments/hardware/shadow-reuse/) | Timed sequences, layout conversion, fused summary construction | On the scattered fixture, prepacked GPU depth paid off in two batches. Fusing conversion with summary construction gave a first tested win at four batches from interleaved data. |
 | [Reusing collision candidates](experiments/geometry/motion-expiry/) | Integer separation bounds, fixed and adaptive grids, AVX2 motion reduction | On a translated group, relative motion reduced time by 59% against the best fixed interval. Per-pair expiry created large spikes. |
 | [Reducing noise in partial shadows](experiments/rendering/panel-control/) | Control variates, stratification, interval proofs and exact integration | A good guessed edge halved RMS error. A reversed edge increased it. For simple projected masks the exact sweep was competitive. |
+| [Tracking moving shadows with gaps](experiments/linear-algebra/crossing-shadows/) | Equal-byte tests of quantized SVD, 2D Haar, runs, templates and estimated motion | With missing observations, fitting one moving template worked well on translating slats. It failed when blockers appeared. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
@@ -40,6 +41,8 @@ python verify.py --shaders --bin /path/to/sdk/bin
 ```
 
 The runner checks numerical assertions and reports the results. It leaves the recorded observations untouched. The individual experiment pages also explain how to run just one study. The [panel grid](experiments/rendering/panel-grid-gpu/), [moving shadows](experiments/rendering/visibility-reuse-gpu/), [CPU and GPU packet](experiments/hardware/shadow-packets/), [reuse](experiments/hardware/shadow-reuse/), [motion](experiments/geometry/motion-expiry/) and [area-light](experiments/rendering/panel-control/) benchmarks have opt-in hardware runners. Run `python bench.py` inside any of those folders to inspect the recorded measurements with Python alone.
+
+[Crossing shadows](experiments/linear-algebra/crossing-shadows/) includes an offline NumPy benchmark with equal byte budgets and extra observation masks.
 
 ## Adding a problem
 

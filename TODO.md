@@ -57,7 +57,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 ## Independent research tracks
 
 - [ ] **Adaptive shading.** Test continuous depth, colored emitters, normal detail and moving highlights. Measure the slowest phases alongside average time. Keep uncertain pixels on the reference path.
-- [ ] **Low-rank representations.** Track crossing shadow edges with unknown motion. Compare shifted bases, sparse wavelets and direct tracking at equal storage cost, including motion estimation.
+- [x] **Low-rank representations.** [Compare shifted SVD, wavelets, runs and learned templates](experiments/linear-algebra/crossing-shadows/) with missing observations and equal byte budgets.
+- [ ] Limit reconstruction to past samples. Test a confidence-based fallback for new blockers and compare false visibility on the worst frames.
 - [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
 - [ ] Compare staggered local updates with a dynamic tree. Add fast outliers and migrations across groups. Check peak time and every contact.
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
@@ -76,3 +77,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [8 · Time complete shadow query sequences](experiments/hardware/shadow-reuse/) including conversion, build, barriers and fallback.
 - [x] [9 · Check collision proofs over time](experiments/geometry/motion-expiry/) against an exhaustive oracle and a grid with multiple rebuild policies.
 - [x] [10 · Test analytic light controls](experiments/rendering/panel-control/) with independent seeds, biased-looking outliers rechecked, and a rectangle sweep.
+- [x] [11 · Recover moving binary signals](experiments/linear-algebra/crossing-shadows/) at equal storage budgets with unknown shifts and missing data.
