@@ -46,6 +46,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Two stored directions](experiments/geometry/slope-chords/) | Delayed replacement, weighted depth inequalities, lossless packing | An integer comparison cut eight batches from 1,755.1 to 589.8 μs on a fractional ridge. Independent slopes lost to direct. |
 | [Cost of rearranging the taps](experiments/hardware/shadow-stages/) | Stage timestamps, additional barriers, allocation measurements and full runs | Conversion plus a separate build first won at six batches. Fusion first won at four, retaining the same peak buffer allocation. |
 | [Where fallback lands](experiments/hardware/reuse-masks/) | Two working sets, AVX2 and GPU subgroups | At 12.5% random fallback, subgroup sharing saved 34.50% on 512 KiB and cost 13.63% extra on 32 MiB. |
+| [Searching 113 motion boundaries](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) | Causal reconstruction, variable gaps | Skipping equivalent cuts preserved every prediction. Shortening retention improved a 28-frame switch more than relocating the cut. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

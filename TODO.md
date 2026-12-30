@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does finding the motion boundary beat a fixed split when observations disappear? Vary both the missing interval and how long we retain the estimate. [Research log](reports/2026-12-30.md)
+**Next decision.** How much do overlapping depth texture footprints and bilinear comparisons change the payoff from exact visibility proofs? Compare integer fetches, explicit filtering and a hardware comparison sampler. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -71,7 +71,7 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] **Low-rank representations.** [Compare shifted SVD, wavelets, runs and learned templates](experiments/linear-algebra/crossing-shadows/) with missing observations and equal byte budgets.
 - [x] [Limit reconstruction to past samples and current observations](experiments/linear-algebra/online-shadows/). Compare false visibility, confidence corrections and worst frames.
 - [x] [Separate motion into independent regions](experiments/linear-algebra/piecewise-motion/) with a cost per boundary. Test retaining a second motion after evidence disappears.
-- [ ] Vary the length of gaps and search for where to split rather than always splitting at the midpoint. Include the search cost.
+- [x] [Search for the split and vary gap length](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) with matched fixed controls and the cost of searching.
 - [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
 - [x] [Compare staggered updates, a dynamic tree and AVX2 exception scans](experiments/geometry/motion-outliers/). Include migrations, jumps, exact contacts, startup and peak ticks.
 - [ ] Test an adaptive exception budget on larger populations, unequal extents and sudden changes in the fast group.
@@ -123,3 +123,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [34 · Combine two slope proofs](experiments/geometry/slope-chords/) using a division-free weight search, compact storage, integer rounding and a repeated-slope replacement control.
 - [x] [35 · Measure shadow setup stages](experiments/hardware/shadow-stages/) and live Vulkan buffer allocations. Fill the missing five-, six- and seven-batch comparisons.
 - [x] [36 · Vary fallback placement and frequency](experiments/hardware/reuse-masks/) with two working sets, unseen seeds and charged conversion.
+- [x] [37 · Test moving boundaries](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) over four gap lengths. Compare exact search, skipped cuts and shorter retention on fresh masks.

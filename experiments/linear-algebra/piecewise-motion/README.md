@@ -88,4 +88,4 @@ python -B gating.py --run fresh-gate
 
 A uses primary seed 6181 and masks 8327–8342. B uses 13771–13786. The chain tests enumerate all assignments on 150 short problems, checking the best path score, prior tie break and every near-optimal label. The five original controls must match the [earlier archive](../online-shadows/results/errors.csv) on every mask. The default reader checks primary predictions and prefixes. `--replay` checks all masks. The decision test replays all scores and independently checks the fixed split with the original estimator on the primary seed. Both studies check observed values, query counts and reconstructed values at all queried positions.
 
-**Next test.** Compare how long to retain a motion estimate with where to put the boundary. Charge for searching boundaries. Vary the unobserved interval independently of motion to see whether a long delay still helps.
+**Follow-up.** [Testing 113 motion boundaries](BOUNDARIES.md) separates the effect of how long to retain a motion estimate from where to put the split. It includes four gap lengths, paired fixed controls and the cost of searching.
