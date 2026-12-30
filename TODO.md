@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can two consumers share a filtered value without materializing the entire intermediate image? [Research log](reports/2026-12-30.md)
+**Next decision.** Can a cheap measurement of packet motion disable the expensive predictor when it would lose? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -65,8 +65,9 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Choosing compiled expressions from an equality search](experiments/hardware/curve-search/). Measure equality saturation candidates against a compiled arithmetic baseline.
 - [x] [When a matrix traversal should switch](experiments/engine/transpose-choice/). Select a traversal with a measured working-set crossover, including decision cost.
 - [x] [Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/). Reuse predictions inside a checked error budget and stress abrupt changes.
-- [ ] Fuse passes with a shared intermediate and measure the full pipeline.
-- [ ] Split a common workload across CPU and GPU with transfers and joining charged.
+- [x] [Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/). Fuse passes with a shared intermediate and measure the full pipeline.
+- [x] [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/). Split a common workload across CPU and GPU with transfers and joining charged.
+- [ ] Test a motion guard against scattered jumps and adversarial sampling in the bounded predictor.
 
 ## Other workloads to test
 
@@ -168,3 +169,5 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [61 · Choosing compiled expressions from an equality search](experiments/hardware/curve-search/). The selected expression saved 13.70% against the hand-factored shader on a new 32-step input. One step lost 2.21%.
 - [x] [62 · When a matrix traversal should switch](experiments/engine/transpose-choice/). The size rule saved 22.55% on 2048² but lost 13.51% on padded 1024². Padding changed the preferred traversal.
 - [x] [63 · Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/). First-order reuse saved 81.67% on slow motion. With jumps spread across packets it cost 72.71% extra.
+- [x] [64 · Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/). Sharing local rows beat two passes by 12.68% for 3×3. It lost 8.06% for 9×9.
+- [x] [65 · Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/). A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time.

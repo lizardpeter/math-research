@@ -65,3 +65,15 @@ A 64-byte increase in row pitch reversed the choice between plain AVX2 strips an
 First-order reuse with an explicit curvature bound reduced slow motion from 333.4 to 61.1 µs at an absolute budget of 1/1,024. Moving the same number of jumping samples from whole packets to one lane of every packet reversed a 64.65% win into a 72.71% loss. The packet distribution deserves a cheap guard.
 
 [Method, controls and data](../experiments/engine/bounded-prediction/)
+
+## 64 · Fusing box filters and detail reconstruction
+
+Combining the vertical pass with final reconstruction saved 13.25–18.78% against three dispatches. Sharing rows in one dispatch saved another 12.68% at radius one but lost 8.06% at radius four. Re-reading the full 9×9 neighborhood in one dispatch cost over three times the two-pass time.
+
+[Method, controls and data](../experiments/hardware/blur-fusion/)
+
+## 65 · Splitting one job across AVX2 and Vulkan
+
+A 25% CPU suffix overlapped with Vulkan saved 14.43% on ordered Grid at a small p95 penalty. Shuffling exactly the same work made that split 2.93× slower than GPU alone. Overlap itself saved 40.77% vs the matching serialized 6.25% split on shuffled input, but a much smaller 3.125% CPU suffix only saved 4.60% vs GPU alone. Short jobs favored CPU alone.
+
+[Method, controls and data](../experiments/hardware/heterogeneous-split/)

@@ -1,0 +1,6 @@
+pipeline,executable,statistic,value
+escape,0,"Register Count",14
+escape,0,"Binary Size",640
+escape,0,"Stack Size",1536
+escape,0,"Local Memory Size",68719476736
+escape,0,"Shared Memory Size",0

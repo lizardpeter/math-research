@@ -73,6 +73,8 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Choosing compiled expressions from an equality search](experiments/hardware/curve-search/) | Finite polynomial grammar, Vulkan timing and de Casteljau checks | The selected expression saved 13.70% against the hand-factored shader on a new 32-step input. One step lost 2.21%. |
 | [When a matrix traversal should switch](experiments/engine/transpose-choice/) | AVX2 transpose, cache blocking and padded row strides | The size rule saved 22.55% on 2048² but lost 13.51% on padded 1024². Padding changed the preferred traversal. |
 | [Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/) | AVX2, a second derivative bound, edits and discontinuous motion | First-order reuse saved 81.67% on slow motion. With jumps spread across packets it cost 72.71% extra. |
+| [Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/) | Multi-pass GPU filtering with shared rows, reloads and halos | Sharing local rows beat two passes by 12.68% for 3×3. It lost 8.06% for 9×9. |
+| [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/) | Fixed-point escape times including staging, concurrency and join | A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

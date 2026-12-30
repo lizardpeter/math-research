@@ -45,6 +45,8 @@ def verify_records():
         "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/lane-permutation/bench.py",
+        "hardware/heterogeneous-split/bench.py",
+        "hardware/blur-fusion/bench.py",
         "engine/bounded-prediction/bench.py",
         "engine/transpose-choice/bench.py",
         "hardware/curve-search/bench.py",
