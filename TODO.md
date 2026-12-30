@@ -116,7 +116,9 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [ ] [Fog with shadow textures](experiments/hardware/fog-runs/). Include the real cost of visibility and the unrolled fallback. Stress density clamps and multiple volumes.
 - [ ] [Smooth materials in motion](experiments/hardware/ggx-lobes/). Compare stable highlights before and after exposure on two GPU architectures. Include nearly opposed directions.
 
-- [ ] [Routing smooth and rough receivers](experiments/hardware/gloss-bounds/). Include the classification and reordering costs. Recheck HDR error, light-list length and changing exposure.
+- [ ] [Routing under changing exposure](experiments/hardware/gloss-routing/). Vary list length and bright outliers. Check HDR error after exposure, charge for existing mask traversal and test direct fallback for uniformly rough materials.
+- [ ] [Continuous soft shadows](experiments/hardware/shadow-intervals/). Include perspective depth conversion, per-tap receiver bias, continuous radii and varying tap counts. Compare the full summary cost with per-tile reuse.
+- [ ] [Repeat the compiled search](experiments/hardware/kernel-search/). On another architecture, vary light record size, mask creation cost and cache footprint. Check whether long lists still determine the result.
 - [ ] [Choosing a reconstruction method](experiments/hardware/differential-tiles/). Compare optimized direct evaluation with one or two field anchors using live geometry and visibility, including scheduling overhead.
 
 ## Completed experiments
@@ -195,3 +197,6 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [72 · Fog integration and early exits](experiments/hardware/fog-runs/). A subgroup decision saved 9.38% with interior shadows and 0.75% with interleaved dense rays.
 - [x] [73 · Bounding glossy contributions](experiments/hardware/gloss-bounds/). One central panel and seven off-axis panels saved 78.29% at 16 taps. Rough receivers lost 8.08%.
 - [x] [74 · Differential reconstruction in 3D](experiments/hardware/differential-tiles/). After optimizing direct evaluation, sharing saved 13.21% on a smooth wave but lost 41.67% on steps.
+- [x] [75 · Choosing a glossy shader inside a workgroup](experiments/hardware/gloss-routing/). Local grouping saved 60.58% on interleaved receivers. One bright outlier defeated the list test.
+- [x] [76 · Bounding the width of a soft shadow](experiments/hardware/shadow-intervals/). At one million queries the hybrid saved 31.16% at contact and lost 10.79% on random depth.
+- [x] [77 · Searching compiled lighting shaders](experiments/hardware/kernel-search/). Visiting set bits saved 14.34% over the same specialized arithmetic with a fixed light scan on the held-out set.

@@ -86,6 +86,9 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Fog integration and early exits](experiments/hardware/fog-runs/) | Optical depth bounds and summation by parts | A subgroup decision saved 9.38% with interior shadows and 0.75% with interleaved dense rays. |
 | [Bounding glossy contributions](experiments/hardware/gloss-bounds/) | Angular separation and a shared error budget | One central panel and seven off-axis panels saved 78.29% at 16 taps. Rough receivers lost 8.08%. |
 | [Differential reconstruction in 3D](experiments/hardware/differential-tiles/) | Analytical Jacobians, one or two tile heights and grid specialization | After optimizing direct evaluation, sharing saved 13.21% on a smooth wave but lost 41.67% on steps. |
+| [Choosing a glossy shader inside a workgroup](experiments/hardware/gloss-routing/) | Material grouping and a whole-list energy bound | Local grouping saved 60.58% on interleaved receivers. One bright outlier defeated the list test. |
+| [Bounding the width of a soft shadow](experiments/hardware/shadow-intervals/) | Depth intervals before blocker search and filtering | At one million queries the hybrid saved 31.16% at contact and lost 10.79% on random depth. |
+| [Searching compiled lighting shaders](experiments/hardware/kernel-search/) | 36 variants, three calibration cases and five held-out workloads | Visiting set bits saved 14.34% over the same specialized arithmetic with a fixed light scan on the held-out set. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

@@ -1,0 +1,51 @@
+pipeline,executable,statistic,value
+full,0,"Register Count",32
+full,0,"Binary Size",3392
+full,0,"Stack Size",0
+full,0,"Local Memory Size",68719476736
+full,0,"Shared Memory Size",0
+wide,0,"Register Count",32
+wide,0,"Binary Size",3648
+wide,0,"Stack Size",0
+wide,0,"Local Memory Size",68719476736
+wide,0,"Shared Memory Size",0
+tight,0,"Register Count",32
+tight,0,"Binary Size",4800
+tight,0,"Stack Size",0
+tight,0,"Local Memory Size",68719476736
+tight,0,"Shared Memory Size",0
+late,0,"Register Count",32
+late,0,"Binary Size",4160
+late,0,"Stack Size",0
+late,0,"Local Memory Size",68719476736
+late,0,"Shared Memory Size",0
+empty,0,"Register Count",32
+empty,0,"Binary Size",3520
+empty,0,"Stack Size",0
+empty,0,"Local Memory Size",68719476736
+empty,0,"Shared Memory Size",0
+near,0,"Register Count",32
+near,0,"Binary Size",4544
+near,0,"Stack Size",0
+near,0,"Local Memory Size",68719476736
+near,0,"Shared Memory Size",0
+pinned,0,"Register Count",32
+pinned,0,"Binary Size",3840
+pinned,0,"Stack Size",0
+pinned,0,"Local Memory Size",68719476736
+pinned,0,"Shared Memory Size",0
+hybrid,0,"Register Count",32
+hybrid,0,"Binary Size",4608
+hybrid,0,"Stack Size",0
+hybrid,0,"Local Memory Size",68719476736
+hybrid,0,"Shared Memory Size",0
+build,0,"Register Count",48
+build,0,"Binary Size",2496
+build,0,"Stack Size",0
+build,0,"Local Memory Size",68719476736
+build,0,"Shared Memory Size",0
+grow,0,"Register Count",30
+grow,0,"Binary Size",1536
+grow,0,"Stack Size",0
+grow,0,"Local Memory Size",68719476736
+grow,0,"Shared Memory Size",0
