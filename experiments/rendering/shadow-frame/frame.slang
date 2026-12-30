@@ -64,6 +64,9 @@ void screen(uint3 tid:SV_DispatchThreadID) {
     r.lo=int2(0);
     r.hi=int2(2047);
     int ref=24576+((3*uv.x+2*uv.y)>>4)-64;
+#ifdef TERRACES
+    ref-=terrace(uv>>4,int(cfg.phase>>3));
+#endif
     r.z=float(ref)*(1.0/65536);
     uint result=0;
     uint route=2;

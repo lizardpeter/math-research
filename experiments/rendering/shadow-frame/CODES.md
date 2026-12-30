@@ -78,4 +78,4 @@ The [original protocol](README.md#checks-and-reproduction) applies. The 36 modul
 
 The stage timer labeled `raster` covers the producer, including the entire render pass for attachment paths. The `transfer` timer covers a copy only for Copy. For storage buffers it covers the handoff barrier. For the attachment it measures adjacent timestamps after the render pass. Component medians come from a separate profile run. Do not add them to reconstruct a different whole-frame trial.
 
-**Next test.** For several known receiver heights, form the union of their possible integer thresholds and store the number of thresholds below each caster height. A comparison can then use ranks. This could preserve exact answers in a byte even when the physical depth span exceeds a byte. Its construction cost and behavior when the intervals overlap need a separate test.
+**Follow-up.** [Ranking several receiver levels](TERRACES.md) tests this idea with overlapping and separated intervals, moving occluders and a packed 16-bit control.

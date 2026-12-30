@@ -5,7 +5,7 @@ struct Config {uint phase;};
 [[vk::push_constant]] ConstantBuffer<Config> cfg;
 
 int ground(int2 p) {return 24576+3*p.x+2*p.y;}
-int heightAt(int2 p,int scene,int t) {
+int occluderAt(int2 p,int scene,int t) {
     int x=p.x+11*t+37*scene;
     int y=p.y-7*t+13*scene;
     if(scene==2 || scene==5) {
@@ -25,6 +25,12 @@ int heightAt(int2 p,int scene,int t) {
     int u=a-188,v=b-174;
     return (a<104 && b<198) || (u*u+v*v<52*52) ? 1536 : 0;
 }
+
+#ifdef TERRACES
+#include "levels.slang"
+#else
+int heightAt(int2 p,int scene,int t) {return occluderAt(p,scene,t);}
+#endif
 
 int2 camera(int2 pixelXY,int scene,int t) {
     int s=scene==4 ? 19-2*t : scene==5 ? 23 : scene==6 ? 10+2*t : scene==7 ? 21 : 15+scene;

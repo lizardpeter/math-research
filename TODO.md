@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a rank code keep exact comparisons for several receiver planes in one byte? Include moving casters, overlapping threshold intervals and the cost of generating the codes. [Research log](reports/2026-12-30.md)
+**Next decision.** Does packing fallback depths still pay once the GPU produces the summary and packed words? Compare common input, full costs, divergent overflow and repeat queries. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -137,3 +137,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [46 · Find the AVX2 accumulator spills](experiments/hardware/vector-pressure/) and compare repeated scans, full histograms and lookup tables.
 - [x] [47 · Compare whole GPU shadow frames](experiments/rendering/shadow-frame/) on unseen paths with every output checked and production included.
 - [x] [48 · Remove the D32 transfer and test certified visibility words](experiments/rendering/shadow-frame/CODES.md) with an exact byte fallback on all eight camera paths.
+- [x] [49 · Test several terraces in one map](experiments/rendering/shadow-frame/TERRACES.md) with exact rank codes across overlapping and separated intervals.

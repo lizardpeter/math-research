@@ -58,6 +58,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [AVX2 register pressure](experiments/hardware/vector-pressure/) | Twelve simultaneous depth thresholds against a single 24-way pass and histograms | Two passes saved 7.97% and 7.95% over one on a million depths. Eleven accumulator spills appeared in the one-pass loop. |
 | [Complete dynamic shadow frames](experiments/rendering/shadow-frame/) | GPU production, D32 transfer, filtering, proofs and final pixel color | A fused proof lost 4.11% to the selected direct filter over five held-out cameras. The shared transfer took about 1 ms. |
 | [One-bit shadows with a byte fallback](experiments/rendering/shadow-frame/CODES.md) | A direct D32 attachment against packed representations of the same moving frames | Removing the transfer saved 64.73% here. Encoding only the needed comparisons saved another 19.54% against that stronger baseline. |
+| [Ranking several receiver levels](experiments/rendering/shadow-frame/TERRACES.md) | Packed threshold ranks, pairs of heights and a D32 attachment | Exact through six levels. Ranked bytes cost 27.86% more time than the fixed D32 baseline on five held-out paths. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

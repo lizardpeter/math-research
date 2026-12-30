@@ -8,6 +8,17 @@ constexpr int Z = 2048, S = 1024;
 constexpr U maxV = 49 * 256;
 const vector<string> paths{"court", "near", "grating", "turn", "zoom", "mesh", "lift", "drums"};
 
+#ifdef TERRACES
+const vector<vector<int>> levels{
+    {0,256,512}, {0,20,40}, {0,256,512,768,1024,1280}, {0,20,40,60,80,100},
+    {0,256,512}, {0,256,512,768,1024,1280}, {0,40,80,120,160,200}, {0,12,60,85,500,2000}};
+int elevation(int x,int y,int scene) {
+    const auto &table=levels[scene];
+    return table[(x/64+2*(y/64))%table.size()];
+}
+#else
+int elevation(int,int,int) {return 0;}
+#endif
 int floorDepth(int x, int y) { return 24576 + 3 * x + 2 * y; }
 int mapDepth(int x, int y, int scene, int t) {
     int i = x + 11 * t + 37 * scene, j = y - 7 * t + 13 * scene;
@@ -37,10 +48,10 @@ int mapDepth(int x, int y, int scene, int t) {
         if (((i & 255) < 104 && (j & 255) < 198) || a * a + b * b < 2704)
             h = 1536;
     }
-    return floorDepth(x, y) - h;
+    return floorDepth(x, y) - h - elevation(x,y,scene);
 }
 struct Projection {
-    int u, v;
+    int u, v, level;
     Projection(int x, int y, int scene, int t) {
         int magnify = 15 + scene, skew = 3 - scene;
         switch (scene) {
@@ -66,8 +77,9 @@ struct Projection {
             (y - 512) * skew;
         v = S * 16 + (2 * t - 7) * (11 * scene - 37) + 199 - 67 * scene - (x - 512) * skew +
             (y - 512) * magnify;
+        level=elevation(u/16,v/16,scene);
     }
-    int threshold() const { return (24576 * 16 + 3 * u + 2 * v) / 16 - 64; }
+    int threshold() const { return (24576 * 16 + 3 * u + 2 * v) / 16 - 64 - level; }
     U color(int numerator) const {
         int s = ((u + v) / 64) % 16;
         bool alt = ((u / 512) ^ (v / 512)) % 2 != 0;

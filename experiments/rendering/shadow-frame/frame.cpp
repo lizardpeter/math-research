@@ -2,6 +2,9 @@
 #include <tuple>
 #include <memory>
 #include "attachment.hpp"
+#ifdef TERRACES
+#include "ranks.hpp"
+#endif
 
 struct Path {
     string name;
@@ -146,6 +149,10 @@ struct Renderer : Atlas {
         for (const auto &m : menu) {
             if (!seen[m.source]) {
                 measure(m, scene, t, false, false, 0);
+#ifdef TERRACES
+                if(m.source>=5) checkRanks(ref,scene,m.source,static_cast<const U*>(ptr));
+                else
+#endif
                 checkData(ref, scene, t, m.source, static_cast<const U *>(ptr));
                 seen[m.source] = true;
             }
@@ -183,7 +190,11 @@ struct Renderer : Atlas {
              << ref.ties << "," << ref.solved[1] << "," << ref.solved[2] << "," << ref.centerError
              << "," << ref.changed << "," << menu.size() * total << ",0,0";
         if (attachment)
+#ifdef TERRACES
+            cout<<","<<thresholdsFor(scene).size()<<","<<wrongSeven(ref,scene,t);
+#else
             cout << "," << certified(scene, t) << "," << wrongBinary(ref, scene, t);
+#endif
         cout << "\n";
         previous.swap(ref.rgba);
     }
@@ -221,7 +232,11 @@ int main(int argc, char **argv) try {
             << "path,phase,visibility_sum,partial,ties,box_solved,wide_solved,wrong_center,changed,"
                "pixel_checks,rgba_errors,visibility_errors";
         if (codes)
+#ifdef TERRACES
+            cout<<",thresholds,wrong_seven";
+#else
             cout << ",certified,wrong_binary";
+#endif
         cout << "\n";
         for (int s = 0; s < int(paths.size()); s++) {
             vector<U> previous;
