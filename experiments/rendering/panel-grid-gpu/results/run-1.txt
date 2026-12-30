@@ -1,0 +1,18 @@
+NVIDIA GeForce GTX 970 timestamp period 1 ns
+lights 1 distance 2.5 step 1 base direct fallback 0 p10_ms 0.399968 median_ms 0.400288 p90_ms 0.400544 max_vs_full 0 max_vs_f64_sample 8.36966e-08
+lights 1 distance 2.5 step 1 cubic direct fallback 0 p10_ms 0.341696 median_ms 0.341952 p90_ms 0.342208 max_vs_full 7.82311e-08 max_vs_f64_sample 3.53009e-08
+lights 1 distance 2.5 step 4 base variable fallback 0 p10_ms 0.436416 median_ms 0.436896 p90_ms 0.437184 max_vs_full 1.38208e-06 max_vs_f64_sample 1.33828e-06
+lights 1 distance 2.5 step 4 base fixed fallback 0 p10_ms 0.395872 median_ms 0.396352 p90_ms 0.396896 max_vs_full 1.38208e-06 max_vs_f64_sample 1.33828e-06
+lights 1 distance 2.5 step 4 cubic variable fallback 0 p10_ms 0.43248 median_ms 0.432928 p90_ms 0.433248 max_vs_full 1.40816e-06 max_vs_f64_sample 1.36063e-06
+lights 1 distance 2.5 step 4 cubic fixed fallback 0 p10_ms 0.391584 median_ms 0.39216 p90_ms 0.392544 max_vs_full 1.40816e-06 max_vs_f64_sample 1.36063e-06
+lights 8 distance 2.5 step 1 base direct fallback 0 p10_ms 2.02038 median_ms 2.23581 p90_ms 2.46342 max_vs_full 0 max_vs_f64_sample 2.84874e-07
+lights 8 distance 2.5 step 1 cubic direct fallback 0 p10_ms 1.62806 median_ms 1.80269 p90_ms 1.9881 max_vs_full 2.98023e-07 max_vs_f64_sample 1.04422e-07
+lights 8 distance 2.5 step 4 base variable fallback 0 p10_ms 0.497952 median_ms 0.5448 p90_ms 0.597216 max_vs_full 1.43051e-06 max_vs_f64_sample 1.17636e-06
+lights 8 distance 2.5 step 4 base fixed fallback 0 p10_ms 0.473984 median_ms 0.513504 p90_ms 0.556416 max_vs_full 1.43051e-06 max_vs_f64_sample 1.17636e-06
+lights 8 distance 2.5 step 4 cubic variable fallback 0 p10_ms 0.470112 median_ms 0.514496 p90_ms 0.563584 max_vs_full 1.59442e-06 max_vs_f64_sample 1.34027e-06
+lights 8 distance 2.5 step 4 cubic fixed fallback 0 p10_ms 0.446112 median_ms 0.482816 p90_ms 0.522784 max_vs_full 1.59442e-06 max_vs_f64_sample 1.34027e-06
+lights 8 distance 1 step 1 base direct fallback 0 p10_ms 2.00406 median_ms 2.04605 p90_ms 2.10886 max_vs_full 0 max_vs_f64_sample 4.37045e-07
+lights 8 distance 1 step 4 base variable fallback 0.539427 p10_ms 1.4831 median_ms 1.51437 p90_ms 1.55949 max_vs_full 8.68738e-06 max_vs_f64_sample 8.40595e-06
+lights 8 distance 1 step 4 base fixed fallback 0.539427 p10_ms 1.4033 median_ms 1.43494 p90_ms 1.47482 max_vs_full 8.68738e-06 max_vs_f64_sample 8.40595e-06
+lights 8 distance 1 step 2 base variable fallback 0 p10_ms 0.976832 median_ms 0.994432 p90_ms 1.0199 max_vs_full 6.76513e-06 max_vs_f64_sample 6.28829e-06
+lights 8 distance 1 step 2 base fixed fallback 0 p10_ms 0.935616 median_ms 0.952352 p90_ms 0.975808 max_vs_full 6.76513e-06 max_vs_f64_sample 6.28829e-06
