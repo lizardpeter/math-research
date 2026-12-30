@@ -25,7 +25,7 @@ Each time is in microseconds for 524,288 pixels on a GTX 970. Both methods were 
 - **The mean can hide a bad transition.** The eight-light wipe won on average in five out of five launches. Its pooled p95 rose from 275.232 to 349.920 μs. For smooth curvature the p95 fell from 276.672 to 170.048 μs. The five smooth launch means ranged from 267.288 to 283.396 μs direct and 160.728 to 170.144 μs with reuse.
 - **Unroll decisions changed with evaluation frequency.** At eight lights unrolling saved 38.456 μs direct on smooth curvature and cost 15.904 μs with reuse. [Compiler-reported register counts](results/stats.csv) went from 38 to 48 direct and 48 to 56 shared. The data establish a timing change, without isolating register pressure as its cause.
 
-[One-light trials](results/time1.csv) · [Eight-light trials](results/time8.csv) · [Quality and decisions](results/check.csv) · [Runner](bench.py)
+[One-light trials](results/time1.csv) · [Eight-light trials](results/time8.csv) · [Quality and decisions](results/check.csv) · [Runner](bench.py) · [GPU benchmark](curved.cpp)
 
 ## Accuracy
 
@@ -49,7 +49,7 @@ Here $c_j$ is the nonnegative radiance of light $j$ in that channel. Projecting 
 ## Making the geometric decision reproducible
 
 - The [GPU test](curved.slang) uses an orthographic 1024×512 surface, pixel pitch $1/256$, with height $h/65536$ for integer $0\le h<65536$. The error contract concerns these stored positions. Sine waves move through eight phases. Other fixtures add ripples, alternating steps, a moving set of spikes at one pixel in 64, or a wipe from smooth to stepped.
-- The [generator and reference](curved.cpp) supply the same packed normal and scalar reflectance to all variants. Each surface record occupies eight bytes. We vary two normal components per pixel over $[-0.18,0.18]$ before normalizing with a positive unit third component. Every emitter corner is above the local horizon because $2.5-0.18(4+1.825)>0$. There is no occlusion or clipping. The additional highlight is a moving normalized half-vector surrogate with a 256th-power lobe. Its evaluation, the material and the final normal projection stay at full resolution.
+- The [generator and reference](surface.hpp) supply the same packed normal and scalar reflectance to all variants. Each surface record occupies eight bytes. We vary two normal components per pixel over $[-0.18,0.18]$ before normalizing with a positive unit third component. Every emitter corner is above the local horizon because $2.5-0.18(4+1.825)>0$. There is no occlusion or clipping. The additional highlight is a moving normalized half-vector surrogate with a 256th-power lobe. Its evaluation, the material and the final normal projection stay at full resolution.
 - All rectangles have area 0.4 and separation at least 2.5 over the entire interpolation segment. The smallest adjacent ray cosine exceeds 0.875 since normalized directions along a unit edge differ in norm by at most $1/2.5$. All variants use the [same cubic](../../approximation/polygon-edge/). The maximum sum of channel radiances is one or 4.75. Round the coefficients **up** to $L=1/16$ for one light or $1/4$ for eight, and $Q=5L/8$.
 - Write $a_i=9w_i$, $u_i=h_i-h$, and $x,y\in\{0,1,2,3\}$ for the local pixel coordinates. Define $R=|\sum_i a_i u_i|$ and $S=\sum_i a_i u_i^2+9(65536)[x(3-x)+y(3-y)]$. The horizontal contribution follows by computing the second moment of a two-point distribution on 0 and 3. Use direct evaluation unless
 

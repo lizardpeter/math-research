@@ -26,6 +26,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Updating moving and disappearing shadows](experiments/hardware/shadow-updates/) | GPU change detection, partial summary updates and fused queries | With half the map changing, the fused proof saved 9–13% on the ramp fixture. Rough depth always favored direct filtering. |
 | [Proving partial shadow counts](experiments/geometry/masked-depth/) | Static plane bounds, moving coverage classes and population counts | A moving diagonal needed no fallback for 87.5% of ramp queries. Splitting the classes saved 53.1% over eight batches including setup. A single use lost. |
 | [Sharing colored lights on curved surfaces](experiments/rendering/curved-reuse/) | Integer height residual, bilinear moments, full-rate materials and GPU unrolling | Eight lights cost 39.88% less on a smooth surface and 35.18% more on ripples. Highlight values matched direct shading. |
+| [Choosing the direction of lighting reuse](experiments/rendering/directional-reuse/) | Two-point interpolation, curvature estimates and height-dependent bounds | Choosing an axis cut mean shading time by 18.30% on a wave that switched direction. Crossed waves cost 33.17% more. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

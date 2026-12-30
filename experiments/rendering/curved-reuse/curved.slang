@@ -88,6 +88,13 @@ bool eligible(int4 z, int h, int2 ij) {
     int4 safe=clamp(dz,-2048,2048);
     int spread=sum4(safe*safe*w)+9*xy;
     int limit=LIGHTS==1 ? 148434069 : 37108517;
+    // Optional tighter coefficient for the eight-panel directional experiment.
+#ifndef TIGHT
+#define TIGHT 0
+#endif
+#if TIGHT && LIGHTS == 8
+    if(h<=49152 && all(z<=49152)) limit=74217034;
+#endif
     return all(safe==dz) && residual<=284 && 524288*min(284,residual)+5*spread<=limit;
 }
 
