@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can the physical order of depths alone reverse a loss? Keep the same pipeline, logical inputs, active shader lanes and output order. Compare with the earlier direct and packed controls. [Research log](reports/2026-12-30.md)
+**Next decision.** Can a producer choose the depth order from previous fallback patterns and still win after all writes, changes and synchronization? Compare against a fixed four-word layout on unseen sequences. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -51,6 +51,9 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions. [Blocked by a single available Vulkan adapter](experiments/hardware/vector-pressure/#hardware-evidence-and-blockers).
 - [x] [Search algebraic rewrites, common subexpressions and minimax fits](experiments/approximation/panel-algebra/). Check compiled numerical error, register counts and actual GPU latency.
 - [x] [Repeat the computation-frequency comparison](experiments/rendering/repriced-shading/) using the faster arithmetic in direct and adaptive shaders.
+
+- [ ] Measure a producer that writes the selected [slot order](experiments/hardware/lane-permutation/) directly. Test abrupt reversals, random masks and the cost of stale predictions.
+- [ ] Test the [ready receiver schedules](experiments/hardware/residual-sequences/BATCHES.md) with actual arrival order, sparse tile matches, staging, scatter and a latency limit.
 
 ## Other workloads to test
 
@@ -141,3 +144,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [50 · Include production of the residual maps](experiments/hardware/residual-sequences/) and compare with direct groups of two or four ready receivers.
 - [x] [51 · Partition simultaneous receivers](experiments/hardware/residual-sequences/BATCHES.md) with register groups, repeated tile reads and held-out timing checks.
 - [x] [52 · Duplicate borders for several receiver levels](experiments/rendering/shadow-frame/BORDERS.md) and measure production, exact seams and whole-frame cost.
+- [x] [53 · Isolate storage order with one compiled pipeline](experiments/hardware/lane-permutation/) for each of two load widths and measure reversals across fallback masks.

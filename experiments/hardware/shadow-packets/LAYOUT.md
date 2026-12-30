@@ -4,6 +4,8 @@
 
 This is a worked example from the [CPU and GPU shadow study](README.md). The test uses a 32 MiB storage buffer and 131,072 independent 8×8 integer depth queries. Every method returned the same count of lit samples as the scalar reference. These measurements apply to this synthetic filter. A complete renderer also has to produce the data, keep it current and handle variable shadow footprints.
 
+**Controlled follow-up.** [Move the depths with the pipeline held fixed](../lane-permutation/). The same scalar proof went from 219.984 to 107.840 μs on Scattered and from 108.000 to 219.408 μs on Burst. The follow-up also checks the four-word version.
+
 ## One group of 32 queries
 
 Each query asks how many of its 64 depth samples pass a comparison against a sloping receiver. A [conservative bound](../../geometry/depth-bounds/) can sometimes answer **all 64** or **none** using four summary words. An uncertain query must run the full filter. The proof itself costs time for every query.
