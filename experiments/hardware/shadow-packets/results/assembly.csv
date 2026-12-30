@@ -1,0 +1,11 @@
+function,packed_compare_instructions,lines_with_ymm
+"packetKernel<2,0>",11,63
+"packetKernel<1,0>",11,55
+"packetKernel<0,0>",8,30
+"packetKernel<2,1>",11,67
+"rowKernel<1,1>",8,29
+"rowKernel<1,0>",8,29
+"rowKernel<0,0>",0,0
+build8<0>,0,27
+build8<1>,0,69
+buildRows,0,63

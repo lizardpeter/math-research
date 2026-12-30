@@ -1,0 +1,11 @@
+scene,tiles,layout,queries,minmax_proven,plane_proven,all_proven_packets8,subgroup_size,lanes_in_all_proven_subgroups,lanes_in_mixed_subgroups
+flat,2048,grouped,131072,114688,114688,14336,32,114688,0
+flat,2048,scattered,131072,114688,114688,0,32,0,131072
+flat,131072,grouped,131072,114688,114688,14336,32,114688,0
+flat,131072,scattered,131072,114688,114688,0,32,0,131072
+ramp,2048,grouped,131072,0,114688,14336,32,114688,0
+ramp,2048,scattered,131072,0,114688,0,32,0,131072
+ramp,131072,grouped,131072,0,114688,14336,32,114688,0
+ramp,131072,scattered,131072,0,114688,0,32,0,131072
+rough,2048,mixed,131072,0,0,0,32,0,0
+rough,131072,mixed,131072,0,0,0,32,0,0
