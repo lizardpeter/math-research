@@ -43,6 +43,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Projected triangle shadows](experiments/rendering/triangle-light/) | Boundary integration, clipping, alternating sums and localized control variates | Integrating exposed edges saved 38.13% over clipping three overlapping blockers. Disjoint shadows favored an alternating sum. |
 | [Changing the shader probe locations](experiments/scheduling/probe-cost/) | Fixed and seeded starting strips, a calibrated margin and pruning | Moving the probes cut an aligned failure by 27.53%. Removing a choice that could never win saved 2.004 μs per frame. |
 | [Reusing shader decisions](experiments/scheduling/probe-cost/HOLD.md) | Refresh indirect commands every one, two, four or eight frames | Moving the transition one frame turned a 5.48% saving into an 8.84% slowdown. |
+| [Two stored directions](experiments/geometry/slope-chords/) | Delayed replacement, weighted depth inequalities, lossless packing | An integer comparison cut eight batches from 1,755.1 to 589.8 μs on a fractional ridge. Independent slopes lost to direct. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

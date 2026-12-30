@@ -15,6 +15,7 @@ CHECKS = [
     ROOT / "approximation" / "panel-algebra" / "fit.py",
     ROOT / "linear-algebra" / "moving-shadow" / "rank_check.py",
     ROOT / "geometry" / "depth-bounds" / "depth_check.py",
+    ROOT / "geometry" / "slope-chords" / "envelope.py",
     ROOT / "geometry" / "weighted-motion" / "enumerate_rects.py",
 ]
 
@@ -33,6 +34,7 @@ def verify_records():
         "geometry/paired-bounds/bench.py",
         "geometry/receiver-plane/bench.py",
         "geometry/refresh-on-fallback/bench.py",
+        "geometry/slope-chords/bench.py",
         "geometry/weighted-motion/bench.py",
         "hardware/gpu-fallback/bench.py",
         "hardware/gpu-fallback/transfer.py",

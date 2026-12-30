@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a second receiver direction or waiting for repeat evidence avoid rebuilding a shadow proof on every change? Charge for all reads, writes and extra storage. [Research log](reports/2026-12-30.md)
+**Next decision.** How much of a reusable shadow query goes to conversion, building the proof, synchronization and filtering? Measure GPU buffer allocations and fill in the missing sequence lengths. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -29,7 +29,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Compare min/max, three planes and their intersection](experiments/geometry/paired-bounds/). Measure total time and account for storage and logical reads with and without packing.
 - [x] [Test robust fits and the first receiver](experiments/geometry/receiver-plane/) on new outlier distributions, changing slopes and abrupt jumps. Charge for construction.
 - [x] [Answer while building and update during fallback](experiments/geometry/refresh-on-fallback/). Charge for detection, writes, barriers and every later query.
-- [ ] Compare two stored receiver directions against a delay before replacing the first. Include storage, reads and phase changes.
+- [x] [Compare two stored directions and delayed replacement](experiments/geometry/slope-chords/). Charge reads and writes, test compact records, weighted bounds and integer thresholds.
 - [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
 
@@ -120,3 +120,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [31 · Integrate projected triangles](experiments/rendering/triangle-light/) including projection, textured lighting, overlapping blockers and sampling at measured time ceilings.
 - [x] [32 · Charge for sampling and switching](experiments/scheduling/probe-cost/) on identical moving surfaces, with faster lighting and a reduced two-method selector.
 - [x] [33 · Reuse an indirect command](experiments/scheduling/probe-cost/HOLD.md) for two, four or eight frames while preserving per-pixel geometry checks.
+- [x] [34 · Combine two slope proofs](experiments/geometry/slope-chords/) using a division-free weight search, compact storage, integer rounding and a repeated-slope replacement control.
