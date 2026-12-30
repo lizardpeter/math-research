@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** For sparse CPU fallback, should an AVX2 vector process eight separate queries or eight adjacent samples from one query? Measure both under the same layout, including the cost of choosing. [Research log](reports/2026-12-30.md)
+**Next decision.** Can algebraic simplification beat the direct panel shader without reducing spatial resolution? Time equivalent and approximate expressions separately and check the full compiled result. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -37,7 +37,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 
 - [x] [Compare one, two, four and eight consecutive samples](experiments/hardware/layout-search/) with independent load width, accumulation, unrolling and selected workgroup sizes. All normalized SPIR-V hashes differed. Native instruction identity remains unknown.
 - [x] [Shift just the depth descriptor](experiments/hardware/layout-search/#change-just-the-starting-offset) by 0, 16 and 32 bytes. Rotate buffer slots, check every answer and compare with an aligned-sector model.
-- [ ] Test CPU SIMD across queries, across samples and with a switch on the unresolved mask. Test GPU workgroup size, lane assignment and optional work compaction. Charge for queue construction and restoring order.
+- [x] [Test CPU SIMD across queries and samples](experiments/hardware/simd-fallback/) with two mask-based switches and an assembly audit.
+- [ ] Test GPU workgroup size, lane assignment and optional work compaction together. Charge for queue construction and restoring order.
 - [ ] Sweep alignment, padding, blocking, traversal order and precision. Keep exact integer variants separate from lossy compression and approximations with error budgets.
 - [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
 - [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
@@ -94,3 +95,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [17 · Choose the lower-curvature direction](experiments/rendering/directional-reuse/) and test tighter geometric coefficients against direct shading and four corners.
 - [x] [18 · Measure GPU decisions inside a sequence](experiments/scheduling/live-choice/) including probes, pipeline changes, synchronization and regional compaction on new paths.
 - [x] [19 · Stress the GPU selector](experiments/scheduling/live-choice/STRESS.md) near break-even and with easy strips placed precisely at or away from the probe locations.
+- [x] [20 · Reassign AVX2 lanes at fallback](experiments/hardware/simd-fallback/) and compare conversion, direct controls, mask density switches and two ways to construct the same vector.

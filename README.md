@@ -29,6 +29,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Choosing the direction of lighting reuse](experiments/rendering/directional-reuse/) | Two-point interpolation, curvature estimates and height-dependent bounds | Choosing an axis cut mean shading time by 18.30% on a wave that switched direction. Crossed waves cost 33.17% more. |
 | [Choosing shaders inside a live GPU sequence](experiments/scheduling/live-choice/) | Current geometry probes, indirect dispatch, region compaction and fixed controls | Whole-image selection saved 4.63% over direct across four new paths. Choosing the best fixed method per path in hindsight cut that advantage to 0.81%. |
 | [Stress-testing sampled shader choices](experiments/scheduling/live-choice/STRESS.md) | Near-tie workloads, controlled probe alignment and switch errors | Nine of 32 decisions near break-even missed the fastest shader. Putting the easy 1.56% of strips directly under the probes cost 41.84%. |
+| [Assigning AVX2 lanes during fallback](experiments/hardware/simd-fallback/) | Per-query gathers, contiguous sample vectors, lossless integer narrowing and mask counts | One unresolved lane per packet took 572.6 μs on rows and 2970.6 μs with gathers. Packing a large surface for a single use lost. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
