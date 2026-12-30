@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a graph of projected triangle overlaps choose the analytic solver for each group? Charge graph construction and test misleading bounding boxes. [Research log](reports/2026-12-30.md)
+**Next decision.** How much does restoring spatial locality save when many receivers share cells and other cells are empty? Charge for constructing bins on the GPU and returning answers to the caller. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -79,7 +79,7 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [ ] Test an adaptive exception budget on larger populations, unequal extents and sudden changes in the fast group.
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
 - [x] [Project triangle blockers and construct predictors](experiments/rendering/triangle-light/). Compare against three analytic methods under common time ceilings.
-- [ ] Group shadows by intersecting bounds and test different analytic solvers per component. Include graph cost and false overlaps.
+- [x] [Group shadows by intersecting bounds](experiments/rendering/shadow-groups/) and test different analytic solvers per component. Include graph cost and false overlaps.
 - [x] **Scheduling model.** [Replay fixed, greedy and optimized schedules](experiments/scheduling/phase-budget/) with an empirical error allowance, simulated change costs and a peak constraint.
 - [x] [Measure actual mixed-pipeline execution](experiments/scheduling/live-choice/), switching, synchronization and prediction costs on unseen paths. Compare sequence and worst phase.
 - [x] [Stress near-tie decisions and misaligned probes](experiments/scheduling/live-choice/STRESS.md). Compare the costs of misses and the worst phases.
@@ -128,3 +128,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [37 · Test moving boundaries](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) over four gap lengths. Compare exact search, skipped cuts and shorter retention on fresh masks.
 - [x] [38 · Test filters on D32 depth textures](experiments/hardware/depth-textures/) with overlapping footprints, three radii, atlas edges, slope bias, ties and depth limits.
 - [x] [39 · Test query order at two scales](experiments/hardware/texture-order/) with paid inverse placement, record movement, proof construction and restoring output order.
+- [x] [40 · Select analytic solvers per component](experiments/rendering/shadow-groups/) including graph construction, false overlaps, mixed scenes and tests for three-cycles.

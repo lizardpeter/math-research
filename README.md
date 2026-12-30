@@ -49,6 +49,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Searching 113 motion boundaries](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) | Causal reconstruction, variable gaps | Skipping equivalent cuts preserved every prediction. Shortening retention improved a 28-frame switch more than relocating the cut. |
 | [Depth images and comparison samplers](experiments/hardware/depth-textures/) | Overlapping footprints, exact weights, atlas clamps, min/max | Sixteen gathers saved 56.53% over 49 native samples. Reordering the same receivers made direct filtering 16.24 times slower. |
 | [Query order at two scales](experiments/hardware/texture-order/) | Controlled permutations, charged placement and result scatter | Keeping every group of 32 intact while shuffling group order caused a 4.44× slowdown at stride 32. An inverse index helped on a scrambled grid. |
+| [Grouping projected shadows](experiments/rendering/shadow-groups/) | Connected components, three-cycles and analytic solver selection | The absence of any three-cycle made a seven-triangle chain cheap. Testing that condition saved 35.95% over choosing by group size. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
