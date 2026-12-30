@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How well can fallback counts predict the value of reuse on unseen, irregular inputs? Test the two original working sets and change spatial distribution independently of the fallback fraction. [Research log](reports/2026-12-30.md)
+**Next decision.** Does finding the motion boundary beat a fixed split when observations disappear? Vary both the missing interval and how long we retain the estimate. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -21,7 +21,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 
 - [x] [Profile conversion, construction, barriers and queries](experiments/hardware/shadow-stages/) in separate GPU trials. Measure live buffer allocations and identify the limits of the barrier timings.
 - [x] Repeat on grouped, scattered and rough depth at 32 MiB.
-- [ ] Add irregular fallback, both original working sets and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
+- [x] [Vary the fraction and placement of unresolved queries](experiments/hardware/reuse-masks/) with both sizes, new seeds and complete CPU and GPU sequences.
 - [x] [Update moving and disappearing occluders](experiments/hardware/shadow-updates/) at 0%, 1%, 5%, 25%, 50% and 100%, plus a fine sweep at high change. Detect state transitions on the GPU from exact flags.
 - [x] [Test query-only depth with changing subsets of taps](experiments/geometry/masked-depth/). Count passing taps with a split proof and compare against direct reconstruction.
 - [x] [Generate change flags and coverage from moving rectangles](experiments/geometry/weighted-motion/). Charge for invalidation and test overlapping blockers and unequal tap weights.
@@ -122,3 +122,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [33 · Reuse an indirect command](experiments/scheduling/probe-cost/HOLD.md) for two, four or eight frames while preserving per-pixel geometry checks.
 - [x] [34 · Combine two slope proofs](experiments/geometry/slope-chords/) using a division-free weight search, compact storage, integer rounding and a repeated-slope replacement control.
 - [x] [35 · Measure shadow setup stages](experiments/hardware/shadow-stages/) and live Vulkan buffer allocations. Fill the missing five-, six- and seven-batch comparisons.
+- [x] [36 · Vary fallback placement and frequency](experiments/hardware/reuse-masks/) with two working sets, unseen seeds and charged conversion.

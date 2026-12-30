@@ -37,6 +37,7 @@ def verify_records():
         "geometry/slope-chords/bench.py",
         "geometry/weighted-motion/bench.py",
         "hardware/gpu-fallback/bench.py",
+        "hardware/reuse-masks/bench.py",
         "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/layout-search/offset.py",

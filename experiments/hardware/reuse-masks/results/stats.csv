@@ -1,0 +1,56 @@
+pipeline,executable,statistic,value
+full,0,"Register Count",40
+full,0,"Binary Size",7680
+full,0,"Stack Size",0
+full,0,"Local Memory Size",68719476736
+full,0,"Shared Memory Size",0
+widePlane,0,"Register Count",26
+widePlane,0,"Binary Size",1920
+widePlane,0,"Stack Size",0
+widePlane,0,"Local Memory Size",68719476736
+widePlane,0,"Shared Memory Size",0
+buildPlane,0,"Register Count",28
+buildPlane,0,"Binary Size",1984
+buildPlane,0,"Stack Size",0
+buildPlane,0,"Local Memory Size",68719476736
+buildPlane,0,"Shared Memory Size",0
+fullPlane,0,"Register Count",32
+fullPlane,0,"Binary Size",8512
+fullPlane,0,"Stack Size",0
+fullPlane,0,"Local Memory Size",68719476736
+fullPlane,0,"Shared Memory Size",0
+packBuild,0,"Register Count",32
+packBuild,0,"Binary Size",2112
+packBuild,0,"Stack Size",0
+packBuild,0,"Local Memory Size",68719476736
+packBuild,0,"Shared Memory Size",0
+wide,0,"Register Count",31
+wide,0,"Binary Size",1920
+wide,0,"Stack Size",0
+wide,0,"Local Memory Size",68719476736
+wide,0,"Shared Memory Size",0
+branch,0,"Register Count",32
+branch,0,"Binary Size",2496
+branch,0,"Stack Size",0
+branch,0,"Local Memory Size",68719476736
+branch,0,"Shared Memory Size",0
+hybrid,0,"Register Count",32
+hybrid,0,"Binary Size",5056
+hybrid,0,"Stack Size",0
+hybrid,0,"Local Memory Size",68719476736
+hybrid,0,"Shared Memory Size",0
+inspect,0,"Register Count",21
+inspect,0,"Binary Size",1088
+inspect,0,"Stack Size",0
+inspect,0,"Local Memory Size",68719476736
+inspect,0,"Shared Memory Size",0
+convert8,0,"Register Count",30
+convert8,0,"Binary Size",2176
+convert8,0,"Stack Size",0
+convert8,0,"Local Memory Size",68719476736
+convert8,0,"Shared Memory Size",0
+build8,0,"Register Count",29
+build8,0,"Binary Size",1664
+build8,0,"Stack Size",0
+build8,0,"Local Memory Size",68719476736
+build8,0,"Shared Memory Size",0
