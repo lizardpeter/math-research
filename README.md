@@ -37,7 +37,13 @@ python -m pip install numpy==2.3.5
 python verify.py
 ```
 
-For the optional shader checks, put `slangc`, `spirv-val`, `spirv-dis` and `dxc` on PATH or supply their directory.
+To inspect the archive with Python and NumPy, run the following command from the repository root. It checks CSV structure, runs the registered result readers and compares a freshly computed [scheduling replay](experiments/scheduling/phase-budget/) with the saved table. It needs no GPU or compiler. Hardware timings themselves require a new benchmark run to reproduce.
+
+```sh
+python verify.py --records-only
+```
+
+For the optional [polygon edge](experiments/approximation/polygon-edge/) shader checks, put `slangc`, `spirv-val`, `spirv-dis` and `dxc` on PATH or supply their directory.
 
 ```sh
 python verify.py --shaders
@@ -54,4 +60,4 @@ The [changing depth](experiments/hardware/shadow-updates/) and [partial coverage
 
 Keep each question under `experiments/<area>/<problem>/`. Use the [study template](STUDY.md) and add a row to this index. A useful study makes it possible to reproduce a comparison, identify where the candidate fails, and decide which measurement would change the conclusion.
 
-Link a completed study from the [backlog](TODO.md) and record the next measurement that could change the decision.
+Link a completed study from the [backlog](TODO.md) and record the next measurement that could change the decision. If the study has a read-only benchmark report, register its script in [verify.py](verify.py) so a machine without the original hardware can check the archive.

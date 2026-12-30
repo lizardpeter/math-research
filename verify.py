@@ -1,5 +1,6 @@
-"""Run the numerical studies, with optional Slang compiler checks."""
+"""Run numerical studies, validate recorded benchmarks or check the edge shaders."""
 import argparse
+import csv
 from pathlib import Path
 import os
 import subprocess
@@ -19,13 +20,58 @@ def run(*args):
     subprocess.run([str(arg) for arg in args], check=True)
 
 
+def verify_records():
+    # Keep the list explicit. Reader mode never passes --run or writes a result.
+    readers = [
+        "geometry/masked-depth/bench.py",
+        "geometry/motion-expiry/bench.py",
+        "hardware/layout-search/bench.py",
+        "hardware/layout-search/offset.py",
+        "hardware/shadow-packets/bench.py",
+        "hardware/shadow-reuse/bench.py",
+        "hardware/shadow-updates/bench.py",
+        "linear-algebra/crossing-shadows/bench.py",
+        "rendering/panel-control/bench.py",
+        "rendering/panel-grid-gpu/bench.py",
+        "rendering/visibility-reuse-gpu/bench.py",
+    ]
+    # Reject broken tables even if a particular reader uses only some columns.
+    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/results*.csv", "*/*/replay.csv")
+                    for table in ROOT.glob(pattern))
+    for table in tables:
+        with table.open(encoding="utf-8", newline="") as stream:
+            reader = csv.reader(stream, strict=True)
+            header = next(reader, [])
+            if not header or len(header) != len(set(header)) or not all(header):
+                raise ValueError(f"Missing or duplicate column in {table}")
+            for row in reader:
+                if len(row) != len(header):
+                    raise ValueError(f"Bad field count in {table} at line {reader.line_num}")
+    print(f"Checked column structure of {len(tables)} CSV files.", flush=True)
+    for name in readers:
+        print(f"Checking {name}", flush=True)
+        subprocess.run([sys.executable, "-B", str(ROOT / name)], stdout=subprocess.DEVNULL, check=True)
+    scheduler = ROOT / "scheduling" / "phase-budget"
+    actual = subprocess.check_output([sys.executable, "-B", str(scheduler / "schedule.py")], text=True)
+    expected = (scheduler / "replay.csv").read_text(encoding="utf-8")
+    if actual != expected:
+        raise ValueError("The scheduling replay no longer matches the timing inputs")
+    print(f"Passed {len(readers)} recorded result readers and the scheduling replay.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shaders", action="store_true", help="also compile the Slang study")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--shaders", action="store_true", help="also compile the Slang edge study")
+    group.add_argument("--records-only", action="store_true",
+                       help="read archived results and replay the scheduler without compiling")
     parser.add_argument("--bin", type=Path, help="shader SDK binary directory")
     options = parser.parse_args()
     if options.bin and not options.shaders:
         parser.error("--bin requires --shaders")
+    if options.records_only:
+        verify_records()
+        return
     for check in CHECKS:
         print(f"\n{check.parent.name}", flush=True)
         run(sys.executable, "-B", check)
