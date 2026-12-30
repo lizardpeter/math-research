@@ -58,7 +58,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 
 - [ ] **Adaptive shading.** Test continuous depth, colored emitters, normal detail and moving highlights. Measure the slowest phases alongside average time. Keep uncertain pixels on the reference path.
 - [ ] **Low-rank representations.** Track crossing shadow edges with unknown motion. Compare shifted bases, sparse wavelets and direct tracking at equal storage cost, including motion estimation.
-- [ ] **Geometric proofs over time.** Predict when separated pairs must be checked again. Compare with an optimized broad phase and verify every decision by exhaustive replay.
+- [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
+- [ ] Compare staggered local updates with a dynamic tree. Add fast outliers and migrations across groups. Check peak time and every contact.
 - [ ] **Control variates.** Use a cheap analytic light integral as a predictor for partial visibility. Compare variance and bias per millisecond over independent seeds.
 - [ ] **Scheduling.** Allocate a fixed error budget across measured implementations. Compare fixed, greedy and optimized policies with switching and synchronization included.
 
@@ -72,3 +73,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [6 · Compare adaptive methods under motion](experiments/rendering/visibility-reuse-gpu/) against fused direct shading.
 - [x] [7 · Measure AVX2 and GPU shadow filtering](experiments/hardware/shadow-packets/) with equal coverage and different fallback distributions.
 - [x] [8 · Time complete shadow query sequences](experiments/hardware/shadow-reuse/) including conversion, build, barriers and fallback.
+- [x] [9 · Check collision proofs over time](experiments/geometry/motion-expiry/) against an exhaustive oracle and a grid with multiple rebuild policies.

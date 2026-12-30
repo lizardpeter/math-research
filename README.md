@@ -18,6 +18,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Skipping depth comparisons](experiments/geometry/depth-bounds/) | Min/max intervals, plane prediction, residual bounds | Plane prediction finds many more uniform sloped tiles. Simple min/max wins on flat tiles. |
 | [When skipping work helps the CPU and GPU](experiments/hardware/shadow-packets/) | AVX2, Vulkan subgroups, register counts, depth layout, build cost | With 87.5% coverage, the original packet test slowed down when hard queries were scattered. Reorganizing fallback and loads helped on both devices. Rebuilding the full 32 MiB case for one use lost. |
 | [Reusing depth summaries across batches](experiments/hardware/shadow-reuse/) | Timed sequences, layout conversion, fused summary construction | On the scattered fixture, prepacked GPU depth paid off in two batches. Fusing conversion with summary construction gave a first tested win at four batches from interleaved data. |
+| [Reusing collision candidates](experiments/geometry/motion-expiry/) | Integer separation bounds, fixed and adaptive grids, AVX2 motion reduction | On a translated group, relative motion reduced time by 59% against the best fixed interval. Per-pair expiry created large spikes. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
@@ -37,7 +38,7 @@ python verify.py --shaders
 python verify.py --shaders --bin /path/to/sdk/bin
 ```
 
-The runner checks numerical assertions and reports the results. It leaves the recorded observations untouched. The individual experiment pages also explain how to run just one study. The [panel grid](experiments/rendering/panel-grid-gpu/), [moving shadows](experiments/rendering/visibility-reuse-gpu/), [CPU and GPU packet](experiments/hardware/shadow-packets/) and [reuse](experiments/hardware/shadow-reuse/) benchmarks have opt-in hardware runners. Run `python bench.py` inside any of those folders to inspect the recorded measurements with Python alone.
+The runner checks numerical assertions and reports the results. It leaves the recorded observations untouched. The individual experiment pages also explain how to run just one study. The [panel grid](experiments/rendering/panel-grid-gpu/), [moving shadows](experiments/rendering/visibility-reuse-gpu/), [CPU and GPU packet](experiments/hardware/shadow-packets/), [reuse](experiments/hardware/shadow-reuse/) and [motion](experiments/geometry/motion-expiry/) benchmarks have opt-in hardware runners. Run `python bench.py` inside any of those folders to inspect the recorded measurements with Python alone.
 
 ## Adding a problem
 
