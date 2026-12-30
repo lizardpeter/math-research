@@ -64,6 +64,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Borders for local visibility codes](experiments/rendering/shadow-frame/BORDERS.md) | Exact overlap at terrace steps with a one-bit certificate | The local method saved 6.25% against global ranks and lost 19.84% to the fixed D32 control. |
 | [Moving depth slots with the shader held fixed](experiments/hardware/lane-permutation/) | Five permutations, two load widths and six placements | The same scalar proof saved 50.98% on scattered lanes and cost 103.16% more on adjacent lanes. A four-word proof saved 23.21% within its own layout sweep. |
 | [Predicting depth order during production](experiments/hardware/predicted-layout/) | Fixed, previous and current arrangements on the GPU | History saved 20.61% on stable scattered work and lost 12.61% on alternation. |
+| [Serving receivers as they arrive](experiments/hardware/receiver-arrivals/) | Wall-clock release, staging, shared reads and scatter | With 350 µs gaps, waiting for four missed 150 of 200 deadlines. Immediate service missed none. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

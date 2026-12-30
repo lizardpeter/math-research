@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** With real elapsed time between arrivals, can sharing depth loads improve turnaround after waiting, staging, synchronization and restoring result order? [Research log](reports/2026-12-30.md)
+**Next decision.** Does batching the same bones across eight characters repay input conversion and output scatter after hierarchy traversal and skinning? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -53,7 +53,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Repeat the computation-frequency comparison](experiments/rendering/repriced-shading/) using the faster arithmetic in direct and adaptive shaders.
 
 - [x] [Test adaptive depth production](experiments/hardware/predicted-layout/). Measure a producer that writes the selected [slot order](experiments/hardware/lane-permutation/) directly. Test abrupt reversals, random masks and the cost of stale predictions.
-- [ ] Test the [ready receiver schedules](experiments/hardware/residual-sequences/BATCHES.md) with actual arrival order, sparse tile matches, staging, scatter and a latency limit.
+- [x] [Measure arrival latency](experiments/hardware/receiver-arrivals/). Test the [ready receiver schedules](experiments/hardware/residual-sequences/BATCHES.md) with actual arrival order, sparse tile matches, staging, scatter and a latency limit.
 
 ## Engine research series
 
@@ -159,3 +159,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [52 · Duplicate borders for several receiver levels](experiments/rendering/shadow-frame/BORDERS.md) and measure production, exact seams and whole-frame cost.
 - [x] [53 · Isolate storage order with one compiled pipeline](experiments/hardware/lane-permutation/) for each of two load widths and measure reversals across fallback masks.
 - [x] [54 · Predicting depth order during production](experiments/hardware/predicted-layout/). History saved 20.61% on stable scattered work and lost 12.61% on alternation.
+- [x] [55 · Serving receivers as they arrive](experiments/hardware/receiver-arrivals/). With 350 µs gaps, waiting for four missed 150 of 200 deadlines. Immediate service missed none.
