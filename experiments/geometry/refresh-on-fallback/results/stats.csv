@@ -1,0 +1,76 @@
+pipeline,executable,statistic,value
+direct,0,"Register Count",29
+direct,0,"Binary Size",1728
+direct,0,"Stack Size",0
+direct,0,"Local Memory Size",68719476736
+direct,0,"Shared Memory Size",0
+five,0,"Register Count",32
+five,0,"Binary Size",2496
+five,0,"Stack Size",0
+five,0,"Local Memory Size",68719476736
+five,0,"Shared Memory Size",0
+choose,0,"Register Count",29
+choose,0,"Binary Size",2432
+choose,0,"Stack Size",0
+choose,0,"Local Memory Size",68719476736
+choose,0,"Shared Memory Size",0
+separate,0,"Register Count",29
+separate,0,"Binary Size",1664
+separate,0,"Stack Size",0
+separate,0,"Local Memory Size",68719476736
+separate,0,"Shared Memory Size",0
+fused,0,"Register Count",23
+fused,0,"Binary Size",2048
+fused,0,"Stack Size",0
+fused,0,"Local Memory Size",68719476736
+fused,0,"Shared Memory Size",0
+refresh,0,"Register Count",30
+refresh,0,"Binary Size",2304
+refresh,0,"Stack Size",0
+refresh,0,"Local Memory Size",68719476736
+refresh,0,"Shared Memory Size",0
+threshold,0,"Register Count",30
+threshold,0,"Binary Size",2304
+threshold,0,"Stack Size",0
+threshold,0,"Local Memory Size",68719476736
+threshold,0,"Shared Memory Size",0
+uniform,0,"Register Count",30
+uniform,0,"Binary Size",2304
+uniform,0,"Stack Size",0
+uniform,0,"Local Memory Size",68719476736
+uniform,0,"Shared Memory Size",0
+query,0,"Register Count",30
+query,0,"Binary Size",2496
+query,0,"Stack Size",0
+query,0,"Local Memory Size",68719476736
+query,0,"Shared Memory Size",0
+start,0,"Register Count",26
+start,0,"Binary Size",1792
+start,0,"Stack Size",0
+start,0,"Local Memory Size",68719476736
+start,0,"Shared Memory Size",0
+startCheck,0,"Register Count",26
+startCheck,0,"Binary Size",1792
+startCheck,0,"Stack Size",0
+startCheck,0,"Local Memory Size",68719476736
+startCheck,0,"Shared Memory Size",0
+fusedCheck,0,"Register Count",23
+fusedCheck,0,"Binary Size",2048
+fusedCheck,0,"Stack Size",0
+fusedCheck,0,"Local Memory Size",68719476736
+fusedCheck,0,"Shared Memory Size",0
+refreshCheck,0,"Register Count",30
+refreshCheck,0,"Binary Size",2304
+refreshCheck,0,"Stack Size",0
+refreshCheck,0,"Local Memory Size",68719476736
+refreshCheck,0,"Shared Memory Size",0
+thresholdCheck,0,"Register Count",30
+thresholdCheck,0,"Binary Size",2368
+thresholdCheck,0,"Stack Size",0
+thresholdCheck,0,"Local Memory Size",68719476736
+thresholdCheck,0,"Shared Memory Size",0
+uniformCheck,0,"Register Count",30
+uniformCheck,0,"Binary Size",2368
+uniformCheck,0,"Stack Size",0
+uniformCheck,0,"Local Memory Size",68719476736
+uniformCheck,0,"Shared Memory Size",0

@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a direct filter produce a reusable receiver-aligned summary during the same pass? Use later failures to refresh it and charge for all synchronization. [Research log](reports/2026-12-30.md)
+**Next decision.** Can local updates prevent a few fast objects from invalidating an entire collision grid? Compare a dynamic tree, fixed and adaptive grids, and staggered updates against every exact contact and the slowest tick. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -28,7 +28,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [ ] Include binning from an unassigned scene and arbitrary blocker layers. Check the invalidation of a changing base as well as coverage.
 - [x] [Compare min/max, three planes and their intersection](experiments/geometry/paired-bounds/). Measure total time and account for storage and logical reads with and without packing.
 - [x] [Test robust fits and the first receiver](experiments/geometry/receiver-plane/) on new outlier distributions, changing slopes and abrupt jumps. Charge for construction.
-- [ ] Produce the first direct answer during the build. Measure the cost of tracking a changed receiver direction and rebuilding.
+- [x] [Answer while building and update during fallback](experiments/geometry/refresh-on-fallback/). Charge for detection, writes, barriers and every later query.
+- [ ] Compare two stored receiver directions against a delay before replacing the first. Include storage, reads and phase changes.
 - [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
 
@@ -110,3 +111,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [26 · Compare two depth bounds](experiments/geometry/paired-bounds/) with two storage widths, three plane fits and matched grouped and shuffled cases.
 - [x] [27 · Anchor a plane to the first receiver](experiments/geometry/receiver-plane/) and compare robust estimates and exact residual bounds on fresh outliers, drift and abrupt changes.
 - [x] [28 · Share sparse fallback within a subgroup](experiments/hardware/gpu-fallback/) and compare three workgroup sizes, global compaction and an earlier tuned control on new seeds.
+- [x] [29 · Refresh a failed receiver-aligned proof](experiments/geometry/refresh-on-fallback/) while reading its taps. Check the full state history, sudden changes, alternation, mixed transitions and drift.

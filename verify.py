@@ -31,6 +31,7 @@ def verify_records():
         "geometry/motion-expiry/bench.py",
         "geometry/paired-bounds/bench.py",
         "geometry/receiver-plane/bench.py",
+        "geometry/refresh-on-fallback/bench.py",
         "geometry/weighted-motion/bench.py",
         "hardware/gpu-fallback/bench.py",
         "hardware/gpu-fallback/transfer.py",
