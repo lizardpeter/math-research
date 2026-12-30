@@ -45,6 +45,12 @@ def verify_records():
         "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/lane-permutation/bench.py",
+        "hardware/relative-lights/bench.py",
+        "hardware/relative-lights/steady.py",
+        "hardware/relative-lights/prefix/bench.py",
+        "hardware/temporal-field/steady.py",
+        "hardware/temporal-field/lanes/bench.py",
+        "hardware/temporal-field/lanes/steady.py",
         "hardware/temporal-field/bench.py",
         "engine/motion-guard/bench.py",
         "hardware/heterogeneous-split/bench.py",
@@ -95,7 +101,8 @@ def verify_records():
         "scheduling/feedback/bench.py",
     ]
     # Reject broken tables even if a particular reader uses only some columns.
-    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/fine/*.csv", "*/*/stress/*.csv", "*/*/hold/*.csv",
+    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/*/results/*.csv",
+                                           "*/*/steady/*.csv", "*/*/*/steady/*.csv", "*/*/fine/*.csv", "*/*/stress/*.csv", "*/*/hold/*.csv",
                                            "*/*/codes/*.csv", "*/*/sustained/*.csv", "*/*/terraces/*.csv", "*/*/borders/*.csv", "*/*/vectors/*.csv", "*/*/batches/*.csv", "*/*/results*.csv", "*/*/boundaries.csv", "*/*/replay.csv")
                     for table in ROOT.glob(pattern))
     for table in tables:
@@ -108,6 +115,12 @@ def verify_records():
                 if len(row) != len(header):
                     raise ValueError(f"Bad field count in {table} at line {reader.line_num}")
     print(f"Checked column structure of {len(tables)} CSV files.", flush=True)
+    for study in ("temporal-field", "temporal-field/lanes", "relative-lights"):
+        folder = ROOT / "hardware" / study
+        standard = (folder / "results" / "check.csv").read_text(encoding="utf-8")
+        steady = (folder / "steady" / "check.csv").read_text(encoding="utf-8")
+        if standard != steady:
+            raise ValueError(f"Conditioning changed the archived correctness checks for {study}")
     for name in readers:
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / name)], stdout=subprocess.DEVNULL, check=True)

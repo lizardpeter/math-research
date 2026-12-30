@@ -35,12 +35,32 @@ SELECTED = [
      ["grid gpu p16", "shuffle gpu p16", "shuffle gpu p2", "short gpu cpu"]),
     (66, "engine/motion-guard",
      ["spread full allConfirm", "flip full allConfirm", "slow full allConfirm", "group full allConfirm", "foil balanced allConfirm"]),
+    ("67", "hardware/temporal-field",
+     ["slow direct packed", "thin direct packed", "group direct packed", "spread direct packed"]),
+    ("67 sustained", "hardware/temporal-field",
+     ["slow direct packed", "slow tangent packed", "thin direct packed", "fast direct packed",
+      "group direct packed", "spread direct packed"], "steady"),
+    ("67 lanes", "hardware/temporal-field/lanes",
+     ["four direct assist", "random direct assist"]),
+    ("67 lanes sustained", "hardware/temporal-field/lanes",
+     ["smooth8 direct packed", "smooth16 direct packed", "four direct packed",
+      "four direct assist", "eight direct assist", "nine direct assist",
+      "random direct assist", "repeat direct assist"], "steady"),
+    ("68", "hardware/relative-lights",
+     ["ride direct local", "pulse direct parts", "spin direct quarter"]),
+    ("68 sustained", "hardware/relative-lights",
+     ["ride direct local", "reverse direct local", "drift direct predict", "one direct parts",
+      "pulse direct parts", "split direct parts", "spin direct quarter", "coupled direct hybrid",
+      "chaos direct hybrid"], "steady"),
+    ("68 prefix sustained", "hardware/relative-lights/prefix",
+     ["first direct head48", "middle direct head32", "last direct head48",
+      "last parts head48", "last direct adaptive", "first direct adaptive"]),
 ]
 
 
 def build():
     lines = [
-        "# Paired comparisons for engine experiments 54–66",
+        "# Paired comparisons for engine experiments 54–68",
         "",
         "[Findings and limits](engine-experiments.md) · [Rebuild this table](comparisons.py)",
         "",
@@ -54,12 +74,16 @@ def build():
         "where the candidate median was lower. The p95 here is for the timed interval, "
         "including the entire stream in 55. Its individual packet latencies have a separate report.",
         "",
+        "In 67 and 68, rows marked sustained use 12 direct sequences in a separate "
+        "submission before timing each sequence. All other rows use their original protocol. "
+        "Lanes and prefix are follow-up experiments with their own matched baselines.",
+        "",
         "| Study | Case | Baseline → candidate | Median µs | Saved | p95 µs | Wins |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     trials = variants = 0
-    for study, directory, comparisons in SELECTED:
-        path = ROOT/"experiments"/directory/"results"/"timing.csv"
+    for study, directory, comparisons, *archive in SELECTED:
+        path = ROOT/"experiments"/directory/(archive[0] if archive else "results")/"timing.csv"
         raw = path.read_text(encoding="utf8")
         cases = sorted({row["case"] for row in rows(raw)})
         methods = list(next(rows(raw)))
@@ -76,7 +100,7 @@ def build():
                          f"| {a:.3f} → {b:.3f} | {100*(1-b/a):+.2f}% "
                          f"| {pa:.3f} → {pb:.3f} | {wins}/5 |")
     lines.extend(["", f"The complete timing files contain {trials:,} measured intervals "
-                  f"across {variants:,} case and method combinations. This excludes warmups "
+                  f"across {variants:,} combinations of study, protocol, case and method. This excludes warmups "
                   "and correctness passes. The 25 repeats per combination share hardware "
                   "and inputs and should not be treated as independent scenes.", ""])
     return "\n".join(lines)

@@ -136,7 +136,11 @@ int run(int argc, char **argv, vector<string> cases, vector<string> methods,
     cout << setprecision(12)
          << (check ? "case,method,lights,pixels,rgb,highlight,stale,refresh_groups,reused32,"
                      "reused128\n"
+#ifdef CONTROLLED
+                   : "case,round,method,us,ms\n");
+#else
                    : "case,round,method,us\n");
+#endif
     mt19937 rng(244543 + (check ? 0 : stoul(argv[2])));
     shuffle(cases.begin(), cases.end(), rng);
     auto jobs = methods;
@@ -176,9 +180,27 @@ int run(int argc, char **argv, vector<string> cases, vector<string> methods,
         for (int r = check ? 0 : -2; r < (check ? 1 : 5); r++) {
             shuffle(jobs.begin(), jobs.end(), rng);
             for (auto &m : jobs) {
+#ifdef CONTROLLED
+                // Keep the same shader inputs and timing boundaries. A separate
+                // submission of direct work conditions the device before timing.
+                if (!check) {
+                    g.start();
+                    for (int k = 0; k < 12; k++) {
+                        if (k) g.sync();
+                        d.dispatch(g, "direct", false);
+                    }
+                    g.submit();
+                }
+#endif
                 double us = trial(m, false);
-                if (!check && r >= 0)
-                    cout << s << "," << r << "," << m << "," << us << "\n";
+                if (!check && r >= 0) {
+                    cout << s << "," << r << "," << m << "," << us;
+#ifdef CONTROLLED
+                    cout << "," << chrono::duration_cast<chrono::milliseconds>(
+                        chrono::system_clock::now().time_since_epoch()).count();
+#endif
+                    cout << "\n";
+                }
             }
         }
     }

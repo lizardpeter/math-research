@@ -1,10 +1,12 @@
-# Paired comparisons for engine experiments 54–66
+# Paired comparisons for engine experiments 54–68
 
 [Findings and limits](engine-experiments.md) · [Rebuild this table](comparisons.py)
 
 These are selected comparisons, including losing cases. Follow each study number for the full method grid, timing boundary, data and numerical checks. The first method is the baseline. Positive savings mean less time. Times are in microseconds. Compare within each row.
 
 The center is the median of five launch medians. Each launch has five measured rounds. The p95 is the 24th of all 25 observations sorted from low to high. Wins count launches where the candidate median was lower. The p95 here is for the timed interval, including the entire stream in 55. Its individual packet latencies have a separate report.
+
+In 67 and 68, rows marked sustained use 12 direct sequences in a separate submission before timing each sequence. All other rows use their original protocol. Lanes and prefix are follow-up experiments with their own matched baselines.
 
 | Study | Case | Baseline → candidate | Median µs | Saved | p95 µs | Wins |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -50,5 +52,43 @@ The center is the median of five launch medians. Each launch has five measured r
 | [66](../experiments/engine/motion-guard/) | slow | full → allConfirm | 330.200 → 72.200 | +78.13% | 377.300 → 74.900 | 5/5 |
 | [66](../experiments/engine/motion-guard/) | group | full → allConfirm | 333.600 → 137.900 | +58.66% | 336.000 → 141.300 | 5/5 |
 | [66](../experiments/engine/motion-guard/) | foil | balanced → allConfirm | 536.700 → 361.300 | +32.68% | 588.200 → 387.700 | 5/5 |
+| [67](../experiments/hardware/temporal-field/) | slow | direct → packed | 706.016 → 242.432 | +65.66% | 869.696 → 291.232 | 5/5 |
+| [67](../experiments/hardware/temporal-field/) | thin | direct → packed | 171.808 → 195.840 | -13.99% | 173.504 → 197.696 | 0/5 |
+| [67](../experiments/hardware/temporal-field/) | group | direct → packed | 866.656 → 433.920 | +49.93% | 873.248 → 439.872 | 5/5 |
+| [67](../experiments/hardware/temporal-field/) | spread | direct → packed | 706.464 → 816.288 | -15.55% | 871.840 → 1004.512 | 0/5 |
+| [67 sustained](../experiments/hardware/temporal-field/) | slow | direct → packed | 564.480 → 220.416 | +60.95% | 571.872 → 226.976 | 5/5 |
+| [67 sustained](../experiments/hardware/temporal-field/) | slow | tangent → packed | 307.360 → 220.416 | +28.29% | 317.568 → 226.976 | 5/5 |
+| [67 sustained](../experiments/hardware/temporal-field/) | thin | direct → packed | 120.192 → 161.600 | -34.45% | 129.408 → 163.584 | 0/5 |
+| [67 sustained](../experiments/hardware/temporal-field/) | fast | direct → packed | 566.432 → 689.216 | -21.68% | 577.152 → 697.280 | 0/5 |
+| [67 sustained](../experiments/hardware/temporal-field/) | group | direct → packed | 568.000 → 315.456 | +44.46% | 576.544 → 322.560 | 5/5 |
+| [67 sustained](../experiments/hardware/temporal-field/) | spread | direct → packed | 568.224 → 678.880 | -19.47% | 575.552 → 686.784 | 0/5 |
+| [67 lanes](../experiments/hardware/temporal-field/lanes/) | four | direct → assist | 709.792 → 394.688 | +44.39% | 881.856 → 484.224 | 5/5 |
+| [67 lanes](../experiments/hardware/temporal-field/lanes/) | random | direct → assist | 709.216 → 448.768 | +36.72% | 875.776 → 552.256 | 5/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | smooth8 | direct → packed | 121.056 → 161.920 | -33.76% | 131.424 → 163.520 | 0/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | smooth16 | direct → packed | 173.472 → 167.648 | +3.36% | 175.008 → 173.440 | 5/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | four | direct → packed | 569.472 → 673.984 | -18.35% | 710.336 → 813.440 | 0/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | four | direct → assist | 569.472 → 337.344 | +40.76% | 710.336 → 396.192 | 5/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | eight | direct → assist | 568.320 → 334.272 | +41.18% | 575.520 → 343.552 | 5/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | nine | direct → assist | 570.208 → 676.704 | -18.68% | 614.688 → 687.360 | 0/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | random | direct → assist | 567.872 → 382.336 | +32.67% | 577.920 → 391.168 | 5/5 |
+| [67 lanes sustained](../experiments/hardware/temporal-field/lanes/) | repeat | direct → assist | 568.832 → 382.752 | +32.71% | 617.280 → 408.320 | 5/5 |
+| [68](../experiments/hardware/relative-lights/) | ride | direct → local | 865.024 → 334.400 | +61.34% | 1046.112 → 802.272 | 5/5 |
+| [68](../experiments/hardware/relative-lights/) | pulse | direct → parts | 1017.376 → 1526.624 | -50.06% | 1042.976 → 1541.536 | 2/5 |
+| [68](../experiments/hardware/relative-lights/) | spin | direct → quarter | 865.984 → 490.816 | +43.32% | 1047.776 → 1440.288 | 4/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | ride | direct → local | 563.936 → 257.440 | +54.35% | 570.528 → 263.872 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | reverse | direct → local | 565.120 → 256.608 | +54.59% | 569.440 → 267.008 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | drift | direct → predict | 565.088 → 251.456 | +55.50% | 574.144 → 260.448 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | one | direct → parts | 564.896 → 473.248 | +16.22% | 572.512 → 481.344 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | pulse | direct → parts | 565.984 → 472.256 | +16.56% | 569.952 → 479.296 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | split | direct → parts | 565.600 → 637.152 | -12.65% | 572.672 → 644.352 | 0/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | spin | direct → quarter | 565.728 → 381.472 | +32.57% | 579.776 → 392.128 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | coupled | direct → hybrid | 564.384 → 519.872 | +7.89% | 574.272 → 528.256 | 5/5 |
+| [68 sustained](../experiments/hardware/relative-lights/) | chaos | direct → hybrid | 563.072 → 742.176 | -31.81% | 570.624 → 752.512 | 0/5 |
+| [68 prefix sustained](../experiments/hardware/relative-lights/prefix/) | first | direct → head48 | 567.552 → 697.888 | -22.96% | 617.536 → 757.184 | 0/5 |
+| [68 prefix sustained](../experiments/hardware/relative-lights/prefix/) | middle | direct → head32 | 567.776 → 480.384 | +15.39% | 571.200 → 489.344 | 5/5 |
+| [68 prefix sustained](../experiments/hardware/relative-lights/prefix/) | last | direct → head48 | 567.072 → 361.408 | +36.27% | 573.696 → 365.664 | 5/5 |
+| [68 prefix sustained](../experiments/hardware/relative-lights/prefix/) | last | parts → head48 | 490.208 → 361.408 | +26.27% | 497.248 → 365.664 | 5/5 |
+| [68 prefix sustained](../experiments/hardware/relative-lights/prefix/) | last | direct → adaptive | 567.072 → 417.696 | +26.34% | 573.696 → 421.088 | 5/5 |
+| [68 prefix sustained](../experiments/hardware/relative-lights/prefix/) | first | direct → adaptive | 567.552 → 763.200 | -34.47% | 617.536 → 811.104 | 0/5 |
 
-The complete timing files contain 16,950 measured intervals across 678 case and method combinations. This excludes warmups and correctness passes. The 25 repeats per combination share hardware and inputs and should not be treated as independent scenes.
+The complete timing files contain 28,725 measured intervals across 1,149 combinations of study, protocol, case and method. This excludes warmups and correctness passes. The 25 repeats per combination share hardware and inputs and should not be treated as independent scenes.

@@ -18,6 +18,28 @@ Each entry is GPU µs per **eight-frame sequence** of 256×256 samples. Both dir
 | mask | 894.464 | 776.576 | 572.448 | 481.472 | 404.512 |
 | cut | 836.928 | 708.448 | 508.576 | 393.504 | 316.544 |
 
+## Repeat under sustained GPU load
+
+A second run put 12 direct sequences before each timed sequence in a separate submission. On Slow, Packed saved 60.95% vs Direct in all five launches. Its p95 fell from 571.872 to 226.976 µs. The saving repeated at 61.07%. Thin lost 34.45%. Keeping the same number of replacements but changing their distribution from Group to Spread again reversed the result, from a 44.46% win to a 19.47% loss. [Sharing each refresh across four lanes](lanes/) addresses this specific failure. [Removing common motion](../relative-lights/) tests moving emitters.
+
+| Case | loop | direct | hold | tangent | packed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| still | 667.232 | 566.176 | 225.632 | 307.968 | 220.736 |
+| slow | 668.704 | 564.480 | 447.872 | 307.360 | 220.416 |
+| repeat | 666.528 | 566.336 | 447.456 | 307.936 | 220.448 |
+| thin | 162.368 | 120.192 | 187.424 | 261.280 | 161.600 |
+| limit | 666.176 | 567.936 | 758.208 | 479.296 | 416.800 |
+| fast | 670.144 | 566.432 | 754.240 | 715.232 | 689.216 |
+| group | 671.680 | 568.000 | 422.240 | 385.632 | 315.456 |
+| spread | 666.976 | 568.224 | 642.912 | 728.384 | 678.880 |
+| edit | 665.472 | 565.792 | 505.216 | 403.968 | 336.000 |
+| mask | 593.728 | 517.088 | 406.336 | 364.448 | 295.040 |
+| cut | 671.200 | 567.040 | 437.408 | 354.688 | 278.432 |
+
+The two runs have identical correctness records. There were 531 read-only clock samples during the sustained measurement windows, all in P0. The median graphics clock was 1,341 MHz in 54 of 55 case/launch windows. Memory medians were 3,505 MHz. These are coarse observations, not timestamps per instruction. The measured interval excludes conditioning in both protocols. Use `python steady.py --detail` to replay or `python steady.py --run --save fresh-steady` with `nvidia-smi.exe` and adapter zero matching Vulkan to collect.
+
+[Reader](steady.py) · [Sampling code](../../clocked.py) · [Checks](steady/check.csv) · [Timings](steady/timing.csv) · [Clocks](steady/clocks.csv) · [Statistics](steady/stats.csv)
+
 ## What the shader does
 
 The field is the mean of L weighted RGB terms `c / (1 + ‖p−l‖²)` over four groups of planar lights. Weights are in [0,1] with independent red and green and unit blue. A four-bit visibility mask gates whole groups. The current per-sample albedo, normal detail and a moving sharp term are always evaluated at full rate. The output is RGB plus the sharp term itself. This is a synthetic lighting pass with stable sample indices, precomputed visibility and a supplied discontinuity bit. It does not price motion-vector generation, reprojection, rasterization or producing occlusion masks.

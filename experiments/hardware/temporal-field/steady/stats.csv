@@ -1,0 +1,51 @@
+pipeline,executable,statistic,value
+loop8,0,"Register Count",23
+loop8,0,"Binary Size",1344
+loop8,0,"Stack Size",0
+loop8,0,"Local Memory Size",68719476736
+loop8,0,"Shared Memory Size",0
+loop64,0,"Register Count",23
+loop64,0,"Binary Size",1344
+loop64,0,"Stack Size",0
+loop64,0,"Local Memory Size",68719476736
+loop64,0,"Shared Memory Size",0
+direct8,0,"Register Count",22
+direct8,0,"Binary Size",1280
+direct8,0,"Stack Size",0
+direct8,0,"Local Memory Size",68719476736
+direct8,0,"Shared Memory Size",0
+direct64,0,"Register Count",32
+direct64,0,"Binary Size",4288
+direct64,0,"Stack Size",0
+direct64,0,"Local Memory Size",68719476736
+direct64,0,"Shared Memory Size",0
+hold8,0,"Register Count",24
+hold8,0,"Binary Size",2432
+hold8,0,"Stack Size",1536
+hold8,0,"Local Memory Size",68719476736
+hold8,0,"Shared Memory Size",0
+hold64,0,"Register Count",32
+hold64,0,"Binary Size",5376
+hold64,0,"Stack Size",1536
+hold64,0,"Local Memory Size",68719476736
+hold64,0,"Shared Memory Size",0
+tangent8,0,"Register Count",32
+tangent8,0,"Binary Size",3456
+tangent8,0,"Stack Size",1536
+tangent8,0,"Local Memory Size",68719476736
+tangent8,0,"Shared Memory Size",0
+tangent64,0,"Register Count",32
+tangent64,0,"Binary Size",8448
+tangent64,0,"Stack Size",1536
+tangent64,0,"Local Memory Size",68719476736
+tangent64,0,"Shared Memory Size",2560
+packed8,0,"Register Count",32
+packed8,0,"Binary Size",3648
+packed8,0,"Stack Size",1536
+packed8,0,"Local Memory Size",68719476736
+packed8,0,"Shared Memory Size",0
+packed64,0,"Register Count",32
+packed64,0,"Binary Size",8704
+packed64,0,"Stack Size",1536
+packed64,0,"Local Memory Size",68719476736
+packed64,0,"Shared Memory Size",2560

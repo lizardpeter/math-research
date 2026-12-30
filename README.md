@@ -2,7 +2,9 @@
 
 Reproducible experiments in mathematical optimization. Each study starts with a problem and a conventional method, then tests what another representation, algorithm, or implementation changes. Counterexamples and regressions belong alongside improvements.
 
-**Start here** · [Engine experiments 54–66](reports/engine-experiments.md) · [Paired timings](reports/engine-comparisons.md) · [Findings and recommendations](reports/2026-12-30-summary.md) · [Research log](reports/2026-12-30.md) · [Backlog](TODO.md) · [Open questions](QUESTIONS.md) · [Study template](STUDY.md)
+**Start here** · [Engine experiments 54–68](reports/engine-experiments.md) · [Paired timings](reports/engine-comparisons.md) · [Findings and recommendations](reports/2026-12-30-summary.md) · [Research log](reports/2026-12-30.md) · [Backlog](TODO.md) · [Open questions](QUESTIONS.md) · [Study template](STUDY.md)
+
+The [temporal lighting tests](experiments/hardware/temporal-field/) compare per-pixel GPU work with bounded history. [Four-lane refresh](experiments/hardware/temporal-field/lanes/) addresses scattered updates. [Moving coordinate systems](experiments/hardware/relative-lights/) and [ordered sums](experiments/hardware/relative-lights/prefix/) measure when exact reuse survives independent changes.
 
 The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one storage permutation cutting GPU time in half and doubling it on another input. The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOUT.md) follows one GPU subgroup from its visibility decisions to its memory accesses. It explains why the same proof can save time or lose it. [Experiment 8](experiments/hardware/shadow-reuse/) measures how much reuse pays for the setup.
 
@@ -77,6 +79,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/) | Fixed-point escape times including staging, concurrency and join | A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time. |
 | [When to turn a predictor off](experiments/engine/motion-guard/) | AVX2 probes, sampling bias and delayed restart | With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra. |
 | [Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/) | RGB prediction, gradient packing and scattered changes | At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%. |
+| [Lighting in a moving coordinate system](experiments/hardware/relative-lights/) | GPU motion detection, group invalidation and quarter-turns | A common translation saved 54.35% under sustained load with identical FP32 output. Two independently moving halves lost 12.65% with separate caches. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

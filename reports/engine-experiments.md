@@ -6,9 +6,28 @@ All results below use standalone synthetic inputs. Times are specific to the ope
 
 [Paired comparisons with p95 and launch wins](engine-comparisons.md) · [Rebuild the table](comparisons.py)
 
+## GPU lighting results from 67 and 68
+
+The two studies and their follow-ups added 11,775 timed intervals across the original and sustained protocols. The table below uses sustained medians in µs per eight-frame sequence of 256×256 samples. The controls evaluate all visible lights each frame. Every listed win and loss held in all five paired launch medians.
+
+| Input | Direct | Alternative | Time saved |
+| --- | ---: | ---: | ---: |
+| 64 lights, slow motion | 564.480 | [16-byte predictor](../experiments/hardware/temporal-field/) 220.416 | 60.95% |
+| 8 lights, slow motion | 120.192 | Same predictor 161.600 | −34.45% |
+| Four refreshes per 32 lanes | 569.472 | [Four lanes per refresh](../experiments/hardware/temporal-field/lanes/) 337.344 | 40.76% |
+| Nine refreshes per 32 lanes | 570.208 | Same shader with fallback 676.704 | −18.68% |
+| Shared translation | 563.936 | [Exact relative reuse](../experiments/hardware/relative-lights/) 257.440 | 54.35% |
+| Quarter-turns | 565.728 | Four canonical frames 381.472 | 32.57% |
+| Moving lamp last | 567.072 | [Cache the first 48 lights](../experiments/hardware/relative-lights/prefix/) 361.408 | 36.27% |
+| Moving lamp first | 567.552 | Same cache 697.888 | −22.96% |
+
+Start with relative coordinates when a shared motion is available. For residual movement, a packed gradient can extend reuse at a controlled error. Whether that pays depends on the cost of direct evaluation and how many samples per subgroup need a refresh. If only a few lamps change, grouping them together near the end of the light list can make a smaller exact cache useful. These tests did not charge for constructing that order. The next test would compare a real per-frame light list builder, including reassignment, against leaving the list alone.
+
+All four studies check full-resolution detail and a moving highlight. They assume stable correspondence, explicit reset bits and supplied group visibility. Exact cache methods in 68 had to preserve the complete direct FP32 image. Predictive methods had a 1/1,024 absolute RGB budget. The original timing of one partial-cache test changed sign under sustained load. See the [individual launch data](../experiments/hardware/relative-lights/) before choosing a default.
+
 ## Where to start
 
-The most repeatable first trials are **batching characters that share a skeleton** and **evaluating one light across eight samples**. Both saved time with data preparation included. The most promising mathematical follow-up is a bounded predictor with a separate decision about when gradients are worth computing.
+The most repeatable first trials are **batching characters that share a skeleton** and **evaluating one light across eight samples**. Both saved time with data preparation included. For GPU lighting, the measurements above separate the benefit of exact motion invariance from the benefit of approximate prediction.
 
 | Candidate | What to measure first | When to keep the existing path |
 | --- | --- | --- |
@@ -115,3 +134,9 @@ The follow-up to 63 used new seeds and repeated both controls. Sampling reduced 
 A full-rate 64-light shader took 706.016 µs for eight slow frames. Packed temporal prediction took 242.432 µs, 65.66% less, preserving the full-resolution highlight and passing a 1/1,024 absolute RGB budget. At eight lights it lost 13.99%. Replacing one eighth of the samples together saved 49.93%. Spreading those replacements across every 32-lane block lost 15.55%.
 
 [Method, controls and data](../experiments/hardware/temporal-field/)
+
+## 68 · Lighting in a moving coordinate system
+
+Eight frames under sustained load took 563.936 µs for full evaluation and 257.440 µs for a relative cache that preserved every FP32 bit. Removing quarter-turns saved 32.57%. Updating one group after one lamp moved saved 16.22%. Two moving halves lost 12.65%. Partial caches were especially sensitive to timing conditions. Both protocols and the adverse cases are retained.
+
+[Method, controls and data](../experiments/hardware/relative-lights/)
