@@ -17,3 +17,15 @@ A fresh Vulkan inventory still exposed only one discrete adapter, the GTX 970. T
 Aligned bursts saved 17.69% against an equally batched direct control. Reordering shuffled bursts before sharing saved 16.48% including scatter. With unrelated tiles the same reordering cost 13.55% more. At 80 µs gaps limiting the wait cut packet p95 from 623.1 to 534.0 µs at a small cost to whole-stream time. The traffic is synthetic and the waits run on the host clock.
 
 [Method, controls and data](../experiments/hardware/receiver-arrivals/)
+
+## 56 · Skinning eight characters at a time
+
+AVX2 across characters with pose conversion reduced 999.9 to 419.6 µs on 512 matching skeletons. A new seed saved 58.72%. Even a single long dependency chain per character benefited because different characters were independent. Permanently packed input lost by median on dense meshes.
+
+[Method, controls and data](../experiments/engine/character-simd/)
+
+## 57 · Choosing a ray order for SIMD traversal
+
+Including sorting and restoring IDs, origin sorting saved 63.01% on shuffled parallel rays while adding 17.35% in their original order. Direction sorting saved 80.01% from one origin. A joint key worked better on two mixed seeds. A separate integer brute-force search checked every closest hit.
+
+[Method, controls and data](../experiments/engine/ray-order/)

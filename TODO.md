@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does batching the same bones across eight characters repay input conversion and output scatter after hierarchy traversal and skinning? [Research log](reports/2026-12-30.md)
+**Next decision.** How much structural churn can a packed entity layout tolerate before an indexed update is cheaper? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -57,8 +57,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 
 ## Engine research series
 
-- [ ] Compare SIMD across characters with independent skeleton traversal. Charge packing and skinning.
-- [ ] Measure ray sorting, traversal and restoration of pixel order.
+- [x] [Skinning eight characters at a time](experiments/engine/character-simd/). Compare SIMD across characters with independent skeleton traversal. Charge packing and skinning.
+- [x] [Choosing a ray order for SIMD traversal](experiments/engine/ray-order/). Measure ray sorting, traversal and restoration of pixel order.
 - [ ] Compare record and component layouts with structural changes and sparse access.
 - [ ] Test conservative mesh visibility and triangle order with depth ties and vertex reuse.
 - [ ] Include cluster updates and omissions in a light record layout comparison.
@@ -160,3 +160,5 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [53 · Isolate storage order with one compiled pipeline](experiments/hardware/lane-permutation/) for each of two load widths and measure reversals across fallback masks.
 - [x] [54 · Predicting depth order during production](experiments/hardware/predicted-layout/). History saved 20.61% on stable scattered work and lost 12.61% on alternation.
 - [x] [55 · Serving receivers as they arrive](experiments/hardware/receiver-arrivals/). With 350 µs gaps, waiting for four missed 150 of 200 deadlines. Immediate service missed none.
+- [x] [56 · Skinning eight characters at a time](experiments/engine/character-simd/). Batching across characters saved 58.04% with conversion and 58.72% on a new seed.
+- [x] [57 · Choosing a ray order for SIMD traversal](experiments/engine/ray-order/). On shuffled parallel rays, sorting by origin saved 63.01%. In original order it cost 17.35% more.

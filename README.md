@@ -65,6 +65,8 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Moving depth slots with the shader held fixed](experiments/hardware/lane-permutation/) | Five permutations, two load widths and six placements | The same scalar proof saved 50.98% on scattered lanes and cost 103.16% more on adjacent lanes. A four-word proof saved 23.21% within its own layout sweep. |
 | [Predicting depth order during production](experiments/hardware/predicted-layout/) | Fixed, previous and current arrangements on the GPU | History saved 20.61% on stable scattered work and lost 12.61% on alternation. |
 | [Serving receivers as they arrive](experiments/hardware/receiver-arrivals/) | Wall-clock release, staging, shared reads and scatter | With 350 µs gaps, waiting for four missed 150 of 200 deadlines. Immediate service missed none. |
+| [Skinning eight characters at a time](experiments/engine/character-simd/) | 3D hierarchy traversal, packing and two-bone skinning | Batching across characters saved 58.04% with conversion and 58.72% on a new seed. |
+| [Choosing a ray order for SIMD traversal](experiments/engine/ray-order/) | Origin, direction and joint counting sorts including scatter | On shuffled parallel rays, sorting by origin saved 63.01%. In original order it cost 17.35% more. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
