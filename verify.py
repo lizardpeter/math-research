@@ -38,9 +38,10 @@ def verify_records():
         "rendering/panel-grid-gpu/bench.py",
         "rendering/visibility-reuse-gpu/bench.py",
         "scheduling/live-choice/bench.py",
+        "scheduling/live-choice/stress.py",
     ]
     # Reject broken tables even if a particular reader uses only some columns.
-    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/results*.csv", "*/*/replay.csv")
+    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/stress/*.csv", "*/*/results*.csv", "*/*/replay.csv")
                     for table in ROOT.glob(pattern))
     for table in tables:
         with table.open(encoding="utf-8", newline="") as stream:

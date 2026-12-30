@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How often does the lighting selector miss a switch near the break-even point? Test near ties and inputs that are easy to miss between probes. [Research log](reports/2026-12-30.md)
+**Next decision.** For sparse CPU fallback, should an AVX2 vector process eight separate queries or eight adjacent samples from one query? Measure both under the same layout, including the cost of choosing. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -70,7 +70,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [ ] Charge for projecting triangle blockers and obtaining predictors. Compare against exact clipping at matched wall time.
 - [x] **Scheduling model.** [Replay fixed, greedy and optimized schedules](experiments/scheduling/phase-budget/) with an empirical error allowance, simulated change costs and a peak constraint.
 - [x] [Measure actual mixed-pipeline execution](experiments/scheduling/live-choice/), switching, synchronization and prediction costs on unseen paths. Compare sequence and worst phase.
-- [ ] Stress the selector near its decision boundaries and with features between probes. Measure the cost of missed decisions and check worst phases.
+- [x] [Stress near-tie decisions and misaligned probes](experiments/scheduling/live-choice/STRESS.md). Compare the costs of misses and the worst phases.
+- [ ] Compare random probe starts with fixed sampling on identical surfaces. Test a switch margin that includes the cost of prediction.
 
 ## Completed experiments
 
@@ -92,3 +93,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [16 · Bound reuse on curved surfaces](experiments/rendering/curved-reuse/) with colored emitters, a moving highlight, sharp steps and continuous changes of height.
 - [x] [17 · Choose the lower-curvature direction](experiments/rendering/directional-reuse/) and test tighter geometric coefficients against direct shading and four corners.
 - [x] [18 · Measure GPU decisions inside a sequence](experiments/scheduling/live-choice/) including probes, pipeline changes, synchronization and regional compaction on new paths.
+- [x] [19 · Stress the GPU selector](experiments/scheduling/live-choice/STRESS.md) near break-even and with easy strips placed precisely at or away from the probe locations.

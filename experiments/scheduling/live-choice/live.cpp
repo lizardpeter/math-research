@@ -1,5 +1,9 @@
 #include "../../rendering/directional-reuse/gate.hpp"
 
+#if STRESS
+#include "stress.hpp"
+#endif
+
 constexpr int frames = 8;
 constexpr U span = 512; // uints per frame for indirect launches and region lists
 const vector<string> paths = {"smooth", "steps", "cycle", "wipe", "slide", "mosaic", "burst", "dust"};
@@ -88,7 +92,11 @@ struct Stream {
     Stream(Device &gpu, string name, bool check) : g(gpu) {
         in.reserve(frames * pixels);
         for (int p = 0; p < frames; p++) {
+#if STRESS
+            auto data = stressFrame(name, p);
+#else
             auto data = frame(name, p);
+#endif
             in.insert(in.end(), data.begin(), data.end());
         }
         g.start();
@@ -283,7 +291,11 @@ int main(int argc, char **argv) try {
     else
         cout << "path,phase,round,method,total_us\n";
     mt19937 rng(check ? 0 : stoul(argv[2]));
+#if STRESS
+    auto order = stressPaths;
+#else
     auto order = paths;
+#endif
     if (!check)
         shuffle(order.begin(), order.end(), rng);
     for (auto &path : order) {

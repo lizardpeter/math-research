@@ -76,4 +76,4 @@ The GTX 970 used driver 582.78, Vulkan SDK 1.4.370.0, Slang 2026.23.1 `-O3 -prof
 
 The [driver](results/stats.csv) reported 48 registers per shading shader, 29 per probe and 14 per reduction. The 20,160 trials include eight-frame sequences and isolated phases. For a sequence the CSV phase value is 8. Values 0 through 7 are the isolated phases. Across the 268,435,456 validation outputs, the peak RGB error against the analytic CPU reference was 0.000017596 and the peak diffuse error was 0.000013391. All routed values matched the selected fixed output bit for bit.
 
-**Next experiment.** Challenge the selector with near-tie workloads and narrow features between probes. Compare its sampling cost with a single dispatch that uses the same geometric tests. Check how often a small number of bad predictions dominates a frame deadline.
+**Follow-up.** The [sampling stress test](STRESS.md) found nine missed decisions in 32 phases near break-even. Aligning the easy strips with the current probe pattern caused a 41.84% slowdown without introducing incorrect shading.

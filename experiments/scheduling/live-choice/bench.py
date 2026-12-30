@@ -11,7 +11,9 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-PATHS = ("smooth", "steps", "cycle", "wipe", "slide", "mosaic", "burst", "dust")
+ORIGINAL = ("smooth", "steps", "cycle", "wipe", "slide", "mosaic", "burst", "dust")
+PATHS = ORIGINAL
+STRESS = ("boxMix", "lineMix", "fineDust", "boundary", "cover1", "shift1", "cover4", "shift4")
 METHODS = ("direct", "corners", "lines", "known", "ready", "readyR", "choose", "regions")
 FRAMES = range(8)
 SCOPES = range(9)  # 0..7 isolated, 8 the full sequence
@@ -38,6 +40,11 @@ def check(logs):
     if set(audit) != set(product(PATHS, FRAMES)):
         raise ValueError("incomplete audit")
     for p in FRAMES:
+        if PATHS == STRESS:
+            for n in (1, 4):
+                if audit[f"cover{n}", p]["mode"] != "1" or audit[f"shift{n}", p]["mode"] != "0":
+                    raise ValueError("targeted sample control")
+            continue
         if int(audit["smooth", p]["corner_regions"]) != 64 or int(audit["smooth", p]["mode"]) != 1:
             raise ValueError("smooth control")
     for c in ("rgb_err", "diffuse_err", "gloss_err"):
@@ -72,7 +79,7 @@ def pack(launches):
     return logs
 
 
-def acquire(args):
+def acquire(args, stress):
     sdk = args.sdk.resolve()
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
@@ -87,7 +94,7 @@ def acquire(args):
                   "-DTIGHT=1", f"-DAREA={area}", f"-DEXPAND={int(entry=='direct')}", "-o", spv)
             build(sdk/"Bin/spirv-val.exe", "--target-env", "vulkan1.2", spv)
         build("cl.exe", "/O2", "/openmp", "/arch:AVX2", "/EHsc", "/nologo", "/std:c++17",
-              f"/I{sdk/'Include'}", HERE/"live.cpp", "/link", f"/LIBPATH:{sdk/'Lib'}", "vulkan-1.lib")
+              f"/DSTRESS={int(stress)}", f"/I{sdk/'Include'}", HERE/"live.cpp", "/link", f"/LIBPATH:{sdk/'Lib'}", "vulkan-1.lib")
 
         def execute(*cmd):
             return subprocess.check_output([tmp/"live.exe", *cmd], cwd=tmp, text=True)
@@ -98,6 +105,38 @@ def acquire(args):
             return None
         logs.update(pack(execute("run", str(51970+i)) for i in LAUNCHES))
         return logs
+
+
+def compare(records, audit):
+    """Recompute per-phase mistakes without inventing a transition cost."""
+    for i in (1, 4):
+        smooth = {17*j % 64 for j in range(i)}
+        counts = [0]*5
+        for start in range(64):
+            pattern = {(start+17*j) % 64 for j in range(4)}
+            counts[len(pattern & smooth)] += 1
+        if sum(counts) != 64 or counts[4] != int(i == 4):
+            raise ValueError("invalid probe intersection distribution")
+        print(i, "easy strips. Matches 0..4 under a uniform starting strip", counts,
+              "P(all 64 first probes easy) under independence", f"{(i/64)**64:.4g}")
+    for paths in (STRESS[:4], STRESS[4:]):
+        misses = 0
+        at_cost = []
+        best_cost = []
+        margins = []
+        for path, p in product(paths, FRAMES):
+            times = [median(median(records[path, p, i, r][m] for r in ROUNDS)
+                            for i in LAUNCHES) for m in METHODS[:3]]
+            route = int(audit[path, p]["mode"])
+            at_cost.append(times[route])
+            best_cost.append(min(times))
+            if times[route] != min(times):
+                misses += 1
+                margins.append(times[route]-min(times))
+                print(" miss", path, p, METHODS[route], "vs", METHODS[times.index(min(times))],
+                      f"{margins[-1]:.3f} us")
+        print(paths, misses, "misses in 32 phases, isolated excess",
+              f"{sum(margins):.3f} us, {100*(sum(at_cost)/sum(best_cost)-1):.3f}% above hindsight")
 
 
 def report(logs, detail):
@@ -112,6 +151,8 @@ def report(logs, detail):
             trials[k] = values
     if set(trials) != set(product(PATHS, SCOPES, LAUNCHES, ROUNDS)):
         raise ValueError("incomplete trials")
+    if PATHS == STRESS:
+        compare(trials, audit)
     print(len(trials)*len(METHODS), "trials in microseconds, 8-frame sequences in order", *METHODS)
     totals = {m: [] for m in METHODS}
     for path in PATHS:
@@ -142,27 +183,29 @@ def report(logs, detail):
         if detail:
             for p in FRAMES:
                 print("  phase", p, *(f"{phases[m][p]:.3f}" for m in METHODS))
-    print("sum over four new paths", *(f"{sum(totals[m]):.3f}" for m in METHODS))
+    print("sum over last four paths", *(f"{sum(totals[m]):.3f}" for m in METHODS))
     print("savings vs direct (%)", *(f"{100*(1-sum(totals[m])/sum(totals['direct'])):.2f}"
                                       for m in METHODS))
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(stress=False):
+    global PATHS
+    PATHS = STRESS if stress else ORIGINAL
+    parser = argparse.ArgumentParser(description="Check the probe stress test." if stress else __doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", action="store_true")
     mode.add_argument("--check-only", action="store_true")
     parser.add_argument("--sdk", type=Path, default=os.environ.get("VULKAN_SDK"))
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--save", type=Path)
-    parser.add_argument("--read", type=Path, default=HERE/"results")
+    parser.add_argument("--read", type=Path, default=HERE/("stress" if stress else "results"))
     args = parser.parse_args()
     if args.save and (args.save.exists() or not args.run):
         parser.error("use --save with --run and a fresh directory")
     if args.run or args.check_only:
         if not args.sdk or os.name != "nt":
             parser.error("use an x64 MSVC developer prompt with VULKAN_SDK")
-        logs = acquire(args)
+        logs = acquire(args, stress)
         if logs is None:
             raise SystemExit(0)
     else:
@@ -172,3 +215,7 @@ if __name__ == "__main__":
         args.save.mkdir(parents=True)
         for key, content in logs.items():
             (args.save/(key+".csv")).write_text(content, encoding="utf8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
