@@ -45,6 +45,7 @@ def verify_records():
         "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/lane-permutation/bench.py",
+        "hardware/predicted-layout/bench.py",
         "hardware/residual-packets/bench.py",
         "hardware/residual-sequences/bench.py",
         "hardware/residual-sequences/batches.py",

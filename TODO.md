@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a producer choose the depth order from previous fallback patterns and still win after all writes, changes and synchronization? Compare against a fixed four-word layout on unseen sequences. [Research log](reports/2026-12-30.md)
+**Next decision.** With real elapsed time between arrivals, can sharing depth loads improve turnaround after waiting, staging, synchronization and restoring result order? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -52,8 +52,21 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Search algebraic rewrites, common subexpressions and minimax fits](experiments/approximation/panel-algebra/). Check compiled numerical error, register counts and actual GPU latency.
 - [x] [Repeat the computation-frequency comparison](experiments/rendering/repriced-shading/) using the faster arithmetic in direct and adaptive shaders.
 
-- [ ] Measure a producer that writes the selected [slot order](experiments/hardware/lane-permutation/) directly. Test abrupt reversals, random masks and the cost of stale predictions.
+- [x] [Test adaptive depth production](experiments/hardware/predicted-layout/). Measure a producer that writes the selected [slot order](experiments/hardware/lane-permutation/) directly. Test abrupt reversals, random masks and the cost of stale predictions.
 - [ ] Test the [ready receiver schedules](experiments/hardware/residual-sequences/BATCHES.md) with actual arrival order, sparse tile matches, staging, scatter and a latency limit.
+
+## Engine research series
+
+- [ ] Compare SIMD across characters with independent skeleton traversal. Charge packing and skinning.
+- [ ] Measure ray sorting, traversal and restoration of pixel order.
+- [ ] Compare record and component layouts with structural changes and sparse access.
+- [ ] Test conservative mesh visibility and triangle order with depth ties and vertex reuse.
+- [ ] Include cluster updates and omissions in a light record layout comparison.
+- [ ] Measure equality saturation candidates against a compiled arithmetic baseline.
+- [ ] Select a traversal with a measured working-set crossover, including decision cost.
+- [ ] Reuse predictions inside a checked error budget and stress abrupt changes.
+- [ ] Fuse passes with a shared intermediate and measure the full pipeline.
+- [ ] Split a common workload across CPU and GPU with transfers and joining charged.
 
 ## Other workloads to test
 
@@ -145,3 +158,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [51 · Partition simultaneous receivers](experiments/hardware/residual-sequences/BATCHES.md) with register groups, repeated tile reads and held-out timing checks.
 - [x] [52 · Duplicate borders for several receiver levels](experiments/rendering/shadow-frame/BORDERS.md) and measure production, exact seams and whole-frame cost.
 - [x] [53 · Isolate storage order with one compiled pipeline](experiments/hardware/lane-permutation/) for each of two load widths and measure reversals across fallback masks.
+- [x] [54 · Predicting depth order during production](experiments/hardware/predicted-layout/). History saved 20.61% on stable scattered work and lost 12.61% on alternation.
