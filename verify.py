@@ -36,6 +36,8 @@ def verify_records():
         "hardware/simd-fallback/bench.py",
         "linear-algebra/crossing-shadows/bench.py",
         "linear-algebra/online-shadows/bench.py",
+        "linear-algebra/piecewise-motion/bench.py",
+        "linear-algebra/piecewise-motion/gating.py",
         "rendering/curved-reuse/bench.py",
         "rendering/directional-reuse/bench.py",
         "rendering/panel-control/bench.py",

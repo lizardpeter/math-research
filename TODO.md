@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a small number of independent motion estimates handle crossing blockers more reliably than one translation? Include the cost of fitting the partition and the same corrections. [Research log](reports/2026-12-30.md)
+**Next decision.** Does a proof still pay when moving geometry must generate its own coverage masks? Include overlapping blockers, unequal sample weights and setup against a direct control. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -66,7 +66,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [Test directional two-point interpolation](experiments/rendering/directional-reuse/) under changing curvature against both fixed axes, four corners and direct shading.
 - [x] **Low-rank representations.** [Compare shifted SVD, wavelets, runs and learned templates](experiments/linear-algebra/crossing-shadows/) with missing observations and equal byte budgets.
 - [x] [Limit reconstruction to past samples and current observations](experiments/linear-algebra/online-shadows/). Compare false visibility, confidence corrections and worst frames.
-- [ ] Separate motion into independent regions with a cost per boundary and compare over the same observation masks.
+- [x] [Separate motion into independent regions](experiments/linear-algebra/piecewise-motion/) with a cost per boundary. Test retaining a second motion after evidence disappears.
+- [ ] Vary the length of gaps and search for where to split rather than always splitting at the midpoint. Include the search cost.
 - [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
 - [ ] Compare staggered local updates with a dynamic tree. Add fast outliers and migrations across groups. Check peak time and every contact.
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
@@ -101,3 +102,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [21 · Search the full-rate panel expression](experiments/approximation/panel-algebra/) with the same direct controls, new minimax fits, compiled shader statistics and held-out accuracy.
 - [x] [22 · Recheck sharing against the faster shader](experiments/rendering/repriced-shading/) with identical geometry gates, looped and unrolled endpoint controls and same-run direct comparisons.
 - [x] [23 · Track missing samples without future evidence](experiments/linear-algebra/online-shadows/) and spend eight direct checks per frame on uncertain positions or potential light leaks.
+- [x] [24 · Choose one motion or several online](experiments/linear-algebra/piecewise-motion/) with an exact chain solver, equal probe budgets and a follow-up on new masks and changing motion.
