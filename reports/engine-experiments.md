@@ -53,3 +53,15 @@ Compact light records alone saved 1.52% with 1,024 moving lights. AVX2 on eight 
 Of 12 generated shader variants, v10 won calibration. On a new 32-step input it saved 42.92% against the direct expression and 13.70% against hand factoring, at the same reported register count. With one step it lost 2.21% against hand factoring. The largest observed absolute error was 1.34 × 10⁻⁷.
 
 [Method, controls and data](../experiments/hardware/curve-search/)
+
+## 62 · When a matrix traversal should switch
+
+A 64-byte increase in row pitch reversed the choice between plain AVX2 strips and 32×32 blocks on the same 1024² transpose. A timed size rule saved 22.55% at 2048² and lost 13.51% on padded 1024². Include stride in any future tuning table.
+
+[Method, controls and data](../experiments/engine/transpose-choice/)
+
+## 63 · Bounding temporal predictions for moving samples
+
+First-order reuse with an explicit curvature bound reduced slow motion from 333.4 to 61.1 µs at an absolute budget of 1/1,024. Moving the same number of jumping samples from whole packets to one lane of every packet reversed a 64.65% win into a 72.71% loss. The packet distribution deserves a cheap guard.
+
+[Method, controls and data](../experiments/engine/bounded-prediction/)

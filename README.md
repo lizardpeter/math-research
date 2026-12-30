@@ -71,6 +71,8 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Conservative visibility for mesh groups](experiments/engine/mesh-visibility/) | Triangle order, vertex reuse, tiled depth and deterministic ties | With grouped geometry the partial occluder saved 47.21%. Open space cost an extra 5.30%. |
 | [Lighting eight samples per cluster](experiments/engine/cluster-fields/) | Moving lights, changing active sets and RGB accumulation | At 1,024 lights, compact records alone saved 1.52%. AVX2 across samples with separate columns saved 67.62%. |
 | [Choosing compiled expressions from an equality search](experiments/hardware/curve-search/) | Finite polynomial grammar, Vulkan timing and de Casteljau checks | The selected expression saved 13.70% against the hand-factored shader on a new 32-step input. One step lost 2.21%. |
+| [When a matrix traversal should switch](experiments/engine/transpose-choice/) | AVX2 transpose, cache blocking and padded row strides | The size rule saved 22.55% on 2048² but lost 13.51% on padded 1024². Padding changed the preferred traversal. |
+| [Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/) | AVX2, a second derivative bound, edits and discontinuous motion | First-order reuse saved 81.67% on slow motion. With jumps spread across packets it cost 72.71% extra. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
