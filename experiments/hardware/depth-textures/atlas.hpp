@@ -18,7 +18,7 @@ struct Atlas : Device {
     VkImageSubresourceRange sub{VK_IMAGE_ASPECT_DEPTH_BIT, 0, 1, 0, 1};
     bool uploaded = false;
 
-    Atlas(const vector<string> &kernels, bool stats)
+    Atlas(const vector<string> &kernels, bool stats, bool frameConstants = false)
         : Device(1, {}, 1, stats, {}, false,
                  {16 * total, 8 * tiles, 8 * tiles, 4 * total,
                   4 * pixels + 16 * total, 4}) {
@@ -120,6 +120,11 @@ struct Atlas : Device {
         VkPipelineLayoutCreateInfo pl{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
         pl.setLayoutCount = 2;
         pl.pSetLayouts = layouts;
+        VkPushConstantRange frame{VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(U)};
+        if (frameConstants) {
+            pl.pushConstantRangeCount = 1;
+            pl.pPushConstantRanges = &frame;
+        }
         ok(vkCreatePipelineLayout(dev, &pl, nullptr, &full));
         VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR feature{
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR};

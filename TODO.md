@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Do conservative proofs still win when the GPU must create a changing shadow map, project the receivers, filter and shade every pixel of an unseen camera path? [Research log](reports/2026-12-30.md)
+**Next decision.** Can writing a depth attachment directly remove the dominant transfer? After that, can exact one-bit visibility or bounded depth differences beat the stronger direct path? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -33,7 +33,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Test depth textures](experiments/hardware/depth-textures/) with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and three filter widths in separate dispatches. Bound the entire possible final filter or evaluate the reference path.
 - [x] [Vary query order and distance](experiments/hardware/texture-order/) while holding the filter and answer distribution fixed. Separate grouping from address locality.
 - [x] [Charge for binning queries](experiments/hardware/texture-bins/) with duplicate or empty cells and restoring the original order. Compare with direct and proof-only controls.
-- [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
+- [x] [Compare a complete soft-shadow pass](experiments/rendering/shadow-frame/) against its strongest tested direct implementation on held-out camera paths. Record whole-frame times, slowest phases and image differences per device and driver.
 
 **Decision rule.** Retain an exact fast path only for regimes with zero incorrect classifications and repeatable total-time savings after setup. Flag any tail regression. If an inexpensive selector cannot reliably identify a winning regime, keep direct filtering as the default. A speedup on a prepacked buffer alone is insufficient for an engine recommendation.
 
@@ -135,3 +135,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [44 · Detect stale shading choices on the GPU](experiments/scheduling/feedback/) and charge for restarting probes after direct shading.
 - [x] [45 · Sweep exact depth formats and strides](experiments/hardware/residual-packets/) with a wide fallback, subgroup census and two warmup protocols.
 - [x] [46 · Find the AVX2 accumulator spills](experiments/hardware/vector-pressure/) and compare repeated scans, full histograms and lookup tables.
+- [x] [47 · Compare whole GPU shadow frames](experiments/rendering/shadow-frame/) on unseen paths with every output checked and production included.

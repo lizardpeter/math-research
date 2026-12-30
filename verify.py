@@ -64,6 +64,7 @@ def verify_records():
         "rendering/panel-control/bench.py",
         "rendering/triangle-light/bench.py",
         "rendering/shadow-groups/bench.py",
+        "rendering/shadow-frame/bench.py",
         "rendering/panel-grid-gpu/bench.py",
         "rendering/repriced-shading/bench.py",
         "rendering/visibility-reuse-gpu/bench.py",

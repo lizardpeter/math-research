@@ -1,9 +1,11 @@
 // K adjacent PCF samples span K+1 texels on each axis. The returned
 // numerator has denominator 256*K*K. Atlas quadrants have disjoint borders.
+#ifndef SHADOW_FRAME
 [[vk::binding(0,0)]] StructuredBuffer<uint4> queries;
+[[vk::binding(3,0)]] RWStructuredBuffer<float> output;
+#endif
 [[vk::binding(1,0)]] RWStructuredBuffer<float2> blocks;
 [[vk::binding(2,0)]] RWStructuredBuffer<float2> expanded;
-[[vk::binding(3,0)]] RWStructuredBuffer<float> output;
 [[vk::binding(0,1)]] Texture2D<float> depth;
 [[vk::binding(1,1)]] SamplerComparisonState compareDepth;
 [[vk::binding(2,1)]] SamplerState regular;
@@ -138,6 +140,7 @@ float solve(Region r){
     return result;
 }
 
+#ifndef SHADOW_FRAME
 [shader("compute")] [numthreads(128,1,1)]
 void filterDepth(uint3 tid:SV_DispatchThreadID){
 #ifndef REPACK
@@ -186,3 +189,4 @@ void filterDepth(uint3 tid:SV_DispatchThreadID){
     output[tid.x]=solve(r);
 #endif
 }
+#endif
