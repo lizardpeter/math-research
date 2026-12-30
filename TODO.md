@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How long should a shader choice last? Time reusing a past decision against fresh probes and fixed shading, including sudden changes and the slowest frame. [Research log](reports/2026-12-30.md)
+**Next decision.** Can a second receiver direction or waiting for repeat evidence avoid rebuilding a shadow proof on every change? Charge for all reads, writes and extra storage. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -82,7 +82,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [Measure actual mixed-pipeline execution](experiments/scheduling/live-choice/), switching, synchronization and prediction costs on unseen paths. Compare sequence and worst phase.
 - [x] [Stress near-tie decisions and misaligned probes](experiments/scheduling/live-choice/STRESS.md). Compare the costs of misses and the worst phases.
 - [x] [Compare seeded and fixed probe starts](experiments/scheduling/probe-cost/) on identical surfaces. Include prediction cost, a switch margin and removal of an impossible route.
-- [ ] Reuse a decision across multiple frames. Count the saved work, indirect command cost, stale predictions and worst frame under abrupt changes.
+- [x] [Reuse a decision across multiple frames](experiments/scheduling/probe-cost/HOLD.md). Measure the saved work, indirect command cost, stale predictions and worst phase under abrupt changes.
+- [ ] Measure the cost of detecting a stale decision from current fallback counts. Include switches away from direct shading.
 
 ## Completed experiments
 
@@ -118,3 +119,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [30 · Handle exceptions to shared motion](experiments/geometry/motion-outliers/) and compare AVX2, global grids, staggered local updates and a dynamic tree on ten trajectories.
 - [x] [31 · Integrate projected triangles](experiments/rendering/triangle-light/) including projection, textured lighting, overlapping blockers and sampling at measured time ceilings.
 - [x] [32 · Charge for sampling and switching](experiments/scheduling/probe-cost/) on identical moving surfaces, with faster lighting and a reduced two-method selector.
+- [x] [33 · Reuse an indirect command](experiments/scheduling/probe-cost/HOLD.md) for two, four or eight frames while preserving per-pixel geometry checks.

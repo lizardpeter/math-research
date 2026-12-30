@@ -24,6 +24,7 @@ PATHS = sum(SUITES.values(), ())
 METHODS = "direct corners lines known fixed jitter fixedMargin jitterMargin pair".split()
 LAUNCHES, ROUNDS, PHASES = range(1, 6), range(7), range(8)
 FILES = ("check", "stats", *SUITES)
+HELD = False
 
 
 def rows(raw):
@@ -62,9 +63,9 @@ def audit(logs):
                 or not 0 <= int(row["corner_reuse"]) <= 393216
                 or not 0 <= int(row["line_reuse"]) <= 262144
                 or any(not 0 <= float(row[k]) <= limit for k, limit in limits.items())
-                or routes != [int(row[k]) for k in METHODS[4:8]] or 2 in routes[2:]):
+                or routes != [int(row[k]) for k in ("fixed", "jitter", "fixedMargin", "jitterMargin")] or 2 in routes[2:]):
             raise ValueError(("bad decision record", key))
-        if name in SUITES["alignment"]:
+        if name in SUITES.get("alignment", ()):
             offset = 7 if name.startswith("shift") else 0
             for salt, observed in ((0, (fc, fl)), (seed, (jc, jl))):
                 hard = sum((start(r, p, salt)-start(r, p, 0)-offset) % 64 not in
@@ -109,7 +110,7 @@ def pack(streams):
 def acquire(args):
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
-        compile_study(tmp, args.sdk.resolve())
+        compile_study(tmp, args.sdk.resolve(), HELD)
 
         def run(*cmd):
             return subprocess.check_output([tmp/"cost.exe", *cmd], cwd=tmp, text=True)
@@ -181,15 +182,21 @@ def report(logs, detail):
           sum(summary[n, 8, 'pair'] < summary[n, 8, 'jitterMargin'] for n in PATHS), "paths")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(study=None):
+    global HELD, SUITES, PATHS, METHODS, FILES
+    if study:
+        HELD = True
+        SUITES, METHODS = study.SUITES, study.METHODS
+        PATHS = sum(SUITES.values(), ())
+        FILES = ("check", "stats", *SUITES)
+    parser = argparse.ArgumentParser(description=study.__doc__ if study else __doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", action="store_true")
     mode.add_argument("--check-only", action="store_true")
     parser.add_argument("--sdk", type=Path, default=os.environ.get("VULKAN_SDK"))
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--save", type=Path)
-    parser.add_argument("--read", type=Path, default=HERE/"results")
+    parser.add_argument("--read", type=Path, default=HERE/("hold" if HELD else "results"))
     args = parser.parse_args()
     if args.save and (args.save.exists() or not args.run):
         parser.error("use --save with --run and a fresh directory")
@@ -202,7 +209,10 @@ def main():
             return
     else:
         logs = {key: (args.read/(key+".csv")).read_text(encoding="utf8") for key in FILES}
-    report(logs, args.detail)
+    if study:
+        study.report(logs, args.detail)
+    else:
+        report(logs, args.detail)
     if args.save:
         args.save.mkdir(parents=True)
         for key, content in logs.items():

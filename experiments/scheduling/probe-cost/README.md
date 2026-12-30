@@ -63,4 +63,4 @@ The shared strip tests were extracted from the earlier selector. All ten earlier
 
 Five launches vary order and seed. There are two warm-ups and seven shuffled timing rounds for each path and scope, with isolated phases 0 through 7 and a separately timed full sequence labeled 8. Report medians of the five launch medians. Peak means the largest isolated phase median. Pooled p95 is nearest rank over 35 observations per sequence. The 45,360 measured GPU intervals exclude host recording, shader compilation, upload, readback, validation and presentation.
 
-**Next test.** Keep the selected method for several frames, continue testing every pixel's geometric condition and charge for reading the cached decision. Vary motion speed, force abrupt switches and count both the saved probes and the cost of acting on stale predictions. Compare with a producer-supplied hint if one becomes available.
+**Follow-up.** [Reusing a shader choice across frames](HOLD.md) measures how a single frame of timing difference changes the cost of a stale choice. Every reused command still reads the current surface.

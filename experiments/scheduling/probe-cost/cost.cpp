@@ -1,8 +1,41 @@
 #include "../../rendering/directional-reuse/gate.hpp"
 #include "../live-choice/stress.hpp"
 
+#ifndef HOLD
+#define HOLD 0
+#endif
 constexpr int frames = 8;
 constexpr U span = 512;
+#if HOLD
+const vector<string> paths = {"smooth", "ripples", "cross",      "blink", "block2", "block4",
+                              "early",  "late",    "smoothWave", "triad", "grain",  "pulse"};
+enum Method {
+    Direct,
+    Corners,
+    Lines,
+    Known,
+    Jitter,
+    Jitter2,
+    Jitter4,
+    Jitter8,
+    Pair,
+    Pair2,
+    Pair4,
+    Pair8,
+    Count
+};
+const vector<string> methods = {"direct",  "corners", "lines", "known", "jitter", "jitter2",
+                                "jitter4", "jitter8", "pair",  "pair2", "pair4",  "pair8"};
+bool pairMode(int m) { return m >= Pair; }
+bool marginMode(int m) { return pairMode(m); }
+bool randomStart(int) { return true; }
+int sourcePhase(int m, int p) {
+    if (m <= Known)
+        return p;
+    int stride = 1 << ((m - Jitter) % 4);
+    return p - p % stride;
+}
+#else
 const vector<string> paths = {"smooth",   "ripples",  "cross",  "blink",  "boxMix", "lineMix",
                               "fineDust", "boundary", "cover1", "shift1", "cover4", "shift4",
                               "grain",    "sparse",   "wedge",  "pulse"};
@@ -10,7 +43,27 @@ enum Method { Direct, Corners, Lines, Known, Fixed, Jitter, FixedMargin, JitterM
 const vector<string> methods = {"direct", "corners",     "lines",        "known", "fixed",
                                 "jitter", "fixedMargin", "jitterMargin", "pair"};
 
+bool pairMode(int m) { return m == Pair; }
+bool marginMode(int m) { return m >= FixedMargin; }
+bool randomStart(int m) { return m != Fixed && m != FixedMargin; }
+int sourcePhase(int, int p) { return p; }
+#endif
+
 vector<Input> surfaceFor(const string &name, int p) {
+#if HOLD
+    if (name == "block2")
+        return generate((p / 2) % 2 ? "cross" : "smooth", p);
+    if (name == "block4")
+        return generate(p >= 4 ? "cross" : "smooth", p);
+    if (name == "early")
+        return generate(p >= 3 ? "cross" : "smooth", p);
+    if (name == "late")
+        return generate(p >= 5 ? "cross" : "smooth", p);
+    if (name == "smoothWave")
+        return generate(p >= 4 ? "ripples" : "smooth", p);
+    if (name == "triad")
+        return generate(p >= 6 ? "cross" : p >= 3 ? "ripples" : "smooth", p);
+#endif
     if (find(stressPaths.begin(), stressPaths.end(), name) != stressPaths.end())
         return stressFrame(name, p);
     if (name == "blink")
@@ -115,8 +168,9 @@ struct Stream {
     void bind(const string &key) {
         vkCmdBindPipeline(g.cb, VK_PIPELINE_BIND_POINT_COMPUTE, g.pipelines.at(key));
     }
-    bool randomStart(int m) { return m != Fixed && m != FixedMargin; }
-    Vote vote(int m, int p) { return randomStart(m) ? randomized[p] : deterministic[p]; }
+    Vote vote(int m, int p) {
+        return randomStart(m) ? randomized[sourcePhase(m, p)] : deterministic[p];
+    }
     void dispatch(int p, int m) {
         if (m <= Known) {
             int route = m == Known ? randomized[p].route(false) : m;
@@ -125,24 +179,34 @@ struct Stream {
             vkCmdDispatch(g.cb, route ? 32 : 64, route ? 128 : 64, 1);
             return;
         }
-        U flags = U(p) | (m >= FixedMargin ? 8u : 0u) | (randomStart(m) ? seed << 4 : 0u);
-        g.bind(p, flags + 1);
-        bind(m == Pair ? "probe2" : "probe");
-        vkCmdDispatch(g.cb, 64, 1, 1);
-        g.sync();
-        bind(m == Pair ? "pick2" : "pick");
-        vkCmdDispatch(g.cb, 1, 1, 1);
-        g.barrier(g.CS, g.CS | VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT, VK_ACCESS_SHADER_WRITE_BIT,
-                  VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_INDIRECT_COMMAND_READ_BIT);
+        int start = sourcePhase(m, p);
+        if (start == p) {
+            U flags = U(p) | (marginMode(m) ? 8u : 0u) | (randomStart(m) ? seed << 4 : 0u);
+            g.bind(p, flags + 1);
+            bind(pairMode(m) ? "probe2" : "probe");
+            vkCmdDispatch(g.cb, 64, 1, 1);
+            g.sync();
+            bind(pairMode(m) ? "pick2" : "pick");
+            vkCmdDispatch(g.cb, 1, 1, 1);
+            g.barrier(g.CS, g.CS | VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT, VK_ACCESS_SHADER_WRITE_BIT,
+                      VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_INDIRECT_COMMAND_READ_BIT);
+        }
         g.bind(p, p + 1);
-        for (int i = 0; i < (m == Pair ? 2 : 3); i++) {
+        for (int i = 0; i < (pairMode(m) ? 2 : 3); i++) {
             if (i)
                 g.sync();
             bind(methods[i]);
-            vkCmdDispatchIndirect(g.cb, g.bufs[3].id, 4ull * (p * span + i * 3));
+            vkCmdDispatchIndirect(g.cb, g.bufs[3].id, 4ull * (start * span + i * 3));
         }
     }
     double measure(int method, int phase, bool check) {
+        // An isolated hit needs its actual prior command in place. Prepare
+        // it in a separate submission. Full sequences always start cold.
+        if (phase < frames && sourcePhase(method, phase) != phase) {
+            g.start();
+            dispatch(sourcePhase(method, phase), method);
+            g.submit();
+        }
         g.start();
         if (check) {
             vkCmdFillBuffer(g.cb, g.bufs[1].id, 0, sizeof(Output) * pixels * frames, 0xffffffffu);
@@ -203,12 +267,12 @@ struct Stream {
         for (int launch = 1; launch <= 5; launch++) {
             setSeed(launch);
             for (int m = Known; m < Count; m++) {
-                if (launch > 1 && (m == Fixed || m == FixedMargin))
+                if (launch > 1 && !randomStart(m))
                     continue;
                 measure(m, frames, true);
                 const auto *out = static_cast<const Output *>(g.ptr);
                 for (int p = 0; p < frames; p++) {
-                    int route = vote(m, p).route(m >= FixedMargin);
+                    int route = vote(m, p).route(marginMode(m));
                     test(!memcmp(out + p * pixels, &fixed[route][p * pixels], sizeof(Output) * pixels),
                          "incorrect routed pixel");
                 }
@@ -220,11 +284,11 @@ struct Stream {
                 auto *ptr = static_cast<const U *>(g.ptr);
                 for (int p = 0; p < frames; p++) {
                     auto v = vote(m, p);
-                    auto *cmd = ptr + p * span;
-                    test(cmd[9] == U(v.c + (m == Pair ? 0 : v.l * 1024)), "probe votes");
-                    int mode = v.route(m >= FixedMargin);
-                    test(m != Pair || mode != 2, "eliminated choice needed");
-                    for (int k = 0; k < (m == Pair ? 2 : 3); k++) {
+                    auto *cmd = ptr + sourcePhase(m, p) * span;
+                    test(cmd[9] == U(v.c + (pairMode(m) ? 0 : v.l * 1024)), "probe votes");
+                    int mode = v.route(marginMode(m));
+                    test(!pairMode(m) || mode != 2, "eliminated choice needed");
+                    for (int k = 0; k < (pairMode(m) ? 2 : 3); k++) {
                         test(cmd[k * 3] == (k ? 32u : 64u) && cmd[k * 3 + 1] == (k ? 128u : 64u) &&
                                  cmd[k * 3 + 2] == U(k == mode),
                              "command extent");
@@ -281,7 +345,7 @@ int main(int argc, char **argv) try {
         cout << "path,phase,round,method,total_us\n";
     int launch = check ? 0 : stoi(argv[2]);
     test(check || (launch >= 1 && launch <= 5), "launch");
-    mt19937 rng(46705 + launch);
+    mt19937 rng(46705 + launch + 12331 * HOLD);
     auto order = paths;
     if (!check)
         shuffle(order.begin(), order.end(), rng);
@@ -293,7 +357,9 @@ int main(int argc, char **argv) try {
         }
         stream.setSeed(launch);
         vector<int> phases = {0, 1, 2, 3, 4, 5, 6, 7, frames};
-        vector<int> schedule = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+        vector<int> schedule;
+        for (int m = 0; m < Count; m++)
+            schedule.push_back(m);
         shuffle(phases.begin(), phases.end(), rng);
         for (auto p : phases)
             for (int round = -2; round < 7; round++) {

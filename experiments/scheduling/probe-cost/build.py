@@ -7,7 +7,7 @@ AXIS = HERE.parents[1] / "rendering" / "directional-reuse"
 ALGEBRA = HERE.parents[1] / "approximation" / "panel-algebra"
 
 
-def compile_study(tmp, sdk):
+def compile_study(tmp, sdk, hold=False):
     def build(*cmd):
         subprocess.run(cmd, cwd=tmp, check=True)
 
@@ -29,4 +29,4 @@ def compile_study(tmp, sdk):
               f"-DMODE={mode}", "-DEXPAND=1", *flags, "-o", file)
         build(sdk/"Bin/spirv-val.exe", "--target-env", "vulkan1.2", file)
     build("cl.exe", "/O2", "/openmp", "/arch:AVX2", "/EHsc", "/nologo", "/std:c++17",
-          f"/I{sdk/'Include'}", HERE/"cost.cpp", "/link", f"/LIBPATH:{sdk/'Lib'}", "vulkan-1.lib")
+          f"/DHOLD={int(hold)}", f"/I{sdk/'Include'}", HERE/"cost.cpp", "/link", f"/LIBPATH:{sdk/'Lib'}", "vulkan-1.lib")
