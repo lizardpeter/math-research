@@ -42,6 +42,7 @@ def verify_records():
         "hardware/layout-search/offset.py",
         "hardware/shadow-packets/bench.py",
         "hardware/shadow-reuse/bench.py",
+        "hardware/shadow-stages/bench.py",
         "hardware/shadow-updates/bench.py",
         "hardware/simd-fallback/bench.py",
         "linear-algebra/crossing-shadows/bench.py",

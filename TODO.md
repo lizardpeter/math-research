@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How much of a reusable shadow query goes to conversion, building the proof, synchronization and filtering? Measure GPU buffer allocations and fill in the missing sequence lengths. [Research log](reports/2026-12-30.md)
+**Next decision.** How well can fallback counts predict the value of reuse on unseen, irregular inputs? Test the two original working sets and change spatial distribution independently of the fallback fraction. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -19,7 +19,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 
 ### Stress the winner
 
-- [ ] Profile individual conversion, build, barrier and query costs in separate diagnostic runs. Record measured peak allocation for the end-to-end path.
+- [x] [Profile conversion, construction, barriers and queries](experiments/hardware/shadow-stages/) in separate GPU trials. Measure live buffer allocations and identify the limits of the barrier timings.
 - [x] Repeat on grouped, scattered and rough depth at 32 MiB.
 - [ ] Add irregular fallback, both original working sets and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
 - [x] [Update moving and disappearing occluders](experiments/hardware/shadow-updates/) at 0%, 1%, 5%, 25%, 50% and 100%, plus a fine sweep at high change. Detect state transitions on the GPU from exact flags.
@@ -121,3 +121,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [32 · Charge for sampling and switching](experiments/scheduling/probe-cost/) on identical moving surfaces, with faster lighting and a reduced two-method selector.
 - [x] [33 · Reuse an indirect command](experiments/scheduling/probe-cost/HOLD.md) for two, four or eight frames while preserving per-pixel geometry checks.
 - [x] [34 · Combine two slope proofs](experiments/geometry/slope-chords/) using a division-free weight search, compact storage, integer rounding and a repeated-slope replacement control.
+- [x] [35 · Measure shadow setup stages](experiments/hardware/shadow-stages/) and live Vulkan buffer allocations. Fill the missing five-, six- and seven-batch comparisons.

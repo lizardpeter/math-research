@@ -44,6 +44,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Changing the shader probe locations](experiments/scheduling/probe-cost/) | Fixed and seeded starting strips, a calibrated margin and pruning | Moving the probes cut an aligned failure by 27.53%. Removing a choice that could never win saved 2.004 μs per frame. |
 | [Reusing shader decisions](experiments/scheduling/probe-cost/HOLD.md) | Refresh indirect commands every one, two, four or eight frames | Moving the transition one frame turned a 5.48% saving into an 8.84% slowdown. |
 | [Two stored directions](experiments/geometry/slope-chords/) | Delayed replacement, weighted depth inequalities, lossless packing | An integer comparison cut eight batches from 1,755.1 to 589.8 μs on a fractional ridge. Independent slopes lost to direct. |
+| [Cost of rearranging the taps](experiments/hardware/shadow-stages/) | Stage timestamps, additional barriers, allocation measurements and full runs | Conversion plus a separate build first won at six batches. Fusion first won at four, retaining the same peak buffer allocation. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

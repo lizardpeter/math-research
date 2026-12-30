@@ -17,13 +17,19 @@ struct Device {
     VkCommandBuffer cb;
     VkDevice dev;
     Buf bufs[6]{};
+    // Per-buffer VkDeviceMemory allocations. All live until ~Device().
+    struct Reservation {
+        VkDeviceSize requested, allocated;
+        U type, heap, flags;
+    };
+    vector<Reservation> reservations;
     void *ptr = nullptr;
     uint64_t mask;
     static constexpr VkDeviceSize bytes = N * sizeof(int);
     Device(const Device &) = delete;
     Device &operator=(const Device &) = delete;
     Device(U batches, const vector<string> &entries, U views = 1, bool diagnostics = false,
-           vector<VkDeviceSize> offsets = {}, bool indirect = false) {
+           vector<VkDeviceSize> offsets = {}, bool indirect = false, vector<VkDeviceSize> sizes = {}) {
         test(views > 0 && views <= 8, "Invalid view count");
         if (offsets.empty())
             for (U i = 0; i < views; i++)
@@ -110,18 +116,23 @@ struct Device {
             ai.memoryTypeIndex = i;
             ok(vkAllocateMemory(dev, &ai, nullptr, &b.mem));
             ok(vkBindBufferMemory(dev, b.id, b.mem, 0));
+            reservations.push_back({size, ai.allocationSize, i, mp.memoryTypes[i].heapIndex,
+                                    mp.memoryTypes[i].propertyFlags});
             return b;
         };
 
-        bufs[0] = createBuffer(bytes * 64, false);
-        bufs[1] = createBuffer(bytes * 3 * batches, false);
-        bufs[2] = createBuffer(bytes * 4, false);
-        bufs[3] = createBuffer(bytes * batches, false, indirect);
-        bufs[4] = createBuffer(bytes * (128 + 3 * batches), true);
         for (auto off : offsets)
             test(off % prop.limits.minStorageBufferOffsetAlignment == 0,
                  "Unsupported storage descriptor alignment");
-        bufs[5] = createBuffer(*max_element(offsets.begin(), offsets.end()) + bytes * 64, false);
+        VkDeviceSize end = *max_element(offsets.begin(), offsets.end()) + bytes * 64;
+        if (sizes.empty())
+            sizes = {bytes * 64, bytes * 3 * batches, bytes * 4, bytes * batches,
+                     bytes * (128 + 3 * batches), end};
+        test(sizes.size() == 6 && (views == 1 || sizes[5] >= end), "buffer layout");
+        for (U j = 0; j < 6; j++) {
+            test(sizes[j] > 0, "empty buffer");
+            bufs[j] = createBuffer(sizes[j], j == 4, j == 3 && indirect);
+        }
         ok(vkMapMemory(dev, bufs[4].mem, 0, VK_WHOLE_SIZE, 0, &ptr));
         VkDescriptorSetLayoutBinding binds[5]{};
         for (U j = 0; j < 5; j++)
@@ -151,7 +162,8 @@ struct Device {
                 VkDescriptorBufferInfo bi{bufs[j == 4 ? 5 : j].id, 0, VK_WHOLE_SIZE};
                 if (j == 4) {
                     bi.offset = offsets[v];
-                    bi.range = bytes * 64;
+                    test(sizes[5] > offsets[v], "descriptor starts outside the buffer");
+                    bi.range = min(bytes * 64, sizes[5] - offsets[v]);
                 }
                 VkWriteDescriptorSet w{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
                 w.dstSet = sets[v];
