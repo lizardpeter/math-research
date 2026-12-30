@@ -2,6 +2,10 @@
 
 Reproducible experiments in mathematical optimization. Each study starts with a problem and a conventional method, then tests what another representation, algorithm, or implementation changes. Counterexamples and regressions belong alongside improvements.
 
+**Start here** · [Research backlog and next experiment](TODO.md) · [Open questions](QUESTIONS.md) · [Study template](STUDY.md)
+
+The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOUT.md) follows one GPU subgroup from its visibility decisions to its memory accesses. It explains why the same proof can save time or lose it. [Experiment 8](TODO.md#experiment-8) will test how much reuse pays for the setup.
+
 ## Experiments
 
 | Problem | Methods | What the test establishes |
@@ -12,7 +16,7 @@ Reproducible experiments in mathematical optimization. Each study starts with a 
 | [Adapting to moving shadows and depth edges](experiments/rendering/visibility-reuse-gpu/) | Exact fixed-point projection, visibility-mask differences, GPU scheduling | The adaptive pass saved 10.7% against fused direct shading over a 24-frame sequence. The slowest phase cost more. Includes 10,800 timings and an exhaustive projection test. |
 | [Compressing a moving edge](experiments/linear-algebra/moving-shadow/) | Truncated SVD, Haar wavelets, coordinate alignment | One moving step needs rank 243 of 256 for 1% relative Frobenius error. A change of coordinates represents it exactly. |
 | [Skipping depth comparisons](experiments/geometry/depth-bounds/) | Min/max intervals, plane prediction, residual bounds | Plane prediction finds many more uniform sloped tiles. Simple min/max wins on flat tiles. |
-| [When skipping work helps the CPU and GPU](experiments/hardware/shadow-packets/) | AVX2, Vulkan subgroups, register counts, depth layout, build cost | With 87.5% coverage, the original packet test slowed down when hard queries were scattered. Reorganizing fallback and loads helped on both devices. Rebuilding all summaries for one use lost. |
+| [When skipping work helps the CPU and GPU](experiments/hardware/shadow-packets/) | AVX2, Vulkan subgroups, register counts, depth layout, build cost | With 87.5% coverage, the original packet test slowed down when hard queries were scattered. Reorganizing fallback and loads helped on both devices. Rebuilding the full 32 MiB case for one use lost. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
@@ -38,4 +42,4 @@ The runner checks numerical assertions and reports the results. It leaves the re
 
 Keep each question under `experiments/<area>/<problem>/`. Use the [study template](STUDY.md) and add a row to this index. A useful study makes it possible to reproduce a comparison, identify where the candidate fails, and decide which measurement would change the conclusion.
 
-[Open questions](QUESTIONS.md) collects ideas for further research in rendering, simulation, numerical methods, and scheduling.
+Link a completed study from the [backlog](TODO.md) and record the next measurement that could change the decision.

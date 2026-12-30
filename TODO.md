@@ -1,0 +1,71 @@
+# Research backlog
+
+**Can a depth summary save time over its whole lifetime?** [The layout experiment](experiments/hardware/shadow-packets/LAYOUT.md) found a fast query path and an expensive rebuild. Measuring them together comes before a wider search for layouts.
+
+Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
+
+## Experiment 8
+
+**Measure the cost of building once and querying many times.** The starting fixture is the scattered 32 MiB slope case from [Experiment 7](experiments/hardware/shadow-packets/). The simple cost model predicts a first win at two batches on the GTX 970 and three on the i7-6700K with data already laid out. Neither threshold has been timed as a sequence. Two GPU batches leave just 27 μs for extra work.
+
+### First comparison
+
+- [ ] Keep the existing results intact. Start from the [harness](experiments/hardware/shadow-packets/packets.cpp) and [shaders](experiments/hardware/shadow-packets/packets.slang). Replay the original controls before adding new methods.
+- [ ] Hold the depth array fixed for 1, 2, 3, 4, 8 and 16 batches of 131,072 queries. Change receiver positions or planes each batch. Give every method the same sequence and retain the answers for independent checking.
+- [ ] Compare the fastest direct path with a full rebuild per batch, one build reused across batches, and reuse with packing charged. Start all end-to-end comparisons from the same input representation. Give the direct paths the same opportunity to amortize conversion.
+- [ ] Time the entire sequence in one interval. Include allocation if incurred per sequence, conversion, classification, summary writes, barriers, dispatches, fallback and any sorting or scatter back to original order. Measure the stages separately in diagnostic runs.
+- [ ] Check every integer answer against direct enumeration. Change a single depth value at a time, including a fitted corner, and force a query that depends on it. Reject any stale answer or incorrect early exit.
+- [ ] Save paired launch data, per-sequence median and p95, peak memory and the first measured winning batch count. Compare actual totals to the [estimate](experiments/hardware/shadow-packets/LAYOUT.md#when-might-a-rebuild-pay-for-itself). Record where the estimate fails.
+
+### Stress the winner
+
+- [ ] Repeat with grouped, scattered and irregular fallback, both original working sets, rough depth and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
+- [ ] Update 0%, 1%, 5%, 25%, 50% and 100% of tiles between batches. Try both isolated changes and moving contiguous regions. Include detection and tracking of changed tiles. Check both moving and disappearing occluders.
+- [ ] Compare min/max alone, plane bounds alone and their intersection. Include the storage and bandwidth cost of carrying both summaries.
+- [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
+- [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
+
+**Decision rule.** Retain an exact fast path only for regimes with zero incorrect classifications and repeatable total-time savings after setup. Flag any tail regression. If an inexpensive selector cannot reliably identify a winning regime, keep direct filtering as the default. A speedup on a prepacked buffer alone is insufficient for an engine recommendation.
+
+## Automated layout and shader search
+
+**Start small.** Use the shadow test as the first workload. [Search design and controls](QUESTIONS.md#can-a-search-find-a-better-memory-layout)
+
+- [ ] Compare one, two, four and eight consecutive samples per tile. Hold logical order, comparison arithmetic and output fixed. Vary scalar versus vector loads on the same packed representation, then vary unrolling and accumulation independently. Check compiled code for variants the compiler merged.
+- [ ] Test CPU SIMD across queries, across samples and with a switch on the unresolved mask. Test GPU workgroup size, lane assignment and optional work compaction. Charge for queue construction and restoring order.
+- [ ] Sweep alignment, padding, blocking, traversal order and precision. Keep exact integer variants separate from lossy compression and approximations with error budgets.
+- [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
+- [ ] Select on training fixtures. Compare the winner with the hand-tuned control and the best single fixed variant on unseen scenes and another architecture. Report search time, binary size and runtime selection cost. Retain direct fallback.
+- [ ] Extend the search to algebraic rewrites, common subexpressions, minimax fits and computation frequency. Recheck numerical error under the compiled rounding rules. Test whether a lower register count improves measured performance.
+
+## Other workloads to test
+
+Each row is a candidate for the same measurement approach. The existing shadow results give no speedup estimate for these workloads.
+
+| Area | First comparison | Include in the cost or correctness check |
+| --- | --- | --- |
+| Lighting | Complete light records vs separate arrays for fields read together | Cluster list traversal, animated updates, missing lights |
+| Geometry | Original triangle order vs spatially grouped mesh data | Reordering, vertex reuse, conservative visibility and depth ties |
+| Shadows | Direct texture filtering vs summaries updated only where needed | The full [Experiment 8](#experiment-8) sequence |
+| Physics | Scalar pairs vs SIMD batches and separation bounds with expiry times | Invalidation after motion changes, missed contacts, worst tick |
+| Animation | Per-bone transforms vs SIMD across characters sharing a skeleton | Hierarchy dependencies, packing, skinning and pose error |
+| Ray tracing | Original ray order vs direction or spatial grouping | Sorting, traversal coherence, restoring pixel order |
+| Entity systems | Per-entity records vs contiguous component blocks | Iteration time, structural changes, sparse access and synchronization |
+
+## Independent research tracks
+
+- [ ] **Adaptive shading.** Test continuous depth, colored emitters, normal detail and moving highlights. Measure the slowest phases alongside average time. Keep uncertain pixels on the reference path.
+- [ ] **Low-rank representations.** Track crossing shadow edges with unknown motion. Compare shifted bases, sparse wavelets and direct tracking at equal storage cost, including motion estimation.
+- [ ] **Geometric proofs over time.** Predict when separated pairs must be checked again. Compare with an optimized broad phase and verify every decision by exhaustive replay.
+- [ ] **Control variates.** Use a cheap analytic light integral as a predictor for partial visibility. Compare variance and bias per millisecond over independent seeds.
+- [ ] **Scheduling.** Allocate a fixed error budget across measured implementations. Compare fixed, greedy and optimized policies with switching and synchronization included.
+
+## Completed experiments
+
+- [x] [1 · Bound spatial reuse of panel lighting](experiments/rendering/panel-irradiance/) with full-rate normals.
+- [x] [2 · Test low rank on a moving edge](experiments/linear-algebra/moving-shadow/) against Haar wavelets and a change of coordinates.
+- [x] [3 · Search FP32 polygon-edge approximations](experiments/approximation/polygon-edge/) and check the restricted input domain.
+- [x] [4 · Prove uniform depth comparisons](experiments/geometry/depth-bounds/) on an integer grid.
+- [x] [5 · Time the panel grid on a GPU](experiments/rendering/panel-grid-gpu/), including the single-light regression.
+- [x] [6 · Compare adaptive methods under motion](experiments/rendering/visibility-reuse-gpu/) against fused direct shading.
+- [x] [7 · Measure AVX2 and GPU shadow filtering](experiments/hardware/shadow-packets/) with equal coverage and different fallback distributions.

@@ -31,7 +31,7 @@ The tests made zero incorrect classifications across 24,576 tiles. On flat tiles
 
 Run `python depth_check.py` with NumPy. [The test](depth_check.py) uses PCG64 seed 1729. It scales the plane by seven to eliminate fractions. The selected ranges fit in signed 64-bit arithmetic. It checks containment of the brute-force difference interval as well as every non-unknown decision.
 
-Three plane coefficients and two extrema require more storage and preprocessing than two extrema. A hardware study should compare all three representations, account for cache traffic and hierarchy updates, and measure coherent groups of skipped taps.
+The [CPU and GPU follow-up](../../hardware/shadow-packets/) folds the plane intercept into the two residual extrema, storing two slopes and two extrema. It compares the plane and min/max tests, including build times and the number of groups able to skip the filter. The joint test and incremental updates remain [open experiments](../../../TODO.md#experiment-8).
 
 Real filters may sample between texel centers. Include the entire bilinear footprint, the receiver reference used for each contributing texel, slope bias, quantization, border handling and every possible filter radius. Reversed depth changes the inequalities. Unknown coverage always requires the original path. The experiment covers point comparisons on the stated grid.
 

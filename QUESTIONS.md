@@ -1,12 +1,29 @@
 # Open questions
 
-These proposals have no measured speedup yet. Each has a control and a condition that could make the idea fail.
+These questions build on the [recorded experiments](README.md#experiments). The [backlog](TODO.md) tracks which comparisons are complete and what to try next.
+
+## Can a search find a better memory layout?
+
+The [shadow layout study](experiments/hardware/shadow-packets/LAYOUT.md) found a large gain for sparse GPU work when the shader could read four consecutive samples from one tile. The same change helped much less when every lane needed data. The useful design question is which layout, instruction sequence and assignment of lanes work together on a given device.
+
+Start with an offline search. Treat the producer and consumer as a pair. A packed representation has a different cost when a previous pass can write it directly than when an extra pass must convert a texture. Generate a small set of equivalent candidates first. Expand the search only where measurements separate them.
+
+| Choice | Candidate variations | Control |
+| --- | --- | --- |
+| Storage | Field order, alignment, padding, block size, lossless packing | Same values, access order and output |
+| Execution | SIMD across queries or samples, workgroup dimensions, grouping by unresolved mask | Same logical work, including any reordering cost |
+| Code generation | Load width, loop unrolling, independent accumulators, register lifetimes | Same physical layout and numerical contract |
+| Arithmetic | Equality-preserving rewrites, separately tested bounded approximations | Exact comparison or a declared error limit |
+
+First discard incorrect implementations and duplicates in compiled code. Time the survivors with realistic reuse, changed data and fallback distributions. Keep candidates that improve the tradeoff among total latency, slow frames, memory footprint and error. An implementation is dominated if another is at least as good on every selected measure and better on one.
+
+Check the chosen variant on workloads excluded from tuning. Compare it with the strongest hand-tuned implementation, the best fixed choice over the training set and the cost of choosing at runtime. Record device, driver, compiler flags, variant identity and input layout with each result. Retune or use a validated default when assumptions change. Prefer the simpler fixed implementation if a runtime selector cannot recover its own cost.
 
 ## Can a compiler choose where an expression runs?
 
 Search equivalent expressions separately from bounded approximations. Extend the choices to per-object, per-light, per-tile and per-sample evaluation. Compare against hand-tuned specialization and a fixed-rate baseline. Require numerical or image-error checks under the actual rounding rules. Measure generated variants, GPU register use, spills, group divergence, frame-time tails and compilation cost.
 
-A starting experiment would combine the [edge polynomial](experiments/approximation/polygon-edge/) with [spatial reuse](experiments/rendering/panel-irradiance/). To use both, bound the field error, Jacobian error multiplied by tile radius, Taylor remainder, and arithmetic error. A fit with small value error can have poor derivatives.
+The [panel grid](experiments/rendering/panel-grid-gpu/) combined an [edge polynomial](experiments/approximation/polygon-edge/) with bilinear reconstruction. The [moving visibility experiment](experiments/rendering/visibility-reuse-gpu/) added GPU selection. An open alternative uses the [spatial Jacobian](experiments/rendering/panel-irradiance/). Bound field error, Jacobian error multiplied by tile radius, Taylor remainder and arithmetic error together. A fit with small value error can have poor derivatives.
 
 [Spire](https://graphics.cs.cmu.edu/projects/spire/) explores shading choices including evaluation frequency. [MegaLibm](https://blog.sigplan.org/2024/06/03/a-dsl-for-implementing-math-functions/) explores the implementation of numerical functions.
 

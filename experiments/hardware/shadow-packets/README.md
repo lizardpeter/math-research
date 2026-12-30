@@ -1,6 +1,8 @@
 # When does skipping shadow comparisons save time?
 
-**The same 87.5% success rate can make a filter faster or slower.** With a 32 MiB depth array and a ready-to-use depth summary, the same GPU shader took 53 μs when difficult tiles were grouped and 222 μs when they were scattered. Changing the storage layout brought the scattered case down to 78 μs. Rebuilding the summary on every pass pushed it up to 297 μs, above the best direct control at 201 μs.
+**The same 87.5% success rate can make a filter faster or slower.** With a 32 MiB depth array and a ready-to-use depth summary, the same GPU shader took 53 μs when difficult tiles were grouped and 222 μs when they were scattered. Packing four taps together and changing the shader's loads and accumulation brought the scattered case down to 78 μs. Rebuilding the summary on every pass pushed it up to 297 μs, above the best direct control at 201 μs.
+
+The [layout walkthrough](LAYOUT.md) illustrates the two memory orders, the active lanes and the difference between the 2.84× and 2.57× comparisons. It also estimates how many batches might pay for the build.
 
 This test isolates the 8×8 shadow comparison from the [depth bounds study](../../geometry/depth-bounds/). It measures a fixed box of 64 point comparisons per query. All outputs must exactly match the integer reference. It does not implement a complete soft-shadow algorithm, filtered texture hardware or an application frame.
 
@@ -70,4 +72,4 @@ All ten methods on each device were compared with a scalar reference at every qu
 
 ## Next test
 
-Use a real depth texture with overlapping, variable-radius footprints. Account for all bilinear taps, depth bias and borders. Measure the fraction of tiles that need updates and the full cost of producing the layout. For rapidly changing shadows the direct kernel is a strong baseline.
+First [time several query batches per build](../../../TODO.md#experiment-8) and charge for producing the layout. Then use a real depth texture with overlapping, variable-radius footprints. Account for all bilinear taps, depth bias and borders. Measure the fraction of tiles that need updates. For rapidly changing shadows the direct kernel is a strong baseline.
