@@ -1,0 +1,81 @@
+pipeline,executable,statistic,value
+build,0,"Register Count",30
+build,0,"Binary Size",1664
+build,0,"Stack Size",0
+build,0,"Local Memory Size",68719476736
+build,0,"Shared Memory Size",0
+m000,0,"Register Count",31
+m000,0,"Binary Size",1600
+m000,0,"Stack Size",0
+m000,0,"Local Memory Size",68719476736
+m000,0,"Shared Memory Size",0
+m010,0,"Register Count",31
+m010,0,"Binary Size",2432
+m010,0,"Stack Size",0
+m010,0,"Local Memory Size",68719476736
+m010,0,"Shared Memory Size",0
+m011,0,"Register Count",23
+m011,0,"Binary Size",1216
+m011,0,"Stack Size",0
+m011,0,"Local Memory Size",68719476736
+m011,0,"Shared Memory Size",0
+m020,0,"Register Count",30
+m020,0,"Binary Size",2496
+m020,0,"Stack Size",0
+m020,0,"Local Memory Size",68719476736
+m020,0,"Shared Memory Size",0
+m021,0,"Register Count",22
+m021,0,"Binary Size",1280
+m021,0,"Stack Size",0
+m021,0,"Local Memory Size",68719476736
+m021,0,"Shared Memory Size",0
+m100,0,"Register Count",32
+m100,0,"Binary Size",1728
+m100,0,"Stack Size",0
+m100,0,"Local Memory Size",68719476736
+m100,0,"Shared Memory Size",0
+m110,0,"Register Count",31
+m110,0,"Binary Size",2624
+m110,0,"Stack Size",0
+m110,0,"Local Memory Size",68719476736
+m110,0,"Shared Memory Size",0
+m111,0,"Register Count",22
+m111,0,"Binary Size",1280
+m111,0,"Stack Size",0
+m111,0,"Local Memory Size",68719476736
+m111,0,"Shared Memory Size",0
+m120,0,"Register Count",31
+m120,0,"Binary Size",2752
+m120,0,"Stack Size",0
+m120,0,"Local Memory Size",68719476736
+m120,0,"Shared Memory Size",0
+m121,0,"Register Count",21
+m121,0,"Binary Size",1408
+m121,0,"Stack Size",0
+m121,0,"Local Memory Size",68719476736
+m121,0,"Shared Memory Size",0
+m200,0,"Register Count",31
+m200,0,"Binary Size",2048
+m200,0,"Stack Size",0
+m200,0,"Local Memory Size",68719476736
+m200,0,"Shared Memory Size",0
+m210,0,"Register Count",32
+m210,0,"Binary Size",3072
+m210,0,"Stack Size",0
+m210,0,"Local Memory Size",68719476736
+m210,0,"Shared Memory Size",0
+m211,0,"Register Count",24
+m211,0,"Binary Size",1280
+m211,0,"Stack Size",0
+m211,0,"Local Memory Size",68719476736
+m211,0,"Shared Memory Size",0
+m220,0,"Register Count",32
+m220,0,"Binary Size",3136
+m220,0,"Stack Size",0
+m220,0,"Local Memory Size",68719476736
+m220,0,"Shared Memory Size",0
+m221,0,"Register Count",25
+m221,0,"Binary Size",1408
+m221,0,"Stack Size",0
+m221,0,"Local Memory Size",68719476736
+m221,0,"Shared Memory Size",0
