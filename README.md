@@ -37,6 +37,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Weighted coverage from moving geometry](experiments/geometry/weighted-motion/) | Orthographic projection, overlapping rectangles, bit planes, prefix sums and invalidation | Projection and exact overlap still saved 33.38% on the fast ramp over eight batches. Caching coverage lost even when every key repeated. |
 | [Storing two depth bounds](experiments/geometry/paired-bounds/) | Min/max, three plane fits, exact intersection and lossless packing | On the shuffled mixture the two bounds solved disjoint sets. Packing them saved 55.83% over direct with one build and eight uses. On curved patches a single median fit was faster. |
 | [A plane aligned to the receiver](experiments/geometry/receiver-plane/) | Robust slopes, residual selection, least squares and a first-query anchor | Equal slopes guarantee every uniform decision. Five random spikes cost 74.98% less over eight batches, while a slope jump cost 18.90% more than direct. |
+| [Sharing fallback within GPU subgroups](experiments/hardware/gpu-fallback/) | Ballots, local shuffles, three queue widths, indirect dispatch and a hybrid | One unresolved query per subgroup took 31.79% less than the earlier tuned shader. The hybrid saved 5.48% on average over twelve fresh inputs. Whole groups lost. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

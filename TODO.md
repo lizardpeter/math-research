@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can idle GPU lanes share sparse fallback work cheaply? Compare local redistribution, global queues and ordinary branching with all synchronization and output ordering charged. [Research log](reports/2026-12-30.md)
+**Next decision.** Can a direct filter produce a reusable receiver-aligned summary during the same pass? Use later failures to refresh it and charge for all synchronization. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -41,7 +41,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Compare one, two, four and eight consecutive samples](experiments/hardware/layout-search/) with independent load width, accumulation, unrolling and selected workgroup sizes. All normalized SPIR-V hashes differed. Native instruction identity remains unknown.
 - [x] [Shift just the depth descriptor](experiments/hardware/layout-search/#change-just-the-starting-offset) by 0, 16 and 32 bytes. Rotate buffer slots, check every answer and compare with an aligned-sector model.
 - [x] [Test CPU SIMD across queries and samples](experiments/hardware/simd-fallback/) with two mask-based switches and an assembly audit.
-- [ ] Test GPU workgroup size, lane assignment and optional work compaction together. Charge for queue construction and restoring order.
+- [x] [Compare workgroup size, lane assignment and compaction](experiments/hardware/gpu-fallback/) including a global queue, indirect dispatch, restoring order and a second set of inputs.
 - [ ] Sweep alignment, padding, blocking, traversal order and precision. Keep exact integer variants separate from lossy compression and approximations with error budgets.
 - [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
 - [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
@@ -109,3 +109,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [25 · Project two moving blockers](experiments/geometry/weighted-motion/) and prove weighted sums including exact overlap, cold start, key invalidation and synchronization.
 - [x] [26 · Compare two depth bounds](experiments/geometry/paired-bounds/) with two storage widths, three plane fits and matched grouped and shuffled cases.
 - [x] [27 · Anchor a plane to the first receiver](experiments/geometry/receiver-plane/) and compare robust estimates and exact residual bounds on fresh outliers, drift and abrupt changes.
+- [x] [28 · Share sparse fallback within a subgroup](experiments/hardware/gpu-fallback/) and compare three workgroup sizes, global compaction and an earlier tuned control on new seeds.

@@ -32,6 +32,8 @@ def verify_records():
         "geometry/paired-bounds/bench.py",
         "geometry/receiver-plane/bench.py",
         "geometry/weighted-motion/bench.py",
+        "hardware/gpu-fallback/bench.py",
+        "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/layout-search/offset.py",
         "hardware/shadow-packets/bench.py",

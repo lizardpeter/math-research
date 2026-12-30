@@ -1,0 +1,36 @@
+pipeline,executable,statistic,value
+inspect128,0,"Register Count",21
+inspect128,0,"Binary Size",1088
+inspect128,0,"Stack Size",0
+inspect128,0,"Local Memory Size",68719476736
+inspect128,0,"Shared Memory Size",0
+direct128,0,"Register Count",31
+direct128,0,"Binary Size",1920
+direct128,0,"Stack Size",0
+direct128,0,"Local Memory Size",68719476736
+direct128,0,"Shared Memory Size",0
+branch128,0,"Register Count",32
+branch128,0,"Binary Size",2496
+branch128,0,"Stack Size",0
+branch128,0,"Local Memory Size",68719476736
+branch128,0,"Shared Memory Size",0
+local8128,0,"Register Count",32
+local8128,0,"Binary Size",3904
+local8128,0,"Stack Size",0
+local8128,0,"Local Memory Size",68719476736
+local8128,0,"Shared Memory Size",0
+local32128,0,"Register Count",32
+local32128,0,"Binary Size",3712
+local32128,0,"Stack Size",0
+local32128,0,"Local Memory Size",68719476736
+local32128,0,"Shared Memory Size",0
+search128,0,"Register Count",30
+search128,0,"Binary Size",2368
+search128,0,"Stack Size",0
+search128,0,"Local Memory Size",68719476736
+search128,0,"Shared Memory Size",0
+hybrid128,0,"Register Count",32
+hybrid128,0,"Binary Size",5056
+hybrid128,0,"Stack Size",0
+hybrid128,0,"Local Memory Size",68719476736
+hybrid128,0,"Shared Memory Size",0
