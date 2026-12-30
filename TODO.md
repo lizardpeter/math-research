@@ -60,7 +60,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [ ] **Low-rank representations.** Track crossing shadow edges with unknown motion. Compare shifted bases, sparse wavelets and direct tracking at equal storage cost, including motion estimation.
 - [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
 - [ ] Compare staggered local updates with a dynamic tree. Add fast outliers and migrations across groups. Check peak time and every contact.
-- [ ] **Control variates.** Use a cheap analytic light integral as a predictor for partial visibility. Compare variance and bias per millisecond over independent seeds.
+- [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
+- [ ] Charge for projecting triangle blockers and obtaining predictors. Compare against exact clipping at matched wall time.
 - [ ] **Scheduling.** Allocate a fixed error budget across measured implementations. Compare fixed, greedy and optimized policies with switching and synchronization included.
 
 ## Completed experiments
@@ -74,3 +75,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [7 · Measure AVX2 and GPU shadow filtering](experiments/hardware/shadow-packets/) with equal coverage and different fallback distributions.
 - [x] [8 · Time complete shadow query sequences](experiments/hardware/shadow-reuse/) including conversion, build, barriers and fallback.
 - [x] [9 · Check collision proofs over time](experiments/geometry/motion-expiry/) against an exhaustive oracle and a grid with multiple rebuild policies.
+- [x] [10 · Test analytic light controls](experiments/rendering/panel-control/) with independent seeds, biased-looking outliers rechecked, and a rectangle sweep.
