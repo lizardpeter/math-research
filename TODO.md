@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a cheap measurement of packet motion disable the expensive predictor when it would lose? [Research log](reports/2026-12-30.md)
+**Next decision.** Repeat the GPU comparisons on a second architecture before choosing portable defaults. The current Vulkan device inventory exposes only a GTX 970. [Engine findings](reports/engine-experiments.md) · [Paired comparisons](reports/engine-comparisons.md) · [Earlier research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -67,21 +67,21 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/). Reuse predictions inside a checked error budget and stress abrupt changes.
 - [x] [Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/). Fuse passes with a shared intermediate and measure the full pipeline.
 - [x] [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/). Split a common workload across CPU and GPU with transfers and joining charged.
-- [ ] Test a motion guard against scattered jumps and adversarial sampling in the bounded predictor.
+- [x] [When to turn a predictor off](experiments/engine/motion-guard/). Test a motion guard against scattered jumps and adversarial sampling in the bounded predictor.
 
-## Other workloads to test
+## Workloads tested
 
-Each row is a candidate for the same measurement approach. The existing shadow results give no speedup estimate for these workloads.
+The area links go to the corresponding studies. Each timing applies to its own workload and hardware.
 
 | Area | First comparison | Include in the cost or correctness check |
 | --- | --- | --- |
-| Lighting | Complete light records vs separate arrays for fields read together | Cluster list traversal, animated updates, missing lights |
-| Geometry | Original triangle order vs spatially grouped mesh data | Reordering, vertex reuse, conservative visibility and depth ties |
-| Shadows | Direct texture filtering vs summaries updated only where needed | The full [Experiment 8](#experiment-8) sequence |
-| Physics | Scalar pairs vs SIMD batches and separation bounds with expiry times | Invalidation after motion changes, missed contacts, worst tick |
-| Animation | Per-bone transforms vs SIMD across characters sharing a skeleton | Hierarchy dependencies, packing, skinning and pose error |
-| Ray tracing | Original ray order vs direction or spatial grouping | Sorting, traversal coherence, restoring pixel order |
-| Entity systems | Per-entity records vs contiguous component blocks | Iteration time, structural changes, sparse access and synchronization |
+| [Lighting](experiments/engine/cluster-fields/) | Complete light records vs separate arrays for fields read together | Cluster list traversal, animated updates, missing lights |
+| [Geometry](experiments/engine/mesh-visibility/) | Original triangle order vs spatially grouped mesh data | Reordering, vertex reuse, conservative visibility and depth ties |
+| [Shadows](experiments/rendering/shadow-frame/) | Direct texture filtering vs summaries updated only where needed | The full [Experiment 8](#experiment-8) sequence |
+| [Physics](experiments/geometry/motion-outliers/) | Scalar pairs vs SIMD batches and separation bounds with expiry times | Invalidation after motion changes, missed contacts, worst tick |
+| [Animation](experiments/engine/character-simd/) | Per-bone transforms vs SIMD across characters sharing a skeleton | Hierarchy dependencies, packing, skinning and pose error |
+| [Ray tracing](experiments/engine/ray-order/) | Original ray order vs direction or spatial grouping | Sorting, traversal coherence, restoring pixel order |
+| [Entity systems](experiments/engine/entity-migration/) | Per-entity records vs contiguous component blocks | Iteration time, structural changes, sparse access and synchronization |
 
 ## Independent research tracks
 
@@ -171,3 +171,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [63 · Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/). First-order reuse saved 81.67% on slow motion. With jumps spread across packets it cost 72.71% extra.
 - [x] [64 · Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/). Sharing local rows beat two passes by 12.68% for 3×3. It lost 8.06% for 9×9.
 - [x] [65 · Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/). A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time.
+- [x] [66 · When to turn a predictor off](experiments/engine/motion-guard/). With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra.

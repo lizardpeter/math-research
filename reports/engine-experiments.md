@@ -4,6 +4,32 @@
 
 All results below use standalone synthetic inputs. Times are specific to the operation and workload in the linked study.
 
+[Paired comparisons with p95 and launch wins](engine-comparisons.md) · [Rebuild the table](comparisons.py)
+
+## Where to start
+
+The most repeatable first trials are **batching characters that share a skeleton** and **evaluating one light across eight samples**. Both saved time with data preparation included. The most promising mathematical follow-up is a bounded predictor with a separate decision about when gradients are worth computing.
+
+| Candidate | What to measure first | When to keep the existing path |
+| --- | --- | --- |
+| [Character SIMD](../experiments/engine/character-simd/) | Count visible characters per compatible rig. Packing and skinning saved 580.3 µs per 512-character batch. | Unrelated rigs cannot use this mapping without additional work. |
+| [Clustered lighting](../experiments/engine/cluster-fields/) | Check how often samples share a light list. Using columns after SIMD saved a further 56.2 µs over five standard updates. | A low active count reduced the incremental benefit of columns to 2.51%. |
+| [Bounded prediction](../experiments/engine/motion-guard/) | Count packets whose eight lanes all move slowly. Include gradient refreshes and source edits in the budget. | Fast, scattered and alternating motion all favored direct evaluation over the full scan with delayed restart. |
+| [Compiled shader search](../experiments/hardware/curve-search/) | Benchmark the actual dependency length. All 14 programs reported the same register count. | The winning 32-step variant lost the one-step comparison to hand factoring. |
+| [Filter fusion](../experiments/hardware/blur-fusion/) | Combine vertical filtering and the final consumer, then compare against sharing rows locally. | For a 9×9 footprint, two dispatches beat both one-dispatch variants. |
+
+## What changes the decision
+
+- In 54, previous-frame placement beat a fixed four-word layout on stable scattered work. An informed static rotation was still 207.392 µs faster than history over six frames there. In 55, reordering helped only when requests addressed related tiles.
+- In 57 and 65, reordering the same inputs changed whether sorting or dividing the work between devices paid off. In 58 the deciding cost was movement between active and inactive storage. In 62 a change of row pitch reversed the preferred traversal.
+- In 59, strict depth comparison preserved primitive IDs on ties. In 63 and 66, a motion estimate could choose a slower algorithm but could never bypass the error check. Keep performance decisions separate from correctness decisions.
+
+## Scope and reproduction
+
+The machine exposed an i7-6700K and one Vulkan GPU, a GTX 970 with driver 582.78. Driver statistics cover compiled variants. Per-kernel cache misses, physical DRAM traffic, stalls and occupancy remain unmeasured. No second GPU architecture was available. Test the chosen variants on the target device and measure the complete target pass before projecting any frame-time effect. Adding savings from these different fixtures would be misleading.
+
+From the repository root, run `python verify.py --records-only` to replay the archives and check the linked comparison sheet. Run `python reports/comparisons.py --write` to regenerate that sheet after intentional changes. Each study links its sources, controls, raw results and rebuild commands.
+
 ## 54 · Predicting depth order during production
 
 With all map writes and dependencies charged, the last vote helped on repeated sparse work. It was stale on all 24,576 groups when the input alternated. If receivers were available at production, a current vote recovered 23.31% against history on that sequence. A fixed eight-word layout beat both on random input. Regenerating this cheap procedural signal on demand won whenever the map could be omitted.
@@ -77,3 +103,9 @@ Combining the vertical pass with final reconstruction saved 13.25–18.78% again
 A 25% CPU suffix overlapped with Vulkan saved 14.43% on ordered Grid at a small p95 penalty. Shuffling exactly the same work made that split 2.93× slower than GPU alone. Overlap itself saved 40.77% vs the matching serialized 6.25% split on shuffled input, but a much smaller 3.125% CPU suffix only saved 4.60% vs GPU alone. Short jobs favored CPU alone.
 
 [Method, controls and data](../experiments/hardware/heterogeneous-split/)
+
+## 66 · When to turn a predictor off
+
+The follow-up to 63 used new seeds and repeated both controls. Sampling reduced a 66.89% penalty on scattered jumps to 4.68% and retained 81.56% savings on slow motion. Aligning jumps around that sample caused a 60.93% loss. A full packet scan with delayed restart limited the worst observed median penalty to 8.85%, with slow-motion savings of 78.13% and 77.61%.
+
+[Method, controls and data](../experiments/engine/motion-guard/)

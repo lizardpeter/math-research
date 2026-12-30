@@ -45,6 +45,7 @@ def verify_records():
         "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/lane-permutation/bench.py",
+        "engine/motion-guard/bench.py",
         "hardware/heterogeneous-split/bench.py",
         "hardware/blur-fusion/bench.py",
         "engine/bounded-prediction/bench.py",
@@ -117,6 +118,7 @@ def verify_records():
     expected = (scheduler / "replay.csv").read_text(encoding="utf-8")
     if actual != expected:
         raise ValueError("The scheduling replay no longer matches the timing inputs")
+    run(sys.executable, "-B", ROOT.parent / "reports" / "comparisons.py")
     print(f"Passed {len(readers)} recorded result readers, the additional fine binning replay and the scheduling replay.")
 
 

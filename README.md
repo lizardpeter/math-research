@@ -2,7 +2,7 @@
 
 Reproducible experiments in mathematical optimization. Each study starts with a problem and a conventional method, then tests what another representation, algorithm, or implementation changes. Counterexamples and regressions belong alongside improvements.
 
-**Start here** · [Engine experiments from 54](reports/engine-experiments.md) · [Findings and recommendations](reports/2026-12-30-summary.md) · [Research log](reports/2026-12-30.md) · [Backlog](TODO.md) · [Open questions](QUESTIONS.md) · [Study template](STUDY.md)
+**Start here** · [Engine experiments 54–66](reports/engine-experiments.md) · [Paired timings](reports/engine-comparisons.md) · [Findings and recommendations](reports/2026-12-30-summary.md) · [Research log](reports/2026-12-30.md) · [Backlog](TODO.md) · [Open questions](QUESTIONS.md) · [Study template](STUDY.md)
 
 The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one storage permutation cutting GPU time in half and doubling it on another input. The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOUT.md) follows one GPU subgroup from its visibility decisions to its memory accesses. It explains why the same proof can save time or lose it. [Experiment 8](experiments/hardware/shadow-reuse/) measures how much reuse pays for the setup.
 
@@ -75,6 +75,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Bounding temporal predictions for moving samples](experiments/engine/bounded-prediction/) | AVX2, a second derivative bound, edits and discontinuous motion | First-order reuse saved 81.67% on slow motion. With jumps spread across packets it cost 72.71% extra. |
 | [Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/) | Multi-pass GPU filtering with shared rows, reloads and halos | Sharing local rows beat two passes by 12.68% for 3×3. It lost 8.06% for 9×9. |
 | [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/) | Fixed-point escape times including staging, concurrency and join | A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time. |
+| [When to turn a predictor off](experiments/engine/motion-guard/) | AVX2 probes, sampling bias and delayed restart | With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
