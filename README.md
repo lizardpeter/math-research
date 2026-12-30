@@ -41,6 +41,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Refreshing a proof during fallback](experiments/geometry/refresh-on-fallback/) | Direct first result, residual updates, threshold and uniform-only policies | A single direction change favored updating, saving 63.31% against direct. Alternating directions made the same policy 14.12% slower than direct. |
 | [Isolating motion outliers](experiments/geometry/motion-outliers/) | AVX2 exception scans, staggered local grids, dynamically updated bounding volume trees | Four fast objects out of 640 took 66.41% less time than the best earlier control. All fast lost 19.76%. Staggered refresh reduced typical late peaks but raised total time. |
 | [Projected triangle shadows](experiments/rendering/triangle-light/) | Boundary integration, clipping, alternating sums and localized control variates | Integrating exposed edges saved 38.13% over clipping three overlapping blockers. Disjoint shadows favored an alternating sum. |
+| [Changing the shader probe locations](experiments/scheduling/probe-cost/) | Fixed and seeded starting strips, a calibrated margin and pruning | Moving the probes cut an aligned failure by 27.53%. Removing a choice that could never win saved 2.004 μs per frame. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

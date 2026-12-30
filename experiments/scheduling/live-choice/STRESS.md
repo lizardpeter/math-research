@@ -42,7 +42,7 @@ These examples deliberately depend on the known sample positions. They demonstra
 
 Consider a hypothetical sampler whose starting strip is uniform and independent across all 64 regions, with the input fixed beforehand. If each region has $k$ easy strips, the chance all first probes land on easy strips is $(k/64)^{64}$. With $k=1$ it is approximately $2.54\times10^{-116}$. This describes just that specific event and leaves many ways to choose a slower method.
 
-For the four-probe policy, the four locations are **correlated** because they are spaced by 17 modulo 64. Enumerating all 64 possible starts against the four-strip cover pattern gives 57 starts with no easy samples, two each with one, two or three matches, and one with four matches. The chance of covering all four in a given region under a uniform starting strip would be 1/64. The actual shader is deterministic. Randomizing the start has not been timed.
+For the four-probe policy, the four locations are **correlated** because they are spaced by 17 modulo 64. Enumerating all 64 possible starts against the four-strip cover pattern gives 57 starts with no easy samples, two each with one, two or three matches, and one with four matches. The chance of covering all four in a given region under a uniform starting strip would be 1/64. The actual shader is deterministic. [The follow-up](../probe-cost/) times seeded starts with fixed geometry and the improved lighting formula.
 
 [Deliberately aligned trials](stress/new.csv) · [Pipeline statistics](stress/stats.csv)
 
@@ -52,4 +52,4 @@ Run `python stress.py --detail` to read the archive, enumerate probe overlaps an
 
 The 20,160 timed trials use five launches, two warm-ups and seven recorded rounds. Statistics use the median of launch medians and pooled nearest-rank p95. Full validation covered another 268,435,456 pixel outputs. Peak total RGB error was 0.000017596 and peak diffuse error 0.000012998 against the double-precision reference.
 
-**Next test.** Randomize independent starting positions before each frame, hold the geometry fixed and charge for generating them. Compare against fixed direct shading and a policy that switches only when the expected savings exceed the measured cost of the decision. Track excess time and the worst phase alongside the hit count.
+**Follow-up.** [Experiment 32](../probe-cost/) compares fixed direct shading, fixed locations, five seeds and a switch margin. It reports excess time and worst phase alongside the hit count.

@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does changing the probe starts fix biased shader choices once the improved lighting formula and the cost of each decision are included? [Research log](reports/2026-12-30.md)
+**Next decision.** How long should a shader choice last? Time reusing a past decision against fresh probes and fixed shading, including sudden changes and the slowest frame. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -81,7 +81,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] **Scheduling model.** [Replay fixed, greedy and optimized schedules](experiments/scheduling/phase-budget/) with an empirical error allowance, simulated change costs and a peak constraint.
 - [x] [Measure actual mixed-pipeline execution](experiments/scheduling/live-choice/), switching, synchronization and prediction costs on unseen paths. Compare sequence and worst phase.
 - [x] [Stress near-tie decisions and misaligned probes](experiments/scheduling/live-choice/STRESS.md). Compare the costs of misses and the worst phases.
-- [ ] Compare random probe starts with fixed sampling on identical surfaces. Test a switch margin that includes the cost of prediction.
+- [x] [Compare seeded and fixed probe starts](experiments/scheduling/probe-cost/) on identical surfaces. Include prediction cost, a switch margin and removal of an impossible route.
+- [ ] Reuse a decision across multiple frames. Count the saved work, indirect command cost, stale predictions and worst frame under abrupt changes.
 
 ## Completed experiments
 
@@ -116,3 +117,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [29 · Refresh a failed receiver-aligned proof](experiments/geometry/refresh-on-fallback/) while reading its taps. Check the full state history, sudden changes, alternation, mixed transitions and drift.
 - [x] [30 · Handle exceptions to shared motion](experiments/geometry/motion-outliers/) and compare AVX2, global grids, staggered local updates and a dynamic tree on ten trajectories.
 - [x] [31 · Integrate projected triangles](experiments/rendering/triangle-light/) including projection, textured lighting, overlapping blockers and sampling at measured time ceilings.
+- [x] [32 · Charge for sampling and switching](experiments/scheduling/probe-cost/) on identical moving surfaces, with faster lighting and a reduced two-method selector.
