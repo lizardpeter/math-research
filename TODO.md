@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** What does assigning moving blockers to tiles cost when their lists are unknown? Start from unassigned geometry and compare full reconstruction with conservative updates when the base depth can also change. [Research log](reports/2026-12-30.md)
+**Next decision.** Can an adaptive exception budget handle large groups of unequal boxes and sudden motion changes? Charge for estimating costs and compare with fixed budgets on unseen trajectories. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -25,7 +25,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Update moving and disappearing occluders](experiments/hardware/shadow-updates/) at 0%, 1%, 5%, 25%, 50% and 100%, plus a fine sweep at high change. Detect state transitions on the GPU from exact flags.
 - [x] [Test query-only depth with changing subsets of taps](experiments/geometry/masked-depth/). Count passing taps with a split proof and compare against direct reconstruction.
 - [x] [Generate change flags and coverage from moving rectangles](experiments/geometry/weighted-motion/). Charge for invalidation and test overlapping blockers and unequal tap weights.
-- [ ] Include binning from an unassigned scene and arbitrary blocker layers. Check the invalidation of a changing base as well as coverage.
+- [x] [Include binning from unassigned rectangles](experiments/geometry/layer-updates/) with arbitrary overlap up to the object capacity. Check changing base depth and coverage separately.
 - [x] [Compare min/max, three planes and their intersection](experiments/geometry/paired-bounds/). Measure total time and account for storage and logical reads with and without packing.
 - [x] [Test robust fits and the first receiver](experiments/geometry/receiver-plane/) on new outlier distributions, changing slopes and abrupt jumps. Charge for construction.
 - [x] [Answer while building and update during fallback](experiments/geometry/refresh-on-fallback/). Charge for detection, writes, barriers and every later query.
@@ -130,3 +130,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [39 · Test query order at two scales](experiments/hardware/texture-order/) with paid inverse placement, record movement, proof construction and restoring output order.
 - [x] [40 · Select analytic solvers per component](experiments/rendering/shadow-groups/) including graph construction, false overlaps, mixed scenes and tests for three-cycles.
 - [x] [41 · Build spatial bins with collisions](experiments/hardware/texture-bins/) including empty bins, prefix scans, workgroup costs, single-bin pressure and the final scatter.
+- [x] [42 · Start with unassigned moving blockers](experiments/geometry/layer-updates/) including arbitrary overlap, layer additions and removals, and base depth edits.

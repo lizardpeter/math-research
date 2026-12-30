@@ -29,6 +29,7 @@ def verify_records():
     # Keep the list explicit. Reader mode never passes --run or writes a result.
     readers = [
         "approximation/panel-algebra/bench.py",
+        "geometry/layer-updates/bench.py",
         "geometry/masked-depth/bench.py",
         "geometry/motion-expiry/bench.py",
         "geometry/motion-outliers/bench.py",
