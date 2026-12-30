@@ -61,6 +61,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Ranking several receiver levels](experiments/rendering/shadow-frame/TERRACES.md) | Packed threshold ranks, pairs of heights and a D32 attachment | Exact through six levels. Ranked bytes cost 27.86% more time than the fixed D32 baseline on five held-out paths. |
 | [Charging for residual production](experiments/hardware/residual-sequences/) | Fused and separate packers, pairs and groups of four | Four-bit packing won at three scattered batches over single dispatches. Four ready receivers sharing one direct pass beat packing on every surface. |
 | [Splitting ready receivers across threads](experiments/hardware/residual-sequences/BATCHES.md) | 37 GPU kernels, dynamic programming and four held-out surfaces | Choosing group widths on training timings saved 25.20% across the test grid against greedy groups of four. |
+| [Borders for local visibility codes](experiments/rendering/shadow-frame/BORDERS.md) | Exact overlap at terrace steps with a one-bit certificate | The local method saved 6.25% against global ranks and lost 19.84% to the fixed D32 control. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

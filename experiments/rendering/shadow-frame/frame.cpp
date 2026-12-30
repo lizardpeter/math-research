@@ -4,6 +4,9 @@
 #include "attachment.hpp"
 #ifdef TERRACES
 #include "ranks.hpp"
+#ifdef BORDERS
+#include "borders.hpp"
+#endif
 #endif
 
 struct Path {
@@ -97,6 +100,10 @@ struct Renderer : Atlas {
         vkCmdPushConstants(cb, full, stages, 0, sizeof(value), &value);
         if (m.source == 3)
             attachment->draw();
+#ifdef BORDERS
+        else if (m.source >= 6)
+            runShader("pack" + to_string(m.source - 4), (padded*padded)/4);
+#endif
         else if (m.source >= 4)
             runShader("pack" + to_string(m.source - 4), m.source == 4 ? pixels / 2 : pixels / 4);
         else
@@ -150,6 +157,10 @@ struct Renderer : Atlas {
             if (!seen[m.source]) {
                 measure(m, scene, t, false, false, 0);
 #ifdef TERRACES
+#ifdef BORDERS
+                if(m.source>=6) checkBorders(ref,scene,m.source,static_cast<const U*>(ptr));
+                else
+#endif
                 if(m.source>=5) checkRanks(ref,scene,m.source,static_cast<const U*>(ptr));
                 else
 #endif
@@ -195,6 +206,10 @@ struct Renderer : Atlas {
 #else
             cout << "," << certified(scene, t) << "," << wrongBinary(ref, scene, t);
 #endif
+#ifdef BORDERS
+        auto seam=seamControl(ref,scene,t);
+        cout<<","<<bitBorder(scene)<<","<<seam.first<<","<<seam.second;
+#endif
         cout << "\n";
         previous.swap(ref.rgba);
     }
@@ -236,6 +251,9 @@ int main(int argc, char **argv) try {
             cout<<",thresholds,wrong_seven";
 #else
             cout << ",certified,wrong_binary";
+#endif
+#ifdef BORDERS
+        cout<<",binary,crossing,wrong_level";
 #endif
         cout << "\n";
         for (int s = 0; s < int(paths.size()); s++) {

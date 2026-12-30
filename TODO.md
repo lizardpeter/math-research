@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a separate border for each receiver terrace recover the single-plane speedup? Include the extra texels in the GPU work and check every cross-terrace filter. [Research log](reports/2026-12-30.md)
+**Next decision.** Can the physical order of depths alone reverse a loss? Keep the same pipeline, logical inputs, active shader lanes and output order. Compare with the earlier direct and packed controls. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -140,3 +140,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [49 · Test several terraces in one map](experiments/rendering/shadow-frame/TERRACES.md) with exact rank codes across overlapping and separated intervals.
 - [x] [50 · Include production of the residual maps](experiments/hardware/residual-sequences/) and compare with direct groups of two or four ready receivers.
 - [x] [51 · Partition simultaneous receivers](experiments/hardware/residual-sequences/BATCHES.md) with register groups, repeated tile reads and held-out timing checks.
+- [x] [52 · Duplicate borders for several receiver levels](experiments/rendering/shadow-frame/BORDERS.md) and measure production, exact seams and whole-frame cost.

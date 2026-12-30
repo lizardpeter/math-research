@@ -14,6 +14,8 @@ Each entry is the median across launches of the median eight-frame time divided 
 
 All exact variants passed the image checks. Clipping the ranks to 127 produced 12,147,788 incorrect filtered visibility numerators out of 67,108,864 screen pixels in the negative control across the eight paths. The next useful question is whether most filter footprints can prove they stay within a single terrace and use the cheaper comparison there.
 
+**Follow-up.** [Borders for local visibility codes](BORDERS.md) charge for a representation with one receiving terrace per filter footprint.
+
 ## Encode the order of the comparisons
 
 Start from the [single-plane bound](CODES.md). At a projected center on terrace `j`, let `a[j]` be that terrace's elevation. An individual tap passes exactly when its total caster height above the original sloped plane is no greater than

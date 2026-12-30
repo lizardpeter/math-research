@@ -22,7 +22,7 @@ CODES = {
 }
 
 
-def compile_terraces(tmp, sdk):
+def compile_terraces(tmp, sdk, methods=CODES, borders=False):
     def run(*args):
         subprocess.run(args, cwd=tmp, check=True)
 
@@ -43,19 +43,22 @@ def compile_terraces(tmp, sdk):
         original(entry, entry)
     for entry in ("vertex", "caster", "inspect"):
         build("attachment", entry, entry)
+    def packer(index):
+        return "borders" if borders and index >= 2 else "ranked"
+
     for i in range(4):
-        build("ranked", "pack"+str(i), "pack", FORMAT=i, TILED=1, DIAGNOSTIC=0)
+        build(packer(i), "pack"+str(i), "pack", FORMAT=i, TILED=1, DIAGNOSTIC=0)
     with (tmp/"plan.txt").open("w", encoding="ascii") as f:
-        for name, (source, proof, path, tiled) in CODES.items():
+        for name, (source, proof, path, tiled) in methods.items():
             print(name, source, proof, file=f)
             for diag in (0, 1):
                 label = ("audit_" if diag else "")+name
                 if source < 4:
                     original(label, "screen", 0, proof, path, tiled, diag)
                 else:
-                    build("ranked", label, "filterCode", FORMAT=source-4, TILED=tiled, DIAGNOSTIC=diag)
+                    build(packer(source-4), label, "filterCode", FORMAT=source-4, TILED=tiled, DIAGNOSTIC=diag)
     run("cl.exe", "/nologo", "/O2", "/arch:AVX2", "/EHsc", "/std:c++17", "/openmp", "/DTERRACES=1",
-        f"/I{sdk/'Include'}", ROOT/"frame.cpp", "/link", f"/LIBPATH:{sdk/'Lib'}", "vulkan-1.lib")
+        *(["/DBORDERS=1"] if borders else []), f"/I{sdk/'Include'}", ROOT/"frame.cpp", "/link", f"/LIBPATH:{sdk/'Lib'}", "vulkan-1.lib")
 
 
 LEVELS = ((0, 256, 512), (0, 20, 40), tuple(range(0, 1536, 256)), tuple(range(0, 120, 20)),
