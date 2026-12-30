@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can an area-light predictor still pay when it must project moving triangles itself? Compare against exact clipping with equal time budgets, overlapping shadows and a textured source. [Research log](reports/2026-12-30.md)
+**Next decision.** Does changing the probe starts fix biased shader choices once the improved lighting formula and the cost of each decision are included? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -76,7 +76,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [Compare staggered updates, a dynamic tree and AVX2 exception scans](experiments/geometry/motion-outliers/). Include migrations, jumps, exact contacts, startup and peak ticks.
 - [ ] Test an adaptive exception budget on larger populations, unequal extents and sudden changes in the fast group.
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
-- [ ] Charge for projecting triangle blockers and obtaining predictors. Compare against exact clipping at matched wall time.
+- [x] [Project triangle blockers and construct predictors](experiments/rendering/triangle-light/). Compare against three analytic methods under common time ceilings.
+- [ ] Group shadows by intersecting bounds and test different analytic solvers per component. Include graph cost and false overlaps.
 - [x] **Scheduling model.** [Replay fixed, greedy and optimized schedules](experiments/scheduling/phase-budget/) with an empirical error allowance, simulated change costs and a peak constraint.
 - [x] [Measure actual mixed-pipeline execution](experiments/scheduling/live-choice/), switching, synchronization and prediction costs on unseen paths. Compare sequence and worst phase.
 - [x] [Stress near-tie decisions and misaligned probes](experiments/scheduling/live-choice/STRESS.md). Compare the costs of misses and the worst phases.
@@ -114,3 +115,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [28 · Share sparse fallback within a subgroup](experiments/hardware/gpu-fallback/) and compare three workgroup sizes, global compaction and an earlier tuned control on new seeds.
 - [x] [29 · Refresh a failed receiver-aligned proof](experiments/geometry/refresh-on-fallback/) while reading its taps. Check the full state history, sudden changes, alternation, mixed transitions and drift.
 - [x] [30 · Handle exceptions to shared motion](experiments/geometry/motion-outliers/) and compare AVX2, global grids, staggered local updates and a dynamic tree on ten trajectories.
+- [x] [31 · Integrate projected triangles](experiments/rendering/triangle-light/) including projection, textured lighting, overlapping blockers and sampling at measured time ceilings.
