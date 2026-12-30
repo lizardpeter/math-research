@@ -48,6 +48,7 @@ def verify_records():
         "hardware/shadow-stages/bench.py",
         "hardware/shadow-updates/bench.py",
         "hardware/simd-fallback/bench.py",
+        "hardware/texture-order/bench.py",
         "linear-algebra/crossing-shadows/bench.py",
         "linear-algebra/online-shadows/bench.py",
         "linear-algebra/piecewise-motion/bench.py",

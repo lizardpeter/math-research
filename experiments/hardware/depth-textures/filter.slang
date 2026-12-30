@@ -140,7 +140,20 @@ float solve(Region r){
 
 [shader("compute")] [numthreads(128,1,1)]
 void filterDepth(uint3 tid:SV_DispatchThreadID){
+#ifndef REPACK
+#define REPACK 0
+#endif
+#if REPACK == 1
+    // The second query range is in image order. The top bits name the caller.
+    uint4 q=queries[131072+tid.x];
+    tid.x=q.w>>8;
+#elif REPACK == 2
+    // Just four bytes per query for this index. The records stay in place.
+    tid.x=queries[131072+(tid.x>>2)][tid.x&3];
     uint4 q=queries[tid.x];
+#else
+    uint4 q=queries[tid.x];
+#endif
     int2 center=int2(q.xy&65535);
     int2 slope=int2(q.xy)>>16;
     int bias=max(abs(slope.x),abs(slope.y));

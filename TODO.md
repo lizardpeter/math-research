@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does a group of 32 need nearby addresses inside the group, between consecutive groups, or both? Vary local and global permutations of identical depth queries. [Research log](reports/2026-12-30.md)
+**Next decision.** Can a graph of projected triangle overlaps choose the analytic solver for each group? Charge graph construction and test misleading bounding boxes. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -31,7 +31,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Answer while building and update during fallback](experiments/geometry/refresh-on-fallback/). Charge for detection, writes, barriers and every later query.
 - [x] [Compare two stored directions and delayed replacement](experiments/geometry/slope-chords/). Charge reads and writes, test compact records, weighted bounds and integer thresholds.
 - [x] [Test depth textures](experiments/hardware/depth-textures/) with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and three filter widths in separate dispatches. Bound the entire possible final filter or evaluate the reference path.
-- [ ] Vary query order and distance while holding the filter and answer distribution fixed. Separate grouping from address locality.
+- [x] [Vary query order and distance](experiments/hardware/texture-order/) while holding the filter and answer distribution fixed. Separate grouping from address locality.
+- [ ] Charge for binning queries with duplicate or empty cells and restoring the original order. Compare with direct and proof-only controls.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
 
 **Decision rule.** Retain an exact fast path only for regimes with zero incorrect classifications and repeatable total-time savings after setup. Flag any tail regression. If an inexpensive selector cannot reliably identify a winning regime, keep direct filtering as the default. A speedup on a prepacked buffer alone is insufficient for an engine recommendation.
@@ -126,3 +127,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [36 · Vary fallback placement and frequency](experiments/hardware/reuse-masks/) with two working sets, unseen seeds and charged conversion.
 - [x] [37 · Test moving boundaries](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) over four gap lengths. Compare exact search, skipped cuts and shorter retention on fresh masks.
 - [x] [38 · Test filters on D32 depth textures](experiments/hardware/depth-textures/) with overlapping footprints, three radii, atlas edges, slope bias, ties and depth limits.
+- [x] [39 · Test query order at two scales](experiments/hardware/texture-order/) with paid inverse placement, record movement, proof construction and restoring output order.
