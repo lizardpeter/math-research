@@ -1,0 +1,66 @@
+pipeline,executable,statistic,value
+direct,0,"Register Count",32
+direct,0,"Binary Size",2304
+direct,0,"Stack Size",0
+direct,0,"Local Memory Size",68719476736
+direct,0,"Shared Memory Size",0
+regular,0,"Register Count",32
+regular,0,"Binary Size",2368
+regular,0,"Stack Size",0
+regular,0,"Local Memory Size",68719476736
+regular,0,"Shared Memory Size",0
+single,0,"Register Count",48
+single,0,"Binary Size",8768
+single,0,"Stack Size",0
+single,0,"Local Memory Size",68719476736
+single,0,"Shared Memory Size",8320
+pair,0,"Register Count",48
+pair,0,"Binary Size",8832
+pair,0,"Stack Size",0
+pair,0,"Local Memory Size",68719476736
+pair,0,"Shared Memory Size",8320
+gate,0,"Register Count",54
+gate,0,"Binary Size",9024
+gate,0,"Stack Size",0
+gate,0,"Local Memory Size",68719476736
+gate,0,"Shared Memory Size",8352
+hold,0,"Register Count",46
+hold,0,"Binary Size",6336
+hold,0,"Stack Size",0
+hold,0,"Local Memory Size",68719476736
+hold,0,"Shared Memory Size",8320
+blind,0,"Register Count",48
+blind,0,"Binary Size",8768
+blind,0,"Stack Size",0
+blind,0,"Local Memory Size",68719476736
+blind,0,"Shared Memory Size",8320
+grid,0,"Register Count",40
+grid,0,"Binary Size",2816
+grid,0,"Stack Size",0
+grid,0,"Local Memory Size",68719476736
+grid,0,"Shared Memory Size",0
+split,0,"Register Count",52
+split,0,"Binary Size",9664
+split,0,"Stack Size",0
+split,0,"Local Memory Size",68719476736
+split,0,"Shared Memory Size",8384
+table,0,"Register Count",27
+table,0,"Binary Size",5056
+table,0,"Stack Size",0
+table,0,"Local Memory Size",68719476736
+table,0,"Shared Memory Size",0
+moment,0,"Register Count",64
+moment,0,"Binary Size",10048
+moment,0,"Stack Size",0
+moment,0,"Local Memory Size",68719476736
+moment,0,"Shared Memory Size",8320
+twin,0,"Register Count",48
+twin,0,"Binary Size",10688
+twin,0,"Stack Size",0
+twin,0,"Local Memory Size",68719476736
+twin,0,"Shared Memory Size",8384
+literal,0,"Register Count",25
+literal,0,"Binary Size",3904
+literal,0,"Stack Size",0
+literal,0,"Local Memory Size",68719476736
+literal,0,"Shared Memory Size",0

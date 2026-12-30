@@ -50,6 +50,8 @@ def verify_records():
         "hardware/phase-fit/bench.py",
         "hardware/ggx-lobes/bench.py",
         "hardware/fog-runs/bench.py",
+        "hardware/gloss-bounds/bench.py",
+        "hardware/differential-tiles/bench.py",
         "hardware/relative-lights/steady.py",
         "hardware/relative-lights/prefix/bench.py",
         "hardware/temporal-field/steady.py",

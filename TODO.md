@@ -116,6 +116,9 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [ ] [Fog with shadow textures](experiments/hardware/fog-runs/). Include the real cost of visibility and the unrolled fallback. Stress density clamps and multiple volumes.
 - [ ] [Smooth materials in motion](experiments/hardware/ggx-lobes/). Compare stable highlights before and after exposure on two GPU architectures. Include nearly opposed directions.
 
+- [ ] [Routing smooth and rough receivers](experiments/hardware/gloss-bounds/). Include the classification and reordering costs. Recheck HDR error, light-list length and changing exposure.
+- [ ] [Choosing a reconstruction method](experiments/hardware/differential-tiles/). Compare optimized direct evaluation with one or two field anchors using live geometry and visibility, including scheduling overhead.
+
 ## Completed experiments
 
 - [x] [1 · Bound spatial reuse of panel lighting](experiments/rendering/panel-irradiance/) with full-rate normals.
@@ -190,3 +193,5 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [70 · Fitting a scattering phase function](experiments/hardware/phase-fit/). Degree nine passed the error budget but cost 11.35% more at eight samples.
 - [x] [71 · Stable GGX highlights](experiments/hardware/ggx-lobes/). The transverse form cleared 99,346 mirror failures at similar cost. Correcting grazing highlights took extra time.
 - [x] [72 · Fog integration and early exits](experiments/hardware/fog-runs/). A subgroup decision saved 9.38% with interior shadows and 0.75% with interleaved dense rays.
+- [x] [73 · Bounding glossy contributions](experiments/hardware/gloss-bounds/). One central panel and seven off-axis panels saved 78.29% at 16 taps. Rough receivers lost 8.08%.
+- [x] [74 · Differential reconstruction in 3D](experiments/hardware/differential-tiles/). After optimizing direct evaluation, sharing saved 13.21% on a smooth wave but lost 41.67% on steps.

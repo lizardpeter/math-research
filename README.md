@@ -84,6 +84,8 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Fitting a scattering phase function](experiments/hardware/phase-fit/) | Relative Remez exchange and polynomial schedules | Degree nine passed the error budget but cost 11.35% more at eight samples. |
 | [Stable GGX highlights](experiments/hardware/ggx-lobes/) | Half-vector geometry and cancellation | The transverse form cleared 99,346 mirror failures at similar cost. Correcting grazing highlights took extra time. |
 | [Fog integration and early exits](experiments/hardware/fog-runs/) | Optical depth bounds and summation by parts | A subgroup decision saved 9.38% with interior shadows and 0.75% with interleaved dense rays. |
+| [Bounding glossy contributions](experiments/hardware/gloss-bounds/) | Angular separation and a shared error budget | One central panel and seven off-axis panels saved 78.29% at 16 taps. Rough receivers lost 8.08%. |
+| [Differential reconstruction in 3D](experiments/hardware/differential-tiles/) | Analytical Jacobians, one or two tile heights and grid specialization | After optimizing direct evaluation, sharing saved 13.21% on a smooth wave but lost 41.67% on steps. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

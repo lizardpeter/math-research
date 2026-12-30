@@ -1,0 +1,36 @@
+pipeline,executable,statistic,value
+full,0,"Register Count",40
+full,0,"Binary Size",4928
+full,0,"Stack Size",0
+full,0,"Local Memory Size",68719476736
+full,0,"Shared Memory Size",0
+peak,0,"Register Count",40
+peak,0,"Binary Size",5376
+peak,0,"Stack Size",0
+peak,0,"Local Memory Size",68719476736
+peak,0,"Shared Memory Size",3584
+cheap,0,"Register Count",40
+cheap,0,"Binary Size",5568
+cheap,0,"Stack Size",0
+cheap,0,"Local Memory Size",68719476736
+cheap,0,"Shared Memory Size",3584
+cone,0,"Register Count",40
+cone,0,"Binary Size",5568
+cone,0,"Stack Size",0
+cone,0,"Local Memory Size",68719476736
+cone,0,"Shared Memory Size",3584
+budget,0,"Register Count",40
+budget,0,"Binary Size",5632
+budget,0,"Stack Size",0
+budget,0,"Local Memory Size",68719476736
+budget,0,"Shared Memory Size",3584
+vote,0,"Register Count",40
+vote,0,"Binary Size",5504
+vote,0,"Stack Size",0
+vote,0,"Local Memory Size",68719476736
+vote,0,"Shared Memory Size",3584
+unsafe,0,"Register Count",40
+unsafe,0,"Binary Size",5568
+unsafe,0,"Stack Size",0
+unsafe,0,"Local Memory Size",68719476736
+unsafe,0,"Shared Memory Size",3584
