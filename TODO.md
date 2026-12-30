@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How do alignment, stride padding, blocking and traversal interact with lossless depth packing? Check 32- and 16-bit words against narrower plane residuals with an exact overflow path. [Research log](reports/2026-12-30.md)
+**Next decision.** When does processing more thresholds in parallel push AVX2 accumulators onto the stack? Compare direct scans with exact histograms and document which hardware counters are available. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -45,7 +45,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Shift just the depth descriptor](experiments/hardware/layout-search/#change-just-the-starting-offset) by 0, 16 and 32 bytes. Rotate buffer slots, check every answer and compare with an aligned-sector model.
 - [x] [Test CPU SIMD across queries and samples](experiments/hardware/simd-fallback/) with two mask-based switches and an assembly audit.
 - [x] [Compare workgroup size, lane assignment and compaction](experiments/hardware/gpu-fallback/) including a global queue, indirect dispatch, restoring order and a second set of inputs.
-- [ ] Sweep alignment, padding, blocking, traversal order and precision. Keep exact integer variants separate from lossy compression and approximations with error budgets.
+- [x] [Sweep alignment, padding, blocking, traversal order and precision](experiments/hardware/residual-packets/). Keep exact integer variants separate from lossy compression and approximations with error budgets.
 - [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
 - [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
 - [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions.
@@ -133,3 +133,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [42 · Start with unassigned moving blockers](experiments/geometry/layer-updates/) including arbitrary overlap, layer additions and removals, and base depth edits.
 - [x] [43 · Choose the exception budget online](experiments/geometry/adaptive-exceptions/) at two larger populations with varying extents and bursts.
 - [x] [44 · Detect stale shading choices on the GPU](experiments/scheduling/feedback/) and charge for restarting probes after direct shading.
+- [x] [45 · Sweep exact depth formats and strides](experiments/hardware/residual-packets/) with a wide fallback, subgroup census and two warmup protocols.

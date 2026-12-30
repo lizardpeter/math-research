@@ -30,7 +30,7 @@ struct Device {
     Device &operator=(const Device &) = delete;
     Device(U batches, const vector<string> &entries, U views = 1, bool diagnostics = false,
            vector<VkDeviceSize> offsets = {}, bool indirect = false, vector<VkDeviceSize> sizes = {}) {
-        test(views > 0 && views <= 8, "Invalid view count");
+        test(views > 0 && views <= 16, "Invalid view count");
         if (offsets.empty())
             for (U i = 0; i < views; i++)
                 offsets.push_back(i * bytes * 64);

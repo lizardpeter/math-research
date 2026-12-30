@@ -54,6 +54,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Updating many overlapping layers](experiments/geometry/layer-updates/) | AVX2 depth, tile lists and exact per-tap counters | Counting blockers saved 74.47% with 15 changes per frame but cost 82.78% extra with all 1,536 moving. |
 | [Adapting collision budgets](experiments/geometry/adaptive-exceptions/) | AVX2 scans and temporary grid entries for unequal boxes | Temporary entries saved 19.78% with 16 fast movers. Pricing the cap online lost 68.11% to a fixed fraction during bursts. |
 | [Counting failed interpolation groups](experiments/scheduling/feedback/) | GPU feedback and recovery after direct shading | Counting added 1.76–2.73% on the two extremes. None of the feedback policies won a full path. |
+| [Exact four-bit depth residuals](experiments/hardware/residual-packets/) | GPU precision, alignment, padding, blocks, traversal and overflow | Four-bit heights above a fitted plane saved 27.07% against a 16-bit proof with half unresolved. A small overflow population erased the gain. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
