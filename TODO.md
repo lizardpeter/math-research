@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does packing hot light fields pay after animation, cluster construction, missing lights and per-sample accumulation? [Research log](reports/2026-12-30.md)
+**Next decision.** When should a traversal switch from a streaming loop to smaller blocks, including the selection cost? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -61,8 +61,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Choosing a ray order for SIMD traversal](experiments/engine/ray-order/). Measure ray sorting, traversal and restoration of pixel order.
 - [x] [Entity movement and stable IDs](experiments/engine/entity-migration/). Compare record and component layouts with structural changes and sparse access.
 - [x] [Conservative visibility for mesh groups](experiments/engine/mesh-visibility/). Test conservative mesh visibility and triangle order with depth ties and vertex reuse.
-- [ ] Include cluster updates and omissions in a light record layout comparison.
-- [ ] Measure equality saturation candidates against a compiled arithmetic baseline.
+- [x] [Lighting eight samples per cluster](experiments/engine/cluster-fields/). Include cluster updates and omissions in a light record layout comparison.
+- [x] [Choosing compiled expressions from an equality search](experiments/hardware/curve-search/). Measure equality saturation candidates against a compiled arithmetic baseline.
 - [ ] Select a traversal with a measured working-set crossover, including decision cost.
 - [ ] Reuse predictions inside a checked error budget and stress abrupt changes.
 - [ ] Fuse passes with a shared intermediate and measure the full pipeline.
@@ -164,3 +164,5 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [57 · Choosing a ray order for SIMD traversal](experiments/engine/ray-order/). On shuffled parallel rays, sorting by origin saved 63.01%. In original order it cost 17.35% more.
 - [x] [58 · Entity movement and stable IDs](experiments/engine/entity-migration/). Packed updates saved 86.45% against an active list under modest churn and cost 66.74% more with heavy churn.
 - [x] [59 · Conservative visibility for mesh groups](experiments/engine/mesh-visibility/). With grouped geometry the partial occluder saved 47.21%. Open space cost an extra 5.30%.
+- [x] [60 · Lighting eight samples per cluster](experiments/engine/cluster-fields/). At 1,024 lights, compact records alone saved 1.52%. AVX2 across samples with separate columns saved 67.62%.
+- [x] [61 · Choosing compiled expressions from an equality search](experiments/hardware/curve-search/). The selected expression saved 13.70% against the hand-factored shader on a new 32-step input. One step lost 2.21%.

@@ -41,3 +41,15 @@ Packing the active prefix saved 86.45% over an active list across 16 ticks at 12
 An 8×8 hierarchy skipped 273 of 512 patches on Partial. It saved 47.21% with resident geometry, repeated at 46.36% on a second seed. With one hole per cell no patches passed the proof and it lost 4.37%. Dropping depth ties would have changed 54,930 primitive IDs.
 
 [Method, controls and data](../experiments/engine/mesh-visibility/)
+
+## 60 · Lighting eight samples per cluster
+
+Compact light records alone saved 1.52% with 1,024 moving lights. AVX2 on eight samples per cluster plus separate columns took 1,055.9 to 341.9 µs for five frames. The columns accounted for 14.12% off the already vectorized time. The every-light reference caught a missing update before timing.
+
+[Method, controls and data](../experiments/engine/cluster-fields/)
+
+## 61 · Choosing compiled expressions from an equality search
+
+Of 12 generated shader variants, v10 won calibration. On a new 32-step input it saved 42.92% against the direct expression and 13.70% against hand factoring, at the same reported register count. With one step it lost 2.21% against hand factoring. The largest observed absolute error was 1.34 × 10⁻⁷.
+
+[Method, controls and data](../experiments/hardware/curve-search/)

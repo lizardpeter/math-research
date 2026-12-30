@@ -69,6 +69,8 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Choosing a ray order for SIMD traversal](experiments/engine/ray-order/) | Origin, direction and joint counting sorts including scatter | On shuffled parallel rays, sorting by origin saved 63.01%. In original order it cost 17.35% more. |
 | [Entity movement and stable IDs](experiments/engine/entity-migration/) | 64-byte records, active lists, AVX2 columns and a synchronized worker | Packed updates saved 86.45% against an active list under modest churn and cost 66.74% more with heavy churn. |
 | [Conservative visibility for mesh groups](experiments/engine/mesh-visibility/) | Triangle order, vertex reuse, tiled depth and deterministic ties | With grouped geometry the partial occluder saved 47.21%. Open space cost an extra 5.30%. |
+| [Lighting eight samples per cluster](experiments/engine/cluster-fields/) | Moving lights, changing active sets and RGB accumulation | At 1,024 lights, compact records alone saved 1.52%. AVX2 across samples with separate columns saved 67.62%. |
+| [Choosing compiled expressions from an equality search](experiments/hardware/curve-search/) | Finite polynomial grammar, Vulkan timing and de Casteljau checks | The selected expression saved 13.70% against the hand-factored shader on a new 32-step input. One step lost 2.21%. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
