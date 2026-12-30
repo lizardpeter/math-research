@@ -81,6 +81,9 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/) | RGB prediction, gradient packing and scattered changes | At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%. |
 | [Lighting in a moving coordinate system](experiments/hardware/relative-lights/) | GPU motion detection, group invalidation and quarter-turns | A common translation saved 54.35% under sustained load with identical FP32 output. Two independently moving halves lost 12.65% with separate caches. |
 | [Solid angles along a ray](experiments/hardware/panel-rays/) | Even moments, segment bounds and subgroup selection | A directional bound saved 20.14% on diagonal rays. Near the thresholds it cost 75.31% extra. |
+| [Fitting a scattering phase function](experiments/hardware/phase-fit/) | Relative Remez exchange and polynomial schedules | Degree nine passed the error budget but cost 11.35% more at eight samples. |
+| [Stable GGX highlights](experiments/hardware/ggx-lobes/) | Half-vector geometry and cancellation | The transverse form cleared 99,346 mirror failures at similar cost. Correcting grazing highlights took extra time. |
+| [Fog integration and early exits](experiments/hardware/fog-runs/) | Optical depth bounds and summation by parts | A subgroup decision saved 9.38% with interior shadows and 0.75% with interleaved dense rays. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

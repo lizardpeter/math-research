@@ -1,0 +1,66 @@
+pipeline,executable,statistic,value
+march,0,"Register Count",19
+march,0,"Binary Size",768
+march,0,"Stack Size",1536
+march,0,"Local Memory Size",68719476736
+march,0,"Shared Memory Size",0
+ratio,0,"Register Count",17
+ratio,0,"Binary Size",768
+ratio,0,"Stack Size",1536
+ratio,0,"Local Memory Size",68719476736
+ratio,0,"Shared Memory Size",0
+unroll,0,"Register Count",14
+unroll,0,"Binary Size",4608
+unroll,0,"Stack Size",0
+unroll,0,"Local Memory Size",68719476736
+unroll,0,"Shared Memory Size",0
+closed,0,"Register Count",17
+closed,0,"Binary Size",2048
+closed,0,"Stack Size",1536
+closed,0,"Local Memory Size",68719476736
+closed,0,"Shared Memory Size",0
+parts,0,"Register Count",17
+parts,0,"Binary Size",1344
+parts,0,"Stack Size",1536
+parts,0,"Local Memory Size",68719476736
+parts,0,"Shared Memory Size",0
+wide,0,"Register Count",31
+wide,0,"Binary Size",4352
+wide,0,"Stack Size",1536
+wide,0,"Local Memory Size",68719476736
+wide,0,"Shared Memory Size",0
+constant,0,"Register Count",32
+constant,0,"Binary Size",3392
+constant,0,"Stack Size",1536
+constant,0,"Local Memory Size",68719476736
+constant,0,"Shared Memory Size",0
+ends,0,"Register Count",17
+ends,0,"Binary Size",1856
+ends,0,"Stack Size",1536
+ends,0,"Local Memory Size",68719476736
+ends,0,"Shared Memory Size",0
+fixed,0,"Register Count",32
+fixed,0,"Binary Size",4608
+fixed,0,"Stack Size",1536
+fixed,0,"Local Memory Size",68719476736
+fixed,0,"Shared Memory Size",0
+fixedRatio,0,"Register Count",32
+fixedRatio,0,"Binary Size",4224
+fixedRatio,0,"Stack Size",1536
+fixedRatio,0,"Local Memory Size",68719476736
+fixedRatio,0,"Shared Memory Size",0
+all,0,"Register Count",31
+all,0,"Binary Size",4032
+all,0,"Stack Size",1536
+all,0,"Local Memory Size",68719476736
+all,0,"Shared Memory Size",0
+hybrid,0,"Register Count",32
+hybrid,0,"Binary Size",7552
+hybrid,0,"Stack Size",0
+hybrid,0,"Local Memory Size",68719476736
+hybrid,0,"Shared Memory Size",0
+vote,0,"Register Count",32
+vote,0,"Binary Size",7552
+vote,0,"Stack Size",1024
+vote,0,"Local Memory Size",68719476736
+vote,0,"Shared Memory Size",0

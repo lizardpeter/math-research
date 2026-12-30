@@ -113,6 +113,9 @@ The area links go to the corresponding studies. Each timing applies to its own w
 
 - [ ] [Ray bounds in a full scattering loop](experiments/hardware/panel-rays/). Charge for local coordinates, ordering, visibility and accumulated radiance error. Retest threshold mixtures and diagonal rays on a second GPU.
 
+- [ ] [Fog with shadow textures](experiments/hardware/fog-runs/). Include the real cost of visibility and the unrolled fallback. Stress density clamps and multiple volumes.
+- [ ] [Smooth materials in motion](experiments/hardware/ggx-lobes/). Compare stable highlights before and after exposure on two GPU architectures. Include nearly opposed directions.
+
 ## Completed experiments
 
 - [x] [1 · Bound spatial reuse of panel lighting](experiments/rendering/panel-irradiance/) with full-rate normals.
@@ -184,3 +187,6 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [67 · Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/). At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%.
 - [x] [68 · Lighting in a moving coordinate system](experiments/hardware/relative-lights/). A common translation saved 54.35% under sustained load with identical FP32 output. Two independently moving halves lost 12.65% with separate caches.
 - [x] [69 · Bounding the solid angle along a ray](experiments/hardware/panel-rays/). Directional separation saved 20.59% for distant rays. Subgroup selection reduced a 75.31% loss near the thresholds to 7.24%.
+- [x] [70 · Fitting a scattering phase function](experiments/hardware/phase-fit/). Degree nine passed the error budget but cost 11.35% more at eight samples.
+- [x] [71 · Stable GGX highlights](experiments/hardware/ggx-lobes/). The transverse form cleared 99,346 mirror failures at similar cost. Correcting grazing highlights took extra time.
+- [x] [72 · Fog integration and early exits](experiments/hardware/fog-runs/). A subgroup decision saved 9.38% with interior shadows and 0.75% with interleaved dense rays.
