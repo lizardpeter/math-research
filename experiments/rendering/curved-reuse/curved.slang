@@ -159,5 +159,11 @@ void share(uint3 group:SV_GroupID, uint lane:SV_GroupIndex) {
             net=lerp(top,bot,f.y);
         } else net=directLight(p,n);
     }
+#ifdef COUNT_REJECTS
+    // The feedback experiment requires 32-wide subgroups. Corner lanes
+    // never count. A group of 32 interior lanes adds at most one.
+    bool failed=WaveActiveAnyTrue(sub!=0 && !reuse);
+    if(failed && WaveIsFirstLane()) InterlockedAdd(state[2*cfg.phase+1],1u);
+#endif
     finish(k,p,n,item.y,net,reuse);
 }

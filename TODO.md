@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How much does it cost to detect a stale shading decision from actual fallback counts, including the case where direct shading has no fallback signal? [Research log](reports/2026-12-30.md)
+**Next decision.** How do alignment, stride padding, blocking and traversal interact with lossless depth packing? Check 32- and 16-bit words against narrower plane residuals with an exact overflow path. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -85,7 +85,7 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [Stress near-tie decisions and misaligned probes](experiments/scheduling/live-choice/STRESS.md). Compare the costs of misses and the worst phases.
 - [x] [Compare seeded and fixed probe starts](experiments/scheduling/probe-cost/) on identical surfaces. Include prediction cost, a switch margin and removal of an impossible route.
 - [x] [Reuse a decision across multiple frames](experiments/scheduling/probe-cost/HOLD.md). Measure the saved work, indirect command cost, stale predictions and worst phase under abrupt changes.
-- [ ] Measure the cost of detecting a stale decision from current fallback counts. Include switches away from direct shading.
+- [x] [Measure the cost of detecting a stale decision](experiments/scheduling/feedback/) from current fallback counts. Include switches away from direct shading.
 
 ## Completed experiments
 
@@ -132,3 +132,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [41 · Build spatial bins with collisions](experiments/hardware/texture-bins/) including empty bins, prefix scans, workgroup costs, single-bin pressure and the final scatter.
 - [x] [42 · Start with unassigned moving blockers](experiments/geometry/layer-updates/) including arbitrary overlap, layer additions and removals, and base depth edits.
 - [x] [43 · Choose the exception budget online](experiments/geometry/adaptive-exceptions/) at two larger populations with varying extents and bursts.
+- [x] [44 · Detect stale shading choices on the GPU](experiments/scheduling/feedback/) and charge for restarting probes after direct shading.
