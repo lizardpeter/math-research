@@ -63,7 +63,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [ ] Compare staggered local updates with a dynamic tree. Add fast outliers and migrations across groups. Check peak time and every contact.
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
 - [ ] Charge for projecting triangle blockers and obtaining predictors. Compare against exact clipping at matched wall time.
-- [ ] **Scheduling.** Allocate a fixed error budget across measured implementations. Compare fixed, greedy and optimized policies with switching and synchronization included.
+- [x] **Scheduling model.** [Replay fixed, greedy and optimized schedules](experiments/scheduling/phase-budget/) with an empirical error allowance, simulated change costs and a peak constraint.
+- [ ] Measure actual mixed-pipeline execution, switching, synchronization and prediction costs on unseen paths. Compare mean and worst phases.
 
 ## Completed experiments
 
@@ -78,3 +79,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [9 · Check collision proofs over time](experiments/geometry/motion-expiry/) against an exhaustive oracle and a grid with multiple rebuild policies.
 - [x] [10 · Test analytic light controls](experiments/rendering/panel-control/) with independent seeds, biased-looking outliers rechecked, and a rectangle sweep.
 - [x] [11 · Recover moving binary signals](experiments/linear-algebra/crossing-shadows/) at equal storage budgets with unknown shifts and missing data.
+- [x] [12 · Replay measured lighting choices](experiments/scheduling/phase-budget/) under explicit assumptions about switching and an empirical error allowance.

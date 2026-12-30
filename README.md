@@ -21,6 +21,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Reusing collision candidates](experiments/geometry/motion-expiry/) | Integer separation bounds, fixed and adaptive grids, AVX2 motion reduction | On a translated group, relative motion reduced time by 59% against the best fixed interval. Per-pair expiry created large spikes. |
 | [Reducing noise in partial shadows](experiments/rendering/panel-control/) | Control variates, stratification, interval proofs and exact integration | A good guessed edge halved RMS error. A reversed edge increased it. For simple projected masks the exact sweep was competitive. |
 | [Tracking moving shadows with gaps](experiments/linear-algebra/crossing-shadows/) | Equal-byte tests of quantized SVD, 2D Haar, runs, templates and estimated motion | With missing observations, fitting one moving template worked well on translating slats. It failed when blockers appeared. |
+| [Choosing when to change methods](experiments/scheduling/phase-budget/) | Dynamic programming, error allowance and peak constraints | An offline replay moved one switch earlier to reduce the worst phase. Against new timing samples the predicted deadline still failed. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
