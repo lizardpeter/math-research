@@ -72,4 +72,4 @@ All ten methods on each device were compared with a scalar reference at every qu
 
 ## Next test
 
-First [time several query batches per build](../../../TODO.md#experiment-8) and charge for producing the layout. Then use a real depth texture with overlapping, variable-radius footprints. Account for all bilinear taps, depth bias and borders. Measure the fraction of tiles that need updates. For rapidly changing shadows the direct kernel is a strong baseline.
+The [follow-up study](../shadow-reuse/) timed several query batches per build and charged for producing the layout. Next, use a real depth texture with overlapping, variable-radius footprints. Account for all bilinear taps, depth bias and borders. Measure the fraction of tiles that need updates. For rapidly changing shadows the direct kernel is a strong baseline.

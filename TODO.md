@@ -1,25 +1,27 @@
 # Research backlog
 
-**Can a depth summary save time over its whole lifetime?** [The layout experiment](experiments/hardware/shadow-packets/LAYOUT.md) found a fast query path and an expensive rebuild. Measuring them together comes before a wider search for layouts.
+**Next decision.** How much of a shadow map can change before updating summaries costs more than direct filtering? [Experiment 8](experiments/hardware/shadow-reuse/) measured the fixed-depth crossover. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
 ## Experiment 8
 
-**Measure the cost of building once and querying many times.** The starting fixture is the scattered 32 MiB slope case from [Experiment 7](experiments/hardware/shadow-packets/). The simple cost model predicts a first win at two batches on the GTX 970 and three on the i7-6700K with data already laid out. Neither threshold has been timed as a sequence. Two GPU batches leave just 27 μs for extra work.
+**Measure the cost of building once and querying many times.** The starting fixture is the scattered 32 MiB slope case from [Experiment 7](experiments/hardware/shadow-packets/). The simple cost model predicts a first win at two batches on the GTX 970 and three on the i7-6700K with data already laid out. The [measured sequences](experiments/hardware/shadow-reuse/) confirmed both predictions on this fixture. GPU conversion moved the first tested win to four batches with a fused build.
 
 ### First comparison
 
-- [ ] Keep the existing results intact. Start from the [harness](experiments/hardware/shadow-packets/packets.cpp) and [shaders](experiments/hardware/shadow-packets/packets.slang). Replay the original controls before adding new methods.
-- [ ] Hold the depth array fixed for 1, 2, 3, 4, 8 and 16 batches of 131,072 queries. Change receiver positions or planes each batch. Give every method the same sequence and retain the answers for independent checking.
-- [ ] Compare the fastest direct path with a full rebuild per batch, one build reused across batches, and reuse with packing charged. Start all end-to-end comparisons from the same input representation. Give the direct paths the same opportunity to amortize conversion.
-- [ ] Time the entire sequence in one interval. Include allocation if incurred per sequence, conversion, classification, summary writes, barriers, dispatches, fallback and any sorting or scatter back to original order. Measure the stages separately in diagnostic runs.
-- [ ] Check every integer answer against direct enumeration. Change a single depth value at a time, including a fitted corner, and force a query that depends on it. Reject any stale answer or incorrect early exit.
-- [ ] Save paired launch data, per-sequence median and p95, peak memory and the first measured winning batch count. Compare actual totals to the [estimate](experiments/hardware/shadow-packets/LAYOUT.md#when-might-a-rebuild-pay-for-itself). Record where the estimate fails.
+- [x] Keep the existing result files intact. Start from the [harness](experiments/hardware/shadow-packets/packets.cpp) and [shaders](experiments/hardware/shadow-packets/packets.slang). Replay the original controls before adding new methods.
+- [x] Hold the depth array fixed for 1, 2, 3, 4, 8 and 16 batches of 131,072 queries. Change receiver positions or planes each batch. Give every method the same sequence and retain the answers for independent checking.
+- [x] Compare the fastest direct path with a full rebuild per batch, one build reused across batches, and reuse with packing charged. Start all end-to-end comparisons from the same input representation. Give the direct paths the same opportunity to amortize conversion.
+- [x] Time the entire sequence in one interval. Include allocation if incurred per sequence, conversion, classification, summary writes, barriers, dispatches, fallback and any sorting or scatter back to original order. Keep the timing of individual stages separate from the total.
+- [x] Check every integer answer against direct enumeration. Change a single depth value at a time, including a fitted corner, and force a query that depends on it. Reject any stale answer or incorrect early exit.
+- [x] Save paired launch data, per-sequence median and p95, buffer sizes and the first measured winning batch count. Compare actual totals to the [estimate](experiments/hardware/shadow-packets/LAYOUT.md#when-might-a-rebuild-pay-for-itself). Record where the estimate fails.
 
 ### Stress the winner
 
-- [ ] Repeat with grouped, scattered and irregular fallback, both original working sets, rough depth and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
+- [ ] Profile individual conversion, build, barrier and query costs in separate diagnostic runs. Record measured peak allocation for the end-to-end path.
+- [x] Repeat on grouped, scattered and rough depth at 32 MiB.
+- [ ] Add irregular fallback, both original working sets and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
 - [ ] Update 0%, 1%, 5%, 25%, 50% and 100% of tiles between batches. Try both isolated changes and moving contiguous regions. Include detection and tracking of changed tiles. Check both moving and disappearing occluders.
 - [ ] Compare min/max alone, plane bounds alone and their intersection. Include the storage and bandwidth cost of carrying both summaries.
 - [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
@@ -69,3 +71,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [5 · Time the panel grid on a GPU](experiments/rendering/panel-grid-gpu/), including the single-light regression.
 - [x] [6 · Compare adaptive methods under motion](experiments/rendering/visibility-reuse-gpu/) against fused direct shading.
 - [x] [7 · Measure AVX2 and GPU shadow filtering](experiments/hardware/shadow-packets/) with equal coverage and different fallback distributions.
+- [x] [8 · Time complete shadow query sequences](experiments/hardware/shadow-reuse/) including conversion, build, barriers and fallback.
