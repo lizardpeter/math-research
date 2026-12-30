@@ -4,6 +4,8 @@
 
 On the repeat seed the respective times were 841.632, 459.008 and 298.432 µs. The two reductions against separate direct dispatches were 45.46% and 64.54%. All these comparisons won five of five launches on both seeds. They measure a synthetic batch sequence. Waiting for future work, combining different maps, generating the original depths, and rendering a complete frame are outside the experiment.
 
+**Follow-up.** [Splitting receivers across GPU lanes](BATCHES.md) tests all widths through sixteen and chooses partitions from training measurements.
+
 ## Same input, two different decisions
 
 Each batch requests 131,072 counts of 64 integer depth comparisons on the same 131,072 tiles. The receiver planes change each time. All methods start with the exact same 16 MiB array in the [previous two-row layout](../residual-packets/). A single pass can use it directly, or produce a 2 MiB proof and optionally 8 or 4 MiB of residuals. The input remains available to answer overflow tiles. No separate backup copy is needed.
@@ -66,7 +68,7 @@ Use Python 3.10+ for replay. To regenerate, use Windows with an x64 MSVC develop
 
 The [shared fixture](../residual-packets/fixture.hpp) supplies the eight full-size inputs. The first batch matches the [original checks](../residual-packets/sustained/check.csv). Later batches cycle the receiver offset through −3, 3, −1, 1, −2, 2 and 0. They rotate the slope difference by a quarter turn each batch. The unresolved set stays fixed, checked against the integer interval on every batch. Half changes 979,496 answers between adjacent batches across the 16-batch stream. This deliberate control excludes churn in the fallback mask.
 
-The [host](sequence.cpp) compares every returned count, including warmups and timed outputs after the ending timestamp, to independent 64-bit enumeration. The separate [check run](results/check.csv) starts with poisoned outputs and bounds, clears narrow slots, compares **533,725,184 answers** and checks all 480 produced maps against CPU bounds and packed words. Overflow positions retain zero in the check. The [query shader](../residual-packets/filter.slang) reads the original two-row array for these positions.
+The [shared sequence generator](stream.hpp) prepares the reference. The [host](sequence.cpp) compares every returned count, including warmups and timed outputs after the ending timestamp, to independent 64-bit enumeration. The separate [check run](results/check.csv) starts with poisoned outputs and bounds, clears narrow slots, compares **533,725,184 answers** and checks all 480 produced maps against CPU bounds and packed words. Overflow positions retain zero in the check. The [query shader](../residual-packets/filter.slang) reads the original two-row array for these positions.
 
 Five launches shuffle input order and method-length order. Each input receives 1,024 conditioning passes, two warmup rounds and five measured rounds. Use the median of five launch medians and p95 at sorted rank 24 of 25. The archive contains 15,400 complete sequence intervals and 1,200 isolated producer intervals. The latter use batch count zero for the producer-only trial, including its first answer when fused. Blank cells omit groups too large for the sequence.
 

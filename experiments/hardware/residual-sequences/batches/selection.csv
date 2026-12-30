@@ -1,0 +1,76 @@
+batches,policy,shaders,prediction_us
+2,singles,direct direct,215.040000
+2,greedy,doubleQ,124.992000
+2,whole,reg2,124.160000
+2,balanced,reg2,124.160000
+2,selected,reg2,124.160000
+3,singles,direct direct direct,322.560000
+3,greedy,doubleQ direct,232.512000
+3,whole,reg3,140.896000
+3,balanced,reg3,140.896000
+3,selected,reg3,140.896000
+4,singles,direct direct direct direct,430.080000
+4,greedy,quadQ,163.040000
+4,whole,reg4,163.232000
+4,balanced,reg4,163.232000
+4,selected,quadQ,163.040000
+5,singles,direct direct direct direct direct,537.600000
+5,greedy,quadQ direct,270.560000
+5,whole,reg5,188.416000
+5,balanced,reg5,188.416000
+5,selected,reg5,188.416000
+6,singles,direct direct direct direct direct direct,645.120000
+6,greedy,quadQ doubleQ,288.032000
+6,whole,reg6,205.472000
+6,balanced,reg6,205.472000
+6,selected,reg6,205.472000
+7,singles,direct direct direct direct direct direct direct,752.640000
+7,greedy,quadQ doubleQ direct,395.552000
+7,whole,reg7,234.880000
+7,balanced,reg4 reg3,304.128000
+7,selected,reg7,234.880000
+8,singles,direct direct direct direct direct direct direct direct,860.160000
+8,greedy,quadQ quadQ,326.080000
+8,whole,reg8,265.344000
+8,balanced,reg4 reg4,326.464000
+8,selected,w8g2r16,262.240000
+9,singles,direct direct direct direct direct direct direct direct direct,967.680000
+9,greedy,quadQ quadQ direct,433.600000
+9,whole,reg9,292.128000
+9,balanced,reg5 reg4,351.648000
+9,selected,reg9,292.128000
+10,singles,direct direct direct direct direct direct direct direct direct direct,1075.200000
+10,greedy,quadQ quadQ doubleQ,451.072000
+10,whole,reg10,343.456000
+10,balanced,reg5 reg5,376.832000
+10,selected,reg10,343.456000
+11,singles,direct direct direct direct direct direct direct direct direct direct direct,1182.720000
+11,greedy,quadQ quadQ doubleQ direct,558.592000
+11,whole,reg11,369.920000
+11,balanced,reg6 reg5,393.888000
+11,selected,reg11,369.920000
+12,singles,direct direct direct direct direct direct direct direct direct direct direct direct,1290.240000
+12,greedy,quadQ quadQ quadQ,489.120000
+12,whole,reg12,396.928000
+12,balanced,reg6 reg6,410.944000
+12,selected,reg12,396.928000
+13,singles,direct direct direct direct direct direct direct direct direct direct direct direct direct,1397.760000
+13,greedy,quadQ quadQ quadQ direct,596.640000
+13,whole,reg13,533.920000
+13,balanced,reg5 reg4 reg4,514.880000
+13,selected,reg7 reg6,440.352000
+14,singles,direct direct direct direct direct direct direct direct direct direct direct direct direct direct,1505.280000
+14,greedy,quadQ quadQ quadQ doubleQ,614.112000
+14,whole,reg14,568.544000
+14,balanced,reg5 reg5 reg4,540.064000
+14,selected,w8g2r16 reg6,467.712000
+15,singles,direct direct direct direct direct direct direct direct direct direct direct direct direct direct direct,1612.800000
+15,greedy,quadQ quadQ quadQ doubleQ direct,721.632000
+15,whole,reg15,607.040000
+15,balanced,reg5 reg5 reg5,565.248000
+15,selected,w8g2r16 reg7,497.120000
+16,singles,direct direct direct direct direct direct direct direct direct direct direct direct direct direct direct direct,1720.320000
+16,greedy,quadQ quadQ quadQ quadQ,652.160000
+16,whole,reg16,644.928000
+16,balanced,reg6 reg5 reg5,582.304000
+16,selected,w16g2r32,492.704000

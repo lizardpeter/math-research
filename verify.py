@@ -46,6 +46,7 @@ def verify_records():
         "hardware/layout-search/bench.py",
         "hardware/residual-packets/bench.py",
         "hardware/residual-sequences/bench.py",
+        "hardware/residual-sequences/batches.py",
         "hardware/layout-search/offset.py",
         "hardware/shadow-packets/bench.py",
         "hardware/shadow-reuse/bench.py",
@@ -79,7 +80,7 @@ def verify_records():
     ]
     # Reject broken tables even if a particular reader uses only some columns.
     tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/fine/*.csv", "*/*/stress/*.csv", "*/*/hold/*.csv",
-                                           "*/*/codes/*.csv", "*/*/sustained/*.csv", "*/*/terraces/*.csv", "*/*/results*.csv", "*/*/boundaries.csv", "*/*/replay.csv")
+                                           "*/*/codes/*.csv", "*/*/sustained/*.csv", "*/*/terraces/*.csv", "*/*/batches/*.csv", "*/*/results*.csv", "*/*/boundaries.csv", "*/*/replay.csv")
                     for table in ROOT.glob(pattern))
     for table in tables:
         with table.open(encoding="utf-8", newline="") as stream:
