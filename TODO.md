@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can a GPU choose between direct shading, four corners and directional interpolation cheaply from current geometry? Include the selector itself, barriers, pipeline changes and tail timings. [Research log](reports/2026-12-30.md)
+**Next decision.** How often does the lighting selector miss a switch near the break-even point? Test near ties and inputs that are easy to miss between probes. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -69,7 +69,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
 - [ ] Charge for projecting triangle blockers and obtaining predictors. Compare against exact clipping at matched wall time.
 - [x] **Scheduling model.** [Replay fixed, greedy and optimized schedules](experiments/scheduling/phase-budget/) with an empirical error allowance, simulated change costs and a peak constraint.
-- [ ] Measure actual mixed-pipeline execution, switching, synchronization and prediction costs on unseen paths. Compare mean and worst phases.
+- [x] [Measure actual mixed-pipeline execution](experiments/scheduling/live-choice/), switching, synchronization and prediction costs on unseen paths. Compare sequence and worst phase.
+- [ ] Stress the selector near its decision boundaries and with features between probes. Measure the cost of missed decisions and check worst phases.
 
 ## Completed experiments
 
@@ -90,3 +91,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [15 · Prove partial counts on a moving mask](experiments/geometry/masked-depth/) using a static base surface with bounded depth shifts. Compare with direct evaluation under the same query-only contract.
 - [x] [16 · Bound reuse on curved surfaces](experiments/rendering/curved-reuse/) with colored emitters, a moving highlight, sharp steps and continuous changes of height.
 - [x] [17 · Choose the lower-curvature direction](experiments/rendering/directional-reuse/) and test tighter geometric coefficients against direct shading and four corners.
+- [x] [18 · Measure GPU decisions inside a sequence](experiments/scheduling/live-choice/) including probes, pipeline changes, synchronization and regional compaction on new paths.

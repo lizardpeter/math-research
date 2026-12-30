@@ -34,6 +34,9 @@ bool approved(int a, int b, int h, int i) {
 [shader("compute")] [numthreads(128,1,1)]
 void lines(uint3 group:SV_GroupID, uint lane:SV_GroupIndex) {
     uint2 base=group.xy*uint2(32,4);
+#ifdef REGION_ROUTING
+    base+=regionStart(2,group.z);
+#endif
     uint col=lane&31, band=lane>>5;
     bool across=MODE==0;
 #if MODE==2

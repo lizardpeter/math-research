@@ -23,7 +23,7 @@ struct Device {
     Device(const Device &) = delete;
     Device &operator=(const Device &) = delete;
     Device(U batches, const vector<string> &entries, U views = 1, bool diagnostics = false,
-           vector<VkDeviceSize> offsets = {}) {
+           vector<VkDeviceSize> offsets = {}, bool indirect = false) {
         test(views > 0 && views <= 8, "Invalid view count");
         if (offsets.empty())
             for (U i = 0; i < views; i++)
@@ -78,12 +78,14 @@ struct Device {
         vkGetDeviceQueue(dev, family, 0, &queue);
         VkPhysicalDeviceMemoryProperties mp;
         vkGetPhysicalDeviceMemoryProperties(gpu, &mp);
-        auto createBuffer = [&](VkDeviceSize size, bool host) {
+        auto createBuffer = [&](VkDeviceSize size, bool host, bool allowIndirect = false) {
             Buf b{};
             VkBufferCreateInfo bc{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
             bc.size = size;
             bc.usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT |
                        VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
+            if (allowIndirect)
+                bc.usage |= VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT;
             ok(vkCreateBuffer(dev, &bc, nullptr, &b.id));
             VkMemoryRequirements mr;
             vkGetBufferMemoryRequirements(dev, b.id, &mr);
@@ -114,7 +116,7 @@ struct Device {
         bufs[0] = createBuffer(bytes * 64, false);
         bufs[1] = createBuffer(bytes * 3 * batches, false);
         bufs[2] = createBuffer(bytes * 4, false);
-        bufs[3] = createBuffer(bytes * batches, false);
+        bufs[3] = createBuffer(bytes * batches, false, indirect);
         bufs[4] = createBuffer(bytes * (128 + 3 * batches), true);
         for (auto off : offsets)
             test(off % prop.limits.minStorageBufferOffsetAlignment == 0,

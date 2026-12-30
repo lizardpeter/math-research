@@ -1,0 +1,51 @@
+pipeline,executable,statistic,value
+directG,0,"Register Count",48
+directG,0,"Binary Size",9344
+directG,0,"Stack Size",0
+directG,0,"Local Memory Size",68719476736
+directG,0,"Shared Memory Size",0
+directR,0,"Register Count",48
+directR,0,"Binary Size",9472
+directR,0,"Stack Size",0
+directR,0,"Local Memory Size",68719476736
+directR,0,"Shared Memory Size",0
+shareG,0,"Register Count",48
+shareG,0,"Binary Size",6016
+shareG,0,"Stack Size",0
+shareG,0,"Local Memory Size",68719476736
+shareG,0,"Shared Memory Size",1280
+shareR,0,"Register Count",48
+shareR,0,"Binary Size",6144
+shareR,0,"Stack Size",0
+shareR,0,"Local Memory Size",68719476736
+shareR,0,"Shared Memory Size",1280
+linesG,0,"Register Count",48
+linesG,0,"Binary Size",5760
+linesG,0,"Stack Size",0
+linesG,0,"Local Memory Size",68719476736
+linesG,0,"Shared Memory Size",3584
+linesR,0,"Register Count",48
+linesR,0,"Binary Size",5888
+linesR,0,"Stack Size",0
+linesR,0,"Local Memory Size",68719476736
+linesR,0,"Shared Memory Size",3584
+probeG,0,"Register Count",29
+probeG,0,"Binary Size",2944
+probeG,0,"Stack Size",0
+probeG,0,"Local Memory Size",68719476736
+probeG,0,"Shared Memory Size",1032
+probeR,0,"Register Count",29
+probeR,0,"Binary Size",2944
+probeR,0,"Stack Size",0
+probeR,0,"Local Memory Size",68719476736
+probeR,0,"Shared Memory Size",1032
+pickG,0,"Register Count",14
+pickG,0,"Binary Size",896
+pickG,0,"Stack Size",0
+pickG,0,"Local Memory Size",68719476736
+pickG,0,"Shared Memory Size",4
+pickR,0,"Register Count",14
+pickR,0,"Binary Size",1280
+pickR,0,"Stack Size",0
+pickR,0,"Local Memory Size",68719476736
+pickR,0,"Shared Memory Size",12

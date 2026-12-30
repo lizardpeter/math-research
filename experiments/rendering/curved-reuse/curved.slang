@@ -51,6 +51,9 @@ void finish(uint k, float3 p, float3 n, uint data, float3 diffuse, bool reused) 
 }
 [shader("compute")] [numthreads(16,8,1)]
 void direct(uint3 idx:SV_DispatchThreadID) {
+#ifdef REGION_ROUTING
+    idx.xy+=regionStart(0,idx.z);
+#endif
     uint k=idx.y*width+idx.x;
     uint2 item=surface[k];
     float3 p=point(idx.xy,item.x), n=normalAt(item.y);
@@ -109,6 +112,9 @@ void share(uint3 group:SV_GroupID, uint lane:SV_GroupIndex) {
     uint2 rev=uint2(lane&1,(lane>>1)&1);
     uint2 ij=(3*rev)^uint2(sub&1,sub>>1);
     uint2 px=group.xy*uint2(32,4)+uint2(4*t,0)+ij;
+#ifdef REGION_ROUTING
+    px+=regionStart(1,group.z);
+#endif
     uint k=px.y*width+px.x;
     uint2 item=surface[k];
     float3 p=point(px,item.x), n=normalAt(item.y);
