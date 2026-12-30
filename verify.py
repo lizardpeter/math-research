@@ -12,6 +12,7 @@ EDGE = ROOT / "approximation" / "polygon-edge"
 CHECKS = [
     ROOT / "rendering" / "panel-irradiance" / "field_check.py",
     ROOT / "rendering" / "curved-reuse" / "bound.py",
+    ROOT / "approximation" / "panel-algebra" / "fit.py",
     ROOT / "linear-algebra" / "moving-shadow" / "rank_check.py",
     ROOT / "geometry" / "depth-bounds" / "depth_check.py",
 ]
@@ -24,6 +25,7 @@ def run(*args):
 def verify_records():
     # Keep the list explicit. Reader mode never passes --run or writes a result.
     readers = [
+        "approximation/panel-algebra/bench.py",
         "geometry/masked-depth/bench.py",
         "geometry/motion-expiry/bench.py",
         "hardware/layout-search/bench.py",

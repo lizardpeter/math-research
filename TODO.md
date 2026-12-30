@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can algebraic simplification beat the direct panel shader without reducing spatial resolution? Time equivalent and approximate expressions separately and check the full compiled result. [Research log](reports/2026-12-30.md)
+**Next decision.** After simplifying the direct shader, do corner sharing and directional interpolation still pay? Use the same improved expression in all candidates and compare against full-rate shading. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -43,7 +43,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
 - [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
 - [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions.
-- [ ] Extend the search to algebraic rewrites, common subexpressions, minimax fits and computation frequency. Recheck numerical error under the compiled rounding rules. Test whether a lower register count improves measured performance.
+- [x] [Search algebraic rewrites, common subexpressions and minimax fits](experiments/approximation/panel-algebra/). Check compiled numerical error, register counts and actual GPU latency.
+- [ ] Repeat the computation-frequency comparison using the faster arithmetic in direct and adaptive shaders.
 
 ## Other workloads to test
 
@@ -96,3 +97,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [18 · Measure GPU decisions inside a sequence](experiments/scheduling/live-choice/) including probes, pipeline changes, synchronization and regional compaction on new paths.
 - [x] [19 · Stress the GPU selector](experiments/scheduling/live-choice/STRESS.md) near break-even and with easy strips placed precisely at or away from the probe locations.
 - [x] [20 · Reassign AVX2 lanes at fallback](experiments/hardware/simd-fallback/) and compare conversion, direct controls, mask density switches and two ways to construct the same vector.
+- [x] [21 · Search the full-rate panel expression](experiments/approximation/panel-algebra/) with the same direct controls, new minimax fits, compiled shader statistics and held-out accuracy.

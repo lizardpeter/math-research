@@ -1,0 +1,251 @@
+pipeline,executable,statistic,value
+directUnroll8,0,"Register Count",48
+directUnroll8,0,"Binary Size",9344
+directUnroll8,0,"Stack Size",0
+directUnroll8,0,"Local Memory Size",68719476736
+directUnroll8,0,"Shared Memory Size",0
+directLoop8,0,"Register Count",38
+directLoop8,0,"Binary Size",2240
+directLoop8,0,"Stack Size",0
+directLoop8,0,"Local Memory Size",68719476736
+directLoop8,0,"Shared Memory Size",0
+directA00008,0,"Register Count",30
+directA00008,0,"Binary Size",1920
+directA00008,0,"Stack Size",0
+directA00008,0,"Local Memory Size",68719476736
+directA00008,0,"Shared Memory Size",0
+directA00018,0,"Register Count",48
+directA00018,0,"Binary Size",6272
+directA00018,0,"Stack Size",0
+directA00018,0,"Local Memory Size",68719476736
+directA00018,0,"Shared Memory Size",0
+directA00108,0,"Register Count",32
+directA00108,0,"Binary Size",1984
+directA00108,0,"Stack Size",0
+directA00108,0,"Local Memory Size",68719476736
+directA00108,0,"Shared Memory Size",0
+directA00118,0,"Register Count",48
+directA00118,0,"Binary Size",6656
+directA00118,0,"Stack Size",0
+directA00118,0,"Local Memory Size",68719476736
+directA00118,0,"Shared Memory Size",0
+directA00208,0,"Register Count",31
+directA00208,0,"Binary Size",1856
+directA00208,0,"Stack Size",0
+directA00208,0,"Local Memory Size",68719476736
+directA00208,0,"Shared Memory Size",0
+directA00218,0,"Register Count",48
+directA00218,0,"Binary Size",5952
+directA00218,0,"Stack Size",0
+directA00218,0,"Local Memory Size",68719476736
+directA00218,0,"Shared Memory Size",0
+directA00308,0,"Register Count",32
+directA00308,0,"Binary Size",1856
+directA00308,0,"Stack Size",0
+directA00308,0,"Local Memory Size",68719476736
+directA00308,0,"Shared Memory Size",0
+directA00318,0,"Register Count",48
+directA00318,0,"Binary Size",5632
+directA00318,0,"Stack Size",0
+directA00318,0,"Local Memory Size",68719476736
+directA00318,0,"Shared Memory Size",0
+directA01008,0,"Register Count",31
+directA01008,0,"Binary Size",1856
+directA01008,0,"Stack Size",0
+directA01008,0,"Local Memory Size",68719476736
+directA01008,0,"Shared Memory Size",0
+directA01018,0,"Register Count",48
+directA01018,0,"Binary Size",6016
+directA01018,0,"Stack Size",0
+directA01018,0,"Local Memory Size",68719476736
+directA01018,0,"Shared Memory Size",0
+directA01108,0,"Register Count",31
+directA01108,0,"Binary Size",1920
+directA01108,0,"Stack Size",0
+directA01108,0,"Local Memory Size",68719476736
+directA01108,0,"Shared Memory Size",0
+directA01118,0,"Register Count",48
+directA01118,0,"Binary Size",6336
+directA01118,0,"Stack Size",0
+directA01118,0,"Local Memory Size",68719476736
+directA01118,0,"Shared Memory Size",0
+directA01208,0,"Register Count",32
+directA01208,0,"Binary Size",1792
+directA01208,0,"Stack Size",0
+directA01208,0,"Local Memory Size",68719476736
+directA01208,0,"Shared Memory Size",0
+directA01218,0,"Register Count",48
+directA01218,0,"Binary Size",5632
+directA01218,0,"Stack Size",0
+directA01218,0,"Local Memory Size",68719476736
+directA01218,0,"Shared Memory Size",0
+directA01308,0,"Register Count",32
+directA01308,0,"Binary Size",1792
+directA01308,0,"Stack Size",0
+directA01308,0,"Local Memory Size",68719476736
+directA01308,0,"Shared Memory Size",0
+directA01318,0,"Register Count",48
+directA01318,0,"Binary Size",5312
+directA01318,0,"Stack Size",0
+directA01318,0,"Local Memory Size",68719476736
+directA01318,0,"Shared Memory Size",0
+directA10008,0,"Register Count",30
+directA10008,0,"Binary Size",1856
+directA10008,0,"Stack Size",0
+directA10008,0,"Local Memory Size",68719476736
+directA10008,0,"Shared Memory Size",0
+directA10018,0,"Register Count",40
+directA10018,0,"Binary Size",6272
+directA10018,0,"Stack Size",0
+directA10018,0,"Local Memory Size",68719476736
+directA10018,0,"Shared Memory Size",0
+directA10108,0,"Register Count",30
+directA10108,0,"Binary Size",1920
+directA10108,0,"Stack Size",0
+directA10108,0,"Local Memory Size",68719476736
+directA10108,0,"Shared Memory Size",0
+directA10118,0,"Register Count",40
+directA10118,0,"Binary Size",6592
+directA10118,0,"Stack Size",0
+directA10118,0,"Local Memory Size",68719476736
+directA10118,0,"Shared Memory Size",0
+directA10208,0,"Register Count",30
+directA10208,0,"Binary Size",1792
+directA10208,0,"Stack Size",0
+directA10208,0,"Local Memory Size",68719476736
+directA10208,0,"Shared Memory Size",0
+directA10218,0,"Register Count",40
+directA10218,0,"Binary Size",5888
+directA10218,0,"Stack Size",0
+directA10218,0,"Local Memory Size",68719476736
+directA10218,0,"Shared Memory Size",0
+directA10308,0,"Register Count",29
+directA10308,0,"Binary Size",1728
+directA10308,0,"Stack Size",0
+directA10308,0,"Local Memory Size",68719476736
+directA10308,0,"Shared Memory Size",0
+directA10318,0,"Register Count",40
+directA10318,0,"Binary Size",5568
+directA10318,0,"Stack Size",0
+directA10318,0,"Local Memory Size",68719476736
+directA10318,0,"Shared Memory Size",0
+directA11008,0,"Register Count",30
+directA11008,0,"Binary Size",1792
+directA11008,0,"Stack Size",0
+directA11008,0,"Local Memory Size",68719476736
+directA11008,0,"Shared Memory Size",0
+directA11018,0,"Register Count",39
+directA11018,0,"Binary Size",5824
+directA11018,0,"Stack Size",0
+directA11018,0,"Local Memory Size",68719476736
+directA11018,0,"Shared Memory Size",0
+directA11108,0,"Register Count",31
+directA11108,0,"Binary Size",1856
+directA11108,0,"Stack Size",0
+directA11108,0,"Local Memory Size",68719476736
+directA11108,0,"Shared Memory Size",0
+directA11118,0,"Register Count",40
+directA11118,0,"Binary Size",6208
+directA11118,0,"Stack Size",0
+directA11118,0,"Local Memory Size",68719476736
+directA11118,0,"Shared Memory Size",0
+directA11208,0,"Register Count",30
+directA11208,0,"Binary Size",1728
+directA11208,0,"Stack Size",0
+directA11208,0,"Local Memory Size",68719476736
+directA11208,0,"Shared Memory Size",0
+directA11218,0,"Register Count",40
+directA11218,0,"Binary Size",5504
+directA11218,0,"Stack Size",0
+directA11218,0,"Local Memory Size",68719476736
+directA11218,0,"Shared Memory Size",0
+directA11308,0,"Register Count",32
+directA11308,0,"Binary Size",1664
+directA11308,0,"Stack Size",0
+directA11308,0,"Local Memory Size",68719476736
+directA11308,0,"Shared Memory Size",0
+directA11318,0,"Register Count",40
+directA11318,0,"Binary Size",5184
+directA11318,0,"Stack Size",0
+directA11318,0,"Local Memory Size",68719476736
+directA11318,0,"Shared Memory Size",0
+directA20008,0,"Register Count",28
+directA20008,0,"Binary Size",1792
+directA20008,0,"Stack Size",0
+directA20008,0,"Local Memory Size",68719476736
+directA20008,0,"Shared Memory Size",0
+directA20018,0,"Register Count",40
+directA20018,0,"Binary Size",5952
+directA20018,0,"Stack Size",0
+directA20018,0,"Local Memory Size",68719476736
+directA20018,0,"Shared Memory Size",0
+directA20108,0,"Register Count",30
+directA20108,0,"Binary Size",1856
+directA20108,0,"Stack Size",0
+directA20108,0,"Local Memory Size",68719476736
+directA20108,0,"Shared Memory Size",0
+directA20118,0,"Register Count",40
+directA20118,0,"Binary Size",6336
+directA20118,0,"Stack Size",0
+directA20118,0,"Local Memory Size",68719476736
+directA20118,0,"Shared Memory Size",0
+directA20208,0,"Register Count",29
+directA20208,0,"Binary Size",1792
+directA20208,0,"Stack Size",0
+directA20208,0,"Local Memory Size",68719476736
+directA20208,0,"Shared Memory Size",0
+directA20218,0,"Register Count",40
+directA20218,0,"Binary Size",5632
+directA20218,0,"Stack Size",0
+directA20218,0,"Local Memory Size",68719476736
+directA20218,0,"Shared Memory Size",0
+directA20308,0,"Register Count",29
+directA20308,0,"Binary Size",1728
+directA20308,0,"Stack Size",0
+directA20308,0,"Local Memory Size",68719476736
+directA20308,0,"Shared Memory Size",0
+directA20318,0,"Register Count",40
+directA20318,0,"Binary Size",5312
+directA20318,0,"Stack Size",0
+directA20318,0,"Local Memory Size",68719476736
+directA20318,0,"Shared Memory Size",0
+directA21008,0,"Register Count",32
+directA21008,0,"Binary Size",1728
+directA21008,0,"Stack Size",0
+directA21008,0,"Local Memory Size",68719476736
+directA21008,0,"Shared Memory Size",0
+directA21018,0,"Register Count",40
+directA21018,0,"Binary Size",5568
+directA21018,0,"Stack Size",0
+directA21018,0,"Local Memory Size",68719476736
+directA21018,0,"Shared Memory Size",0
+directA21108,0,"Register Count",30
+directA21108,0,"Binary Size",1792
+directA21108,0,"Stack Size",0
+directA21108,0,"Local Memory Size",68719476736
+directA21108,0,"Shared Memory Size",0
+directA21118,0,"Register Count",40
+directA21118,0,"Binary Size",5888
+directA21118,0,"Stack Size",0
+directA21118,0,"Local Memory Size",68719476736
+directA21118,0,"Shared Memory Size",0
+directA21208,0,"Register Count",30
+directA21208,0,"Binary Size",1728
+directA21208,0,"Stack Size",0
+directA21208,0,"Local Memory Size",68719476736
+directA21208,0,"Shared Memory Size",0
+directA21218,0,"Register Count",40
+directA21218,0,"Binary Size",5248
+directA21218,0,"Stack Size",0
+directA21218,0,"Local Memory Size",68719476736
+directA21218,0,"Shared Memory Size",0
+directA21308,0,"Register Count",29
+directA21308,0,"Binary Size",1664
+directA21308,0,"Stack Size",0
+directA21308,0,"Local Memory Size",68719476736
+directA21308,0,"Shared Memory Size",0
+directA21318,0,"Register Count",40
+directA21318,0,"Binary Size",4864
+directA21318,0,"Stack Size",0
+directA21318,0,"Local Memory Size",68719476736
+directA21318,0,"Shared Memory Size",0
