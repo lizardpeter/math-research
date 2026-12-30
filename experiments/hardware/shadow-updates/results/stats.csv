@@ -1,0 +1,41 @@
+pipeline,executable,statistic,value
+updateMap,0,"Register Count",20
+updateMap,0,"Binary Size",1024
+updateMap,0,"Stack Size",0
+updateMap,0,"Local Memory Size",68719476736
+updateMap,0,"Shared Memory Size",0
+rebuild,0,"Register Count",30
+rebuild,0,"Binary Size",1728
+rebuild,0,"Stack Size",0
+rebuild,0,"Local Memory Size",68719476736
+rebuild,0,"Shared Memory Size",0
+repair,0,"Register Count",30
+repair,0,"Binary Size",1920
+repair,0,"Stack Size",0
+repair,0,"Local Memory Size",68719476736
+repair,0,"Shared Memory Size",0
+updateBoth,0,"Register Count",32
+updateBoth,0,"Binary Size",2432
+updateBoth,0,"Stack Size",0
+updateBoth,0,"Local Memory Size",68719476736
+updateBoth,0,"Shared Memory Size",0
+fuseDirect,0,"Register Count",32
+fuseDirect,0,"Binary Size",2944
+fuseDirect,0,"Stack Size",1536
+fuseDirect,0,"Local Memory Size",68719476736
+fuseDirect,0,"Shared Memory Size",0
+fuseProof,0,"Register Count",47
+fuseProof,0,"Binary Size",4928
+fuseProof,0,"Stack Size",1536
+fuseProof,0,"Local Memory Size",68719476736
+fuseProof,0,"Shared Memory Size",0
+direct,0,"Register Count",28
+direct,0,"Binary Size",1152
+direct,0,"Stack Size",0
+direct,0,"Local Memory Size",68719476736
+direct,0,"Shared Memory Size",0
+proof,0,"Register Count",30
+proof,0,"Binary Size",2368
+proof,0,"Stack Size",0
+proof,0,"Local Memory Size",68719476736
+proof,0,"Shared Memory Size",0

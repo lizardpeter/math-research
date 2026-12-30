@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How much of a shadow map can change before updating summaries costs more than direct filtering? [Experiment 8](experiments/hardware/shadow-reuse/) measured the fixed-depth crossover. [Research log](reports/2026-12-30.md)
+**Next decision.** Can the [moving depth test](experiments/hardware/shadow-updates/) skip writing the full map when only the query results are needed? Compare transformed bounds with a direct implementation under the same conditions. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -22,7 +22,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [ ] Profile individual conversion, build, barrier and query costs in separate diagnostic runs. Record measured peak allocation for the end-to-end path.
 - [x] Repeat on grouped, scattered and rough depth at 32 MiB.
 - [ ] Add irregular fallback, both original working sets and unseen seeds. Vary the fraction of unresolved queries separately from their spatial distribution.
-- [ ] Update 0%, 1%, 5%, 25%, 50% and 100% of tiles between batches. Try both isolated changes and moving contiguous regions. Include detection and tracking of changed tiles. Check both moving and disappearing occluders.
+- [x] [Update moving and disappearing occluders](experiments/hardware/shadow-updates/) at 0%, 1%, 5%, 25%, 50% and 100%, plus a fine sweep at high change. Detect state transitions on the GPU from exact flags.
+- [ ] Generate conservative change flags from moving geometry. Charge for invalidation and test partial edits that affect only a few taps.
 - [ ] Compare min/max alone, plane bounds alone and their intersection. Include the storage and bandwidth cost of carrying both summaries.
 - [ ] Test depth textures with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and variable radii. A failed blocker search cannot prove full visibility. Bound the entire possible final filter or evaluate the reference path.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
@@ -83,3 +84,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [11 · Recover moving binary signals](experiments/linear-algebra/crossing-shadows/) at equal storage budgets with unknown shifts and missing data.
 - [x] [12 · Replay measured lighting choices](experiments/scheduling/phase-budget/) under explicit assumptions about switching and an empirical error allowance.
 - [x] [13 · Search 70 shader variants](experiments/hardware/layout-search/) on a GTX 970 and test the selected layout with offsets of 0, 16 and 32 bytes.
+- [x] [14 · Measure updates across moving depth](experiments/hardware/shadow-updates/) with contiguous and scattered changes from 0% to 100%, including a finer crossover sweep.
