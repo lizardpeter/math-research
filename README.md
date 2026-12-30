@@ -31,6 +31,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Stress-testing sampled shader choices](experiments/scheduling/live-choice/STRESS.md) | Near-tie workloads, controlled probe alignment and switch errors | Nine of 32 decisions near break-even missed the fastest shader. Putting the easy 1.56% of strips directly under the probes cost 41.84%. |
 | [Assigning AVX2 lanes during fallback](experiments/hardware/simd-fallback/) | Per-query gathers, contiguous sample vectors, lossless integer narrowing and mask counts | One unresolved lane per packet took 572.6 μs on rows and 2970.6 μs with gathers. Packing a large surface for a single use lost. |
 | [Searching full-rate rectangular lighting](experiments/approximation/panel-algebra/) | Dot and cross identities, discrete minimax fits, arithmetic order and unrolling | Rewriting the geometry saved 40.63% on held-out scenes with the original cubic. A quadratic raised the total to 44.63% at full shading rate. |
+| [Sharing after simplifying the shader](experiments/rendering/repriced-shading/) | Same-run factorial comparison of direct, corner and directional shading | A 23.62% corner-sharing win on isolated spikes became a 1.54% loss. Perfect per-profile choice could save another 3.31% on average. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

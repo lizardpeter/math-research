@@ -2,7 +2,12 @@
 
 const vector<string> scenes = {"smooth", "ripples", "rotate", "patch", "cross",
                                "steps",  "spikes",  "wipe",   "spin",  "rings"};
+#ifdef FACTORED_RUN
+const vector<string> methods = {"directUnroll", "tight", "local", "directFast", "cornerLoop",
+                                "cornerUnroll", "rows",  "cols",  "axisLoop",   "axisUnroll"};
+#else
 const vector<string> methods = {"directUnroll", "share", "tight", "rows", "cols", "local", "loose"};
+#endif
 
 void examine(const vector<Reference> &ref, const vector<Output> &full, const Output *actual,
              string method, int lights, int phase, string scene, const Input *in, const Output *rows,
@@ -17,17 +22,21 @@ void examine(const vector<Reference> &ref, const vector<Output> &full, const Out
         bool expected = false;
         int a = k % 4, b = (k / W) % 4;
         int sub = 0;
-        if (method == "share" || method == "tight") {
-            expected = method == "tight" ? eligible(k, in, lights, true) : ref[k].reuse;
+        if (method == "share" || method == "tight" || method.find("corner") == 0) {
+            expected = method == "share" ? ref[k].reuse : eligible(k, in, lights, true);
             sub = min(a, 3 - a) + 2 * min(b, 3 - b);
-        } else if (method != "directUnroll") {
-            bool local = method == "local" || method == "loose";
+        } else if (method.find("direct") != 0) {
+            bool local = method == "local" || method == "loose" || method.find("axis") == 0;
             bool across = local ? alongRow(k, in) : method == "rows";
             horizontalPixels += across;
             int i = across ? a : b;
             sub = i == 1 || i == 2 ? i : 0;
             expected = lineGate(k, in, i, across ? 1 : W, method != "loose");
+#ifdef FACTORED_RUN
+            if (method.find("axis") == 0) {
+#else
             if (method == "local") {
+#endif
                 const auto &fixed = across ? rows[k] : cols[k];
                 test(signbit(fixed.tag) == used, "local choice changed classification");
                 for (int c = 0; c < 3; c++)

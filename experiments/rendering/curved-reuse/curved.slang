@@ -11,6 +11,26 @@ static const float3 colors[4] = {
     float3(.25,.125,1), float3(.75,.875,1)
 };
 
+#ifdef FACTORED
+#include "../../approximation/panel-algebra/weights.slang"
+
+// Interpolation needs the incident vector before projection.
+float3 panel(float3 p, uint i) {
+    float3 d=float3(float(i&3)-1.5, i<4 ? -.625 : .625, 3.5+.25*(i&3))-p;
+    float4 q=edgeWeights(d);
+    float u=.4*(q.w-q.y), v=q.x-q.z;
+    float sum=(q.x+q.z)+(q.y+q.w);
+    return float3(u*d.z,v*d.z,.2*sum-u*d.x-v*d.y)*3.141592653589793;
+}
+float3 directLight(float3 p,float3 n) {
+    float3 answer=0;
+    [unroll] for(uint i=0;i<LIGHTS;++i) {
+        float3 d=float3(float(i&3)-1.5, i<4 ? -.625 : .625, 3.5+.25*(i&3))-p;
+        answer+=colors[i&3]*projected(d,n,edgeWeights(d));
+    }
+    return answer*3.141592653589793;
+}
+#else
 float3 edge(float3 a, float3 b) {
     float z=1-dot(a,b);
     float k=mad(mad(mad(0.010194059f,z,0.021132188f),z,0.053053882f),z,0.15915494f);
@@ -34,6 +54,7 @@ float3 directLight(float3 p, float3 n) {
     for(uint i=0;i<LIGHTS;++i) answer+=colors[i&3]*dot(n,panel(p,i));
     return answer;
 }
+#endif
 float3 point(uint2 px, uint h) {
     return float3((float2(px)+.5-float2(512,256))/256.0,float(h)/65536.0);
 }

@@ -39,6 +39,7 @@ def verify_records():
         "rendering/directional-reuse/bench.py",
         "rendering/panel-control/bench.py",
         "rendering/panel-grid-gpu/bench.py",
+        "rendering/repriced-shading/bench.py",
         "rendering/visibility-reuse-gpu/bench.py",
         "scheduling/live-choice/bench.py",
         "scheduling/live-choice/stress.py",

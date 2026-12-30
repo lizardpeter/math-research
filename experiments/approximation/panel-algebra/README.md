@@ -2,7 +2,7 @@
 
 **Rewriting the geometry saved 40.63% with the original cubic. Changing to a fitted quadratic took the total saving to 44.63%.** Across six held-out cases on a GTX 970, the unrolled direct control took 217.595 μs. The selected expression took 120.475 μs. Both evaluate all eight lights at every pixel. The largest observed difference against the GPU control was $1.193\times10^{-7}$ in linear RGB, rounded upward. Highlight magnitudes matched exactly.
 
-This result changes the baseline for [adaptive shading](../../rendering/curved-reuse/). An expensive direct shader can make a method that skips evaluations look more attractive. The practical test is to give both paths the improved arithmetic and measure them together.
+This result changes the baseline for [adaptive shading](../../rendering/curved-reuse/). An expensive direct shader can make a method that skips evaluations look more attractive. The [next experiment](../../rendering/repriced-shading/) gives both paths the improved arithmetic and measures them together.
 
 ## Search results
 
@@ -64,7 +64,7 @@ Its dot with $n$ is $u(hn_x-xn_z)+v(hn_y-yn_z)+0.2n_z\sum_iq_i$. This avoids sep
 
 ## What was searched
 
-The [builder](build.py) enumerates 48 variants plus two original controls. The four digits after `directA` index the following independent choices in order. The generated [Slang kernel](algebra.slang) includes all material and highlight work.
+The [builder](build.py) enumerates 48 variants plus two original controls. The four digits after `directA` index the following independent choices in order. The generated [Slang kernel](algebra.slang) uses [shared edge weights](weights.slang) and includes all material and highlight work.
 
 | Digit | 0 | 1 | 2 | 3 |
 | --- | --- | --- | --- | --- |

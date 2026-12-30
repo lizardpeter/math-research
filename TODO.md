@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** After simplifying the direct shader, do corner sharing and directional interpolation still pay? Use the same improved expression in all candidates and compare against full-rate shading. [Research log](reports/2026-12-30.md)
+**Next decision.** How well can a moving shadow be reconstructed from just the past and sparse current observations? Track false visibility when blockers appear and charge for direct corrections. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -44,7 +44,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
 - [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions.
 - [x] [Search algebraic rewrites, common subexpressions and minimax fits](experiments/approximation/panel-algebra/). Check compiled numerical error, register counts and actual GPU latency.
-- [ ] Repeat the computation-frequency comparison using the faster arithmetic in direct and adaptive shaders.
+- [x] [Repeat the computation-frequency comparison](experiments/rendering/repriced-shading/) using the faster arithmetic in direct and adaptive shaders.
 
 ## Other workloads to test
 
@@ -98,3 +98,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [19 · Stress the GPU selector](experiments/scheduling/live-choice/STRESS.md) near break-even and with easy strips placed precisely at or away from the probe locations.
 - [x] [20 · Reassign AVX2 lanes at fallback](experiments/hardware/simd-fallback/) and compare conversion, direct controls, mask density switches and two ways to construct the same vector.
 - [x] [21 · Search the full-rate panel expression](experiments/approximation/panel-algebra/) with the same direct controls, new minimax fits, compiled shader statistics and held-out accuracy.
+- [x] [22 · Recheck sharing against the faster shader](experiments/rendering/repriced-shading/) with identical geometry gates, looped and unrolled endpoint controls and same-run direct comparisons.
