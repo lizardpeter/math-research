@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can an adaptive exception budget handle large groups of unequal boxes and sudden motion changes? Charge for estimating costs and compare with fixed budgets on unseen trajectories. [Research log](reports/2026-12-30.md)
+**Next decision.** How much does it cost to detect a stale shading decision from actual fallback counts, including the case where direct shading has no fallback signal? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -76,7 +76,7 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [Search for the split and vary gap length](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) with matched fixed controls and the cost of searching.
 - [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
 - [x] [Compare staggered updates, a dynamic tree and AVX2 exception scans](experiments/geometry/motion-outliers/). Include migrations, jumps, exact contacts, startup and peak ticks.
-- [ ] Test an adaptive exception budget on larger populations, unequal extents and sudden changes in the fast group.
+- [x] [Test an adaptive exception budget](experiments/geometry/adaptive-exceptions/) on larger populations, unequal extents and sudden changes in the fast group.
 - [x] **Control variates.** [Measure variance, bias and cost](experiments/rendering/panel-control/) with partial visibility, a reversed predictor and a rectangle sweep.
 - [x] [Project triangle blockers and construct predictors](experiments/rendering/triangle-light/). Compare against three analytic methods under common time ceilings.
 - [x] [Group shadows by intersecting bounds](experiments/rendering/shadow-groups/) and test different analytic solvers per component. Include graph cost and false overlaps.
@@ -131,3 +131,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [40 · Select analytic solvers per component](experiments/rendering/shadow-groups/) including graph construction, false overlaps, mixed scenes and tests for three-cycles.
 - [x] [41 · Build spatial bins with collisions](experiments/hardware/texture-bins/) including empty bins, prefix scans, workgroup costs, single-bin pressure and the final scatter.
 - [x] [42 · Start with unassigned moving blockers](experiments/geometry/layer-updates/) including arbitrary overlap, layer additions and removals, and base depth edits.
+- [x] [43 · Choose the exception budget online](experiments/geometry/adaptive-exceptions/) at two larger populations with varying extents and bursts.
