@@ -1,0 +1,21 @@
+pipeline,executable,statistic,value
+reduce32,0,"Register Count",17
+reduce32,0,"Binary Size",1664
+reduce32,0,"Stack Size",0
+reduce32,0,"Local Memory Size",68719476736
+reduce32,0,"Shared Memory Size",8
+reduce128,0,"Register Count",42
+reduce128,0,"Binary Size",2240
+reduce128,0,"Stack Size",0
+reduce128,0,"Local Memory Size",68719476736
+reduce128,0,"Shared Memory Size",0
+full,0,"Register Count",40
+full,0,"Binary Size",4096
+full,0,"Stack Size",1536
+full,0,"Local Memory Size",68719476736
+full,0,"Shared Memory Size",0
+hybrid,0,"Register Count",40
+hybrid,0,"Binary Size",5952
+hybrid,0,"Stack Size",1536
+hybrid,0,"Local Memory Size",68719476736
+hybrid,0,"Shared Memory Size",0

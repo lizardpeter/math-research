@@ -117,7 +117,7 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [ ] [Smooth materials in motion](experiments/hardware/ggx-lobes/). Compare stable highlights before and after exposure on two GPU architectures. Include nearly opposed directions.
 
 - [ ] [Routing under changing exposure](experiments/hardware/gloss-routing/). Vary list length and bright outliers. Check HDR error after exposure, charge for existing mask traversal and test direct fallback for uniformly rough materials.
-- [ ] [Continuous soft shadows](experiments/hardware/shadow-intervals/). Include perspective depth conversion, per-tap receiver bias, continuous radii and varying tap counts. Compare the full summary cost with per-tile reuse.
+- [ ] [Robust shadow selection](experiments/hardware/continuous-shadows/). Stress sparse, moving update rectangles and borderline pilot votes. Include invalidation, depth rendering, per-light scheduling and nonuniform sample patterns. Repeat across architectures.
 - [ ] [Repeat the compiled search](experiments/hardware/kernel-search/). On another architecture, vary light record size, mask creation cost and cache footprint. Check whether long lists still determine the result.
 - [ ] [Choosing a reconstruction method](experiments/hardware/differential-tiles/). Compare optimized direct evaluation with one or two field anchors using live geometry and visibility, including scheduling overhead.
 
@@ -200,3 +200,4 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [75 · Choosing a glossy shader inside a workgroup](experiments/hardware/gloss-routing/). Local grouping saved 60.58% on interleaved receivers. One bright outlier defeated the list test.
 - [x] [76 · Bounding the width of a soft shadow](experiments/hardware/shadow-intervals/). At one million queries the hybrid saved 31.16% at contact and lost 10.79% on random depth.
 - [x] [77 · Searching compiled lighting shaders](experiments/hardware/kernel-search/). Visiting set bits saved 14.34% over the same specialized arithmetic with a fixed light scan on the held-out set.
+- [x] [78 · Continuous soft shadows in perspective depth](experiments/hardware/continuous-shadows/). At one million contact queries a full rebuild saved 29.49%. At 131,072 queries updating one tile won and two lost.
