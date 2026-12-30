@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** When does processing more thresholds in parallel push AVX2 accumulators onto the stack? Compare direct scans with exact histograms and document which hardware counters are available. [Research log](reports/2026-12-30.md)
+**Next decision.** Do conservative proofs still win when the GPU must create a changing shadow map, project the receivers, filter and shade every pixel of an unseen camera path? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -46,9 +46,9 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Test CPU SIMD across queries and samples](experiments/hardware/simd-fallback/) with two mask-based switches and an assembly audit.
 - [x] [Compare workgroup size, lane assignment and compaction](experiments/hardware/gpu-fallback/) including a global queue, indirect dispatch, restoring order and a second set of inputs.
 - [x] [Sweep alignment, padding, blocking, traversal order and precision](experiments/hardware/residual-packets/). Keep exact integer variants separate from lossy compression and approximations with error budgets.
-- [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
+- [x] [Record CPU vector instructions and spills](experiments/hardware/vector-pressure/), [GPU registers and subgroup participation](experiments/hardware/residual-packets/), and [inventory profiling access](experiments/hardware/vector-pressure/#hardware-evidence-and-blockers). No per-kernel cache, DRAM, stall or occupancy measurements were obtained.
 - [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
-- [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions.
+- [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions. [Blocked by a single available Vulkan adapter](experiments/hardware/vector-pressure/#hardware-evidence-and-blockers).
 - [x] [Search algebraic rewrites, common subexpressions and minimax fits](experiments/approximation/panel-algebra/). Check compiled numerical error, register counts and actual GPU latency.
 - [x] [Repeat the computation-frequency comparison](experiments/rendering/repriced-shading/) using the faster arithmetic in direct and adaptive shaders.
 
@@ -134,3 +134,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [43 · Choose the exception budget online](experiments/geometry/adaptive-exceptions/) at two larger populations with varying extents and bursts.
 - [x] [44 · Detect stale shading choices on the GPU](experiments/scheduling/feedback/) and charge for restarting probes after direct shading.
 - [x] [45 · Sweep exact depth formats and strides](experiments/hardware/residual-packets/) with a wide fallback, subgroup census and two warmup protocols.
+- [x] [46 · Find the AVX2 accumulator spills](experiments/hardware/vector-pressure/) and compare repeated scans, full histograms and lookup tables.

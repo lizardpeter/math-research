@@ -55,6 +55,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Adapting collision budgets](experiments/geometry/adaptive-exceptions/) | AVX2 scans and temporary grid entries for unequal boxes | Temporary entries saved 19.78% with 16 fast movers. Pricing the cap online lost 68.11% to a fixed fraction during bursts. |
 | [Counting failed interpolation groups](experiments/scheduling/feedback/) | GPU feedback and recovery after direct shading | Counting added 1.76–2.73% on the two extremes. None of the feedback policies won a full path. |
 | [Exact four-bit depth residuals](experiments/hardware/residual-packets/) | GPU precision, alignment, padding, blocks, traversal and overflow | Four-bit heights above a fitted plane saved 27.07% against a 16-bit proof with half unresolved. A small overflow population erased the gain. |
+| [AVX2 register pressure](experiments/hardware/vector-pressure/) | Twelve simultaneous depth thresholds against a single 24-way pass and histograms | Two passes saved 7.97% and 7.95% over one on a million depths. Eleven accumulator spills appeared in the one-pass loop. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

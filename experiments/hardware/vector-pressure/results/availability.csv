@@ -1,0 +1,15 @@
+name,found
+VK_KHR_pipeline_executable_properties,1
+VK_KHR_performance_query,0
+VK_INTEL_performance_query,0
+ncu,0
+ngfx,0
+nsys,0
+pcm,0
+vtune,0
+amduprofcli,0
+wpr,1
+LLCReference,1
+LLCMisses,1
+CacheMisses,1
+UnhaltedCoreCycles,1

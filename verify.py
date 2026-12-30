@@ -53,6 +53,7 @@ def verify_records():
         "hardware/simd-fallback/bench.py",
         "hardware/texture-order/bench.py",
         "hardware/texture-bins/bench.py",
+        "hardware/vector-pressure/bench.py",
         "linear-algebra/crossing-shadows/bench.py",
         "linear-algebra/online-shadows/bench.py",
         "linear-algebra/piecewise-motion/bench.py",
