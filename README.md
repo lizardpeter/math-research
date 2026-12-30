@@ -47,6 +47,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Cost of rearranging the taps](experiments/hardware/shadow-stages/) | Stage timestamps, additional barriers, allocation measurements and full runs | Conversion plus a separate build first won at six batches. Fusion first won at four, retaining the same peak buffer allocation. |
 | [Where fallback lands](experiments/hardware/reuse-masks/) | Two working sets, AVX2 and GPU subgroups | At 12.5% random fallback, subgroup sharing saved 34.50% on 512 KiB and cost 13.63% extra on 32 MiB. |
 | [Searching 113 motion boundaries](experiments/linear-algebra/piecewise-motion/BOUNDARIES.md) | Causal reconstruction, variable gaps | Skipping equivalent cuts preserved every prediction. Shortening retention improved a 28-frame switch more than relocating the cut. |
+| [Depth images and comparison samplers](experiments/hardware/depth-textures/) | Overlapping footprints, exact weights, atlas clamps, min/max | Sixteen gathers saved 56.53% over 49 native samples. Reordering the same receivers made direct filtering 16.24 times slower. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
