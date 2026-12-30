@@ -46,6 +46,7 @@ def verify_records():
         "hardware/layout-search/bench.py",
         "hardware/lane-permutation/bench.py",
         "hardware/relative-lights/bench.py",
+        "hardware/panel-rays/bench.py",
         "hardware/relative-lights/steady.py",
         "hardware/relative-lights/prefix/bench.py",
         "hardware/temporal-field/steady.py",

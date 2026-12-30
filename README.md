@@ -80,6 +80,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [When to turn a predictor off](experiments/engine/motion-guard/) | AVX2 probes, sampling bias and delayed restart | With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra. |
 | [Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/) | RGB prediction, gradient packing and scattered changes | At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%. |
 | [Lighting in a moving coordinate system](experiments/hardware/relative-lights/) | GPU motion detection, group invalidation and quarter-turns | A common translation saved 54.35% under sustained load with identical FP32 output. Two independently moving halves lost 12.65% with separate caches. |
+| [Solid angles along a ray](experiments/hardware/panel-rays/) | Even moments, segment bounds and subgroup selection | A directional bound saved 20.14% on diagonal rays. Near the thresholds it cost 75.31% extra. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

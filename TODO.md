@@ -111,6 +111,8 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [Reuse a decision across multiple frames](experiments/scheduling/probe-cost/HOLD.md). Measure the saved work, indirect command cost, stale predictions and worst phase under abrupt changes.
 - [x] [Measure the cost of detecting a stale decision](experiments/scheduling/feedback/) from current fallback counts. Include switches away from direct shading.
 
+- [ ] [Ray bounds in a full scattering loop](experiments/hardware/panel-rays/). Charge for local coordinates, ordering, visibility and accumulated radiance error. Retest threshold mixtures and diagonal rays on a second GPU.
+
 ## Completed experiments
 
 - [x] [1 · Bound spatial reuse of panel lighting](experiments/rendering/panel-irradiance/) with full-rate normals.
@@ -181,3 +183,4 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [66 · When to turn a predictor off](experiments/engine/motion-guard/). With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra.
 - [x] [67 · Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/). At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%.
 - [x] [68 · Lighting in a moving coordinate system](experiments/hardware/relative-lights/). A common translation saved 54.35% under sustained load with identical FP32 output. Two independently moving halves lost 12.65% with separate caches.
+- [x] [69 · Bounding the solid angle along a ray](experiments/hardware/panel-rays/). Directional separation saved 20.59% for distant rays. Subgroup selection reduced a 75.31% loss near the thresholds to 7.24%.

@@ -1,0 +1,51 @@
+pipeline,executable,statistic,value
+phase,0,"Register Count",21
+phase,0,"Binary Size",1408
+phase,0,"Stack Size",0
+phase,0,"Local Memory Size",68719476736
+phase,0,"Shared Memory Size",0
+four,0,"Register Count",22
+four,0,"Binary Size",2624
+four,0,"Stack Size",0
+four,0,"Local Memory Size",68719476736
+four,0,"Shared Memory Size",0
+sample,0,"Register Count",21
+sample,0,"Binary Size",1920
+sample,0,"Stack Size",0
+sample,0,"Local Memory Size",68719476736
+sample,0,"Shared Memory Size",0
+box2,0,"Register Count",21
+box2,0,"Binary Size",1920
+box2,0,"Stack Size",0
+box2,0,"Local Memory Size",68719476736
+box2,0,"Shared Memory Size",0
+box4,0,"Register Count",21
+box4,0,"Binary Size",2112
+box4,0,"Stack Size",0
+box4,0,"Local Memory Size",68719476736
+box4,0,"Shared Memory Size",0
+both,0,"Register Count",21
+both,0,"Binary Size",2496
+both,0,"Stack Size",0
+both,0,"Local Memory Size",68719476736
+both,0,"Shared Memory Size",0
+ends,0,"Register Count",21
+ends,0,"Binary Size",2432
+ends,0,"Stack Size",0
+ends,0,"Local Memory Size",68719476736
+ends,0,"Shared Memory Size",0
+wave,0,"Register Count",21
+wave,0,"Binary Size",2880
+wave,0,"Stack Size",0
+wave,0,"Local Memory Size",68719476736
+wave,0,"Shared Memory Size",0
+project,0,"Register Count",21
+project,0,"Binary Size",2624
+project,0,"Stack Size",0
+project,0,"Local Memory Size",68719476736
+project,0,"Shared Memory Size",0
+together,0,"Register Count",21
+together,0,"Binary Size",3008
+together,0,"Stack Size",0
+together,0,"Local Memory Size",68719476736
+together,0,"Shared Memory Size",0
