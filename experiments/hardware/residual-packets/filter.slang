@@ -6,7 +6,12 @@ struct Config { uint mask; };
 [[vk::binding(1,0)]] StructuredBuffer<int> receivers;
 [[vk::binding(2,0)]] StructuredBuffer<int> bounds;
 [[vk::binding(3,0)]] RWStructuredBuffer<uint> results;
+#if defined(SEQUENCE) && BITS == 16
+// In the paid-build study the original array also serves as the backup.
+#define depth backup
+#else
 [[vk::binding(4,0)]] StructuredBuffer<uint4> depth;
+#endif
 
 uint addr(uint q,uint n) {return (q&~31u)*n+(q&31u);}
 
@@ -83,8 +88,13 @@ void filter(uint3 id:SV_DispatchThreadID) {
     [branch] if(range>=(1<<BITS)) {
         uint hits=0;
         [loop] for(int j=0;j<4;j++) {
-            hits+=load16(backup[8*tile+2*j],r,2*j);
-            hits+=load16(backup[8*tile+2*j+1],r,2*j+1);
+#ifdef SEQUENCE
+            uint k=(tile/32)*256+(tile%32)*2+64*j;
+#else
+            uint k=8*tile+2*j;
+#endif
+            hits+=load16(backup[k],r,2*j);
+            hits+=load16(backup[k+1],r,2*j+1);
         }
         results[q]=hits;
         return;

@@ -1,0 +1,61 @@
+pipeline,executable,statistic,value
+direct,0,"Register Count",24
+direct,0,"Binary Size",1664
+direct,0,"Stack Size",0
+direct,0,"Local Memory Size",68719476736
+direct,0,"Shared Memory Size",0
+doubleQ,0,"Register Count",39
+doubleQ,0,"Binary Size",3072
+doubleQ,0,"Stack Size",0
+doubleQ,0,"Local Memory Size",68719476736
+doubleQ,0,"Shared Memory Size",0
+quadQ,0,"Register Count",62
+quadQ,0,"Binary Size",5632
+quadQ,0,"Stack Size",0
+quadQ,0,"Local Memory Size",68719476736
+quadQ,0,"Shared Memory Size",0
+build16,0,"Register Count",32
+build16,0,"Binary Size",5184
+build16,0,"Stack Size",0
+build16,0,"Local Memory Size",68719476736
+build16,0,"Shared Memory Size",0
+build8,0,"Register Count",80
+build8,0,"Binary Size",7040
+build8,0,"Stack Size",0
+build8,0,"Local Memory Size",68719476736
+build8,0,"Shared Memory Size",0
+build4,0,"Register Count",80
+build4,0,"Binary Size",6976
+build4,0,"Stack Size",0
+build4,0,"Local Memory Size",68719476736
+build4,0,"Shared Memory Size",0
+fuse16,0,"Register Count",48
+fuse16,0,"Binary Size",8384
+fuse16,0,"Stack Size",0
+fuse16,0,"Local Memory Size",68719476736
+fuse16,0,"Shared Memory Size",0
+fuse8,0,"Register Count",96
+fuse8,0,"Binary Size",10304
+fuse8,0,"Stack Size",0
+fuse8,0,"Local Memory Size",68719476736
+fuse8,0,"Shared Memory Size",0
+fuse4,0,"Register Count",96
+fuse4,0,"Binary Size",10240
+fuse4,0,"Stack Size",0
+fuse4,0,"Local Memory Size",68719476736
+fuse4,0,"Shared Memory Size",0
+query16,0,"Register Count",24
+query16,0,"Binary Size",2304
+query16,0,"Stack Size",0
+query16,0,"Local Memory Size",68719476736
+query16,0,"Shared Memory Size",0
+query8,0,"Register Count",27
+query8,0,"Binary Size",4544
+query8,0,"Stack Size",0
+query8,0,"Local Memory Size",68719476736
+query8,0,"Shared Memory Size",0
+query4,0,"Register Count",56
+query4,0,"Binary Size",6400
+query4,0,"Stack Size",0
+query4,0,"Local Memory Size",68719476736
+query4,0,"Shared Memory Size",6656

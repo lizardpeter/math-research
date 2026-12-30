@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Does packing fallback depths still pay once the GPU produces the summary and packed words? Compare common input, full costs, divergent overflow and repeat queries. [Research log](reports/2026-12-30.md)
+**Next decision.** If several receivers are already available, how should GPU lanes divide them? Compare wider register groups with several lanes reading the same tile and include tail costs. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -138,3 +138,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [47 · Compare whole GPU shadow frames](experiments/rendering/shadow-frame/) on unseen paths with every output checked and production included.
 - [x] [48 · Remove the D32 transfer and test certified visibility words](experiments/rendering/shadow-frame/CODES.md) with an exact byte fallback on all eight camera paths.
 - [x] [49 · Test several terraces in one map](experiments/rendering/shadow-frame/TERRACES.md) with exact rank codes across overlapping and separated intervals.
+- [x] [50 · Include production of the residual maps](experiments/hardware/residual-sequences/) and compare with direct groups of two or four ready receivers.
