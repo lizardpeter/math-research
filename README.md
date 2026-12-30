@@ -25,6 +25,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Searching layouts and shader instructions](experiments/hardware/layout-search/) | 70 proof variants, held-out GPU timings, controlled buffer offsets | Eight adjacent words and four-word loads cut held-out query time by 11.6%. A 16-byte shift made the same shader 38.4% slower on random half fallback. |
 | [Updating moving and disappearing shadows](experiments/hardware/shadow-updates/) | GPU change detection, partial summary updates and fused queries | With half the map changing, the fused proof saved 9–13% on the ramp fixture. Rough depth always favored direct filtering. |
 | [Proving partial shadow counts](experiments/geometry/masked-depth/) | Static plane bounds, moving coverage classes and population counts | A moving diagonal needed no fallback for 87.5% of ramp queries. Splitting the classes saved 53.1% over eight batches including setup. A single use lost. |
+| [Sharing colored lights on curved surfaces](experiments/rendering/curved-reuse/) | Integer height residual, bilinear moments, full-rate materials and GPU unrolling | Eight lights cost 39.88% less on a smooth surface and 35.18% more on ripples. Highlight values matched direct shading. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
@@ -52,7 +53,7 @@ python verify.py --shaders --bin /path/to/sdk/bin
 
 The runner checks numerical assertions and reports the results. It leaves the recorded observations untouched. The individual experiment pages also explain how to run just one study. The [panel grid](experiments/rendering/panel-grid-gpu/), [moving shadows](experiments/rendering/visibility-reuse-gpu/), [CPU and GPU packet](experiments/hardware/shadow-packets/), [reuse](experiments/hardware/shadow-reuse/), [motion](experiments/geometry/motion-expiry/) and [area-light](experiments/rendering/panel-control/) benchmarks have opt-in hardware runners. Run `python bench.py` inside any of those folders to inspect the recorded measurements with Python alone.
 
-The [changing depth](experiments/hardware/shadow-updates/) and [partial coverage](experiments/geometry/masked-depth/) tests also use `python bench.py` to inspect recorded timings. The [shader search](experiments/hardware/layout-search/) has two readers. Use `python bench.py` for the search and `python offset.py` for its controlled alignment test.
+The [curved surface](experiments/rendering/curved-reuse/), [changing depth](experiments/hardware/shadow-updates/) and [partial coverage](experiments/geometry/masked-depth/) tests also use `python bench.py` to inspect recorded timings. The [shader search](experiments/hardware/layout-search/) has two readers. Use `python bench.py` for the search and `python offset.py` for its controlled alignment test.
 
 [Crossing shadows](experiments/linear-algebra/crossing-shadows/) includes an offline NumPy benchmark with equal byte budgets and extra observation masks.
 

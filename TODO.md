@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How much incident light can be shared across a curved receiver with moving highlights? Keep normal detail and specular lighting at full rate, bound the diffuse error and compare with a strong direct implementation. [Research log](reports/2026-12-30.md)
+**Next decision.** Can directional interpolation protect the slowest frame as curvature changes? Measure both orientations and charge for choosing between them. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -60,7 +60,8 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 
 ## Independent research tracks
 
-- [ ] **Adaptive shading.** Test continuous depth, colored emitters, normal detail and moving highlights. Measure the slowest phases alongside average time. Keep uncertain pixels on the reference path.
+- [x] **Adaptive shading.** [Test continuous depth, colored emitters, normal detail and moving highlights](experiments/rendering/curved-reuse/). Measure mean and slowest phase. Use exact geometric decisions and direct fallback.
+- [ ] Test directional two-point interpolation under changing curvature. Compare fixed axes and a local choice with four corners and direct shading.
 - [x] **Low-rank representations.** [Compare shifted SVD, wavelets, runs and learned templates](experiments/linear-algebra/crossing-shadows/) with missing observations and equal byte budgets.
 - [ ] Limit reconstruction to past samples. Test a confidence-based fallback for new blockers and compare false visibility on the worst frames.
 - [x] **Geometric proofs over time.** [Check pair and grid expiry](experiments/geometry/motion-expiry/) against exhaustive replay. Include forced teleports and shared motion.
@@ -87,3 +88,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [13 · Search 70 shader variants](experiments/hardware/layout-search/) on a GTX 970 and test the selected layout with offsets of 0, 16 and 32 bytes.
 - [x] [14 · Measure updates across moving depth](experiments/hardware/shadow-updates/) with contiguous and scattered changes from 0% to 100%, including a finer crossover sweep.
 - [x] [15 · Prove partial counts on a moving mask](experiments/geometry/masked-depth/) using a static base surface with bounded depth shifts. Compare with direct evaluation under the same query-only contract.
+- [x] [16 · Bound reuse on curved surfaces](experiments/rendering/curved-reuse/) with colored emitters, a moving highlight, sharp steps and continuous changes of height.

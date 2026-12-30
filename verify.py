@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent / "experiments"
 EDGE = ROOT / "approximation" / "polygon-edge"
 CHECKS = [
     ROOT / "rendering" / "panel-irradiance" / "field_check.py",
+    ROOT / "rendering" / "curved-reuse" / "bound.py",
     ROOT / "linear-algebra" / "moving-shadow" / "rank_check.py",
     ROOT / "geometry" / "depth-bounds" / "depth_check.py",
 ]
@@ -31,6 +32,7 @@ def verify_records():
         "hardware/shadow-reuse/bench.py",
         "hardware/shadow-updates/bench.py",
         "linear-algebra/crossing-shadows/bench.py",
+        "rendering/curved-reuse/bench.py",
         "rendering/panel-control/bench.py",
         "rendering/panel-grid-gpu/bench.py",
         "rendering/visibility-reuse-gpu/bench.py",
