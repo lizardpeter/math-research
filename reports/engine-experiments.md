@@ -109,3 +109,9 @@ A 25% CPU suffix overlapped with Vulkan saved 14.43% on ordered Grid at a small 
 The follow-up to 63 used new seeds and repeated both controls. Sampling reduced a 66.89% penalty on scattered jumps to 4.68% and retained 81.56% savings on slow motion. Aligning jumps around that sample caused a 60.93% loss. A full packet scan with delayed restart limited the worst observed median penalty to 8.85%, with slow-motion savings of 78.13% and 77.61%.
 
 [Method, controls and data](../experiments/engine/motion-guard/)
+
+## 67 · Bounded temporal lighting on the GPU
+
+A full-rate 64-light shader took 706.016 µs for eight slow frames. Packed temporal prediction took 242.432 µs, 65.66% less, preserving the full-resolution highlight and passing a 1/1,024 absolute RGB budget. At eight lights it lost 13.99%. Replacing one eighth of the samples together saved 49.93%. Spreading those replacements across every 32-lane block lost 15.55%.
+
+[Method, controls and data](../experiments/hardware/temporal-field/)

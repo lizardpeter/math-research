@@ -45,6 +45,7 @@ def verify_records():
         "hardware/gpu-fallback/transfer.py",
         "hardware/layout-search/bench.py",
         "hardware/lane-permutation/bench.py",
+        "hardware/temporal-field/bench.py",
         "engine/motion-guard/bench.py",
         "hardware/heterogeneous-split/bench.py",
         "hardware/blur-fusion/bench.py",

@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Repeat the GPU comparisons on a second architecture before choosing portable defaults. The current Vulkan device inventory exposes only a GTX 970. [Engine findings](reports/engine-experiments.md) · [Paired comparisons](reports/engine-comparisons.md) · [Earlier research log](reports/2026-12-30.md)
+**Next decision.** Can a light-relative cache survive common motion and invalidate only the independently changing groups? [Engine findings](reports/engine-experiments.md) · [Paired comparisons](reports/engine-comparisons.md) · [Earlier research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -68,6 +68,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/). Fuse passes with a shared intermediate and measure the full pipeline.
 - [x] [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/). Split a common workload across CPU and GPU with transfers and joining charged.
 - [x] [When to turn a predictor off](experiments/engine/motion-guard/). Test a motion guard against scattered jumps and adversarial sampling in the bounded predictor.
+- [x] [Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/). Test temporal lighting prediction on the GPU with packed history and an RGB error budget.
+- [ ] Measure relative motion and partial invalidation using actual light records on the GPU.
 
 ## Workloads tested
 
@@ -172,3 +174,4 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [64 · Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/). Sharing local rows beat two passes by 12.68% for 3×3. It lost 8.06% for 9×9.
 - [x] [65 · Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/). A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time.
 - [x] [66 · When to turn a predictor off](experiments/engine/motion-guard/). With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra.
+- [x] [67 · Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/). At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%.

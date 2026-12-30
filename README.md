@@ -76,6 +76,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Fusing box filters and detail reconstruction](experiments/hardware/blur-fusion/) | Multi-pass GPU filtering with shared rows, reloads and halos | Sharing local rows beat two passes by 12.68% for 3×3. It lost 8.06% for 9×9. |
 | [Splitting one job across AVX2 and Vulkan](experiments/hardware/heterogeneous-split/) | Fixed-point escape times including staging, concurrency and join | A 25% CPU suffix saved 14.43% for ordered points. The same split on the same points shuffled took 2.93× the GPU-only time. |
 | [When to turn a predictor off](experiments/engine/motion-guard/) | AVX2 probes, sampling bias and delayed restart | With scattered jumps, sampling reduced a 66.89% loss to 4.68%. A pattern designed to fool the sample still cost 60.93% extra. |
+| [Bounded temporal lighting on the GPU](experiments/hardware/temporal-field/) | RGB prediction, gradient packing and scattered changes | At 64 lights a 16-byte cache saved 65.66% on slow motion. With eight lights it lost 13.99%. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
