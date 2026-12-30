@@ -1,0 +1,14 @@
+Positions 256, frames 256, rank 256
+Rank     relative Frobenius error     max absolute error
+   1          43.522973%              0.992203
+   4          22.447383%              0.968817
+   8          15.897647%              0.937672
+  16          11.232418%              0.875642
+  32           7.903804%              0.753656
+  64           5.475968%              0.525752
+ 128           3.522750%              0.319285
+ 256           0.000000%              0.000000
+Smallest rank with relative error <= 1% 243
+Exact Haar coefficients per column, mean 8.004, max 9
+One aligned profile of length 511, plus 256 known offsets, exact
+The direct analytic threshold is exact too.

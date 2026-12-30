@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+target/
+*.spv
+*.dxil
+*.exe
+edge_search
+.DS_Store

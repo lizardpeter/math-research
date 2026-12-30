@@ -1,0 +1,3 @@
+256 rectangles, 73 crossing the horizon
+Peak errors vs quadrature, vector / Jacobian / clipped projection [1.50990331e-14 4.79616347e-14 5.10702591e-15]
+Largest error divided by bound, center / first order [0.5546888  0.52223297]

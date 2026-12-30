@@ -1,0 +1,9 @@
+4096 footprints per case, 8 x 8 comparisons per footprint
+Case                  Uniform    Min/max      Plane       Both
+Flat                       3870       3870       3523       3870
+Parallel ramps             3870         92       3523       3523
+Unrelated slopes           1376        478       1209       1235
+Step occluder              2280         88       1210       1227
+Rough depth                1425          8         90         98
+Equal depths               4096          5       4096       4096
+Checked 24576 tiles, zero incorrect classifications.
