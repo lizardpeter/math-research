@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** Can writing a depth attachment directly remove the dominant transfer? After that, can exact one-bit visibility or bounded depth differences beat the stronger direct path? [Research log](reports/2026-12-30.md)
+**Next decision.** Can a rank code keep exact comparisons for several receiver planes in one byte? Include moving casters, overlapping threshold intervals and the cost of generating the codes. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -136,3 +136,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [45 · Sweep exact depth formats and strides](experiments/hardware/residual-packets/) with a wide fallback, subgroup census and two warmup protocols.
 - [x] [46 · Find the AVX2 accumulator spills](experiments/hardware/vector-pressure/) and compare repeated scans, full histograms and lookup tables.
 - [x] [47 · Compare whole GPU shadow frames](experiments/rendering/shadow-frame/) on unseen paths with every output checked and production included.
+- [x] [48 · Remove the D32 transfer and test certified visibility words](experiments/rendering/shadow-frame/CODES.md) with an exact byte fallback on all eight camera paths.

@@ -1,5 +1,7 @@
 #include "reference.hpp"
 #include <tuple>
+#include <memory>
+#include "attachment.hpp"
 
 struct Path {
     string name;
@@ -7,7 +9,11 @@ struct Path {
 };
 struct Renderer : Atlas {
     VkQueryPool extra{};
-    explicit Renderer(const vector<string> &names, bool stats) : Atlas(names, stats, true) {
+    unique_ptr<Attachment> attachment;
+    explicit Renderer(const vector<string> &names, bool stats, bool codes)
+        : Atlas(names, stats, true, codes) {
+        if (codes)
+            attachment = make_unique<Attachment>(*this);
         U count = 0;
         ok(vkEnumeratePhysicalDevices(ins, &count, nullptr));
         vector<VkPhysicalDevice> devices(count);
@@ -82,11 +88,22 @@ struct Renderer : Atlas {
         } else
             beginTime();
         bindAll();
-        vkCmdPushConstants(cb, full, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(value), &value);
-        runShader("raster" + to_string(m.source), pixels / 2);
+        VkShaderStageFlags stages = VK_SHADER_STAGE_COMPUTE_BIT;
+        if (attachment)
+            stages |= VK_SHADER_STAGE_FRAGMENT_BIT;
+        vkCmdPushConstants(cb, full, stages, 0, sizeof(value), &value);
+        if (m.source == 3)
+            attachment->draw();
+        else if (m.source >= 4)
+            runShader("pack" + to_string(m.source - 4), m.source == 4 ? pixels / 2 : pixels / 4);
+        else
+            runShader("raster" + to_string(m.source), pixels / 2);
         if (profile)
             stamp(1);
-        toDepth();
+        if (m.source < 3)
+            toDepth();
+        else if (m.source >= 4)
+            sync();
         if (profile)
             stamp(2);
         if (m.proof && m.source != 2) {
@@ -104,6 +121,10 @@ struct Renderer : Atlas {
             stamp(4);
         else
             endTime();
+        if (read == 0 && m.source == 3) {
+            sync();
+            runShader("inspect", pixels);
+        }
         if (read >= 0)
             readback(U(read), read == 0 ? 4 * pixels : read == 3 ? 4 * total : 8 * tiles);
         submit();
@@ -121,13 +142,11 @@ struct Renderer : Atlas {
     }
     void verify(int scene, int t, const vector<Path> &menu, vector<U> &previous) {
         Reference ref(scene, t, previous);
-        bool seen[3]{}, blocksDone[3]{}, wideDone[3]{};
+        bool seen[8]{}, blocksDone[8]{}, wideDone[8]{};
         for (const auto &m : menu) {
             if (!seen[m.source]) {
                 measure(m, scene, t, false, false, 0);
-                auto z = static_cast<const float *>(ptr);
-                for (U i = 0; i < pixels; i++)
-                    test(z[i] * 65536 == ref.depth[i], "depth");
+                checkData(ref, scene, t, m.source, static_cast<const U *>(ptr));
                 seen[m.source] = true;
             }
             for (int i = 1; i <= m.proof; i++) {
@@ -162,7 +181,10 @@ struct Renderer : Atlas {
         test(!memcmp(ptr, ref.rgba.data(), 4 * total), "instrumented output");
         cout << paths[scene] << "," << t << "," << ref.total << "," << ref.partial << ","
              << ref.ties << "," << ref.solved[1] << "," << ref.solved[2] << "," << ref.centerError
-             << "," << ref.changed << "," << menu.size() * total << ",0,0\n";
+             << "," << ref.changed << "," << menu.size() * total << ",0,0";
+        if (attachment)
+            cout << "," << certified(scene, t) << "," << wrongBinary(ref, scene, t);
+        cout << "\n";
         previous.swap(ref.rgba);
     }
 };
@@ -175,10 +197,12 @@ int main(int argc, char **argv) try {
     ifstream plan("plan.txt");
     vector<Path> menu;
     vector<string> names = {"raster0", "raster1", "raster2", "build", "widen"};
+    bool codes = false;
     Path path;
     while (plan >> path.name >> path.source >> path.proof) {
-        test(path.source >= 0 && path.source <= 2 && path.proof >= 0 && path.proof <= 2,
+        test(path.source >= 0 && path.source <= 7 && path.proof >= 0 && path.proof <= 2,
              "configuration");
+        codes |= path.source >= 3;
         menu.push_back(path);
         names.push_back(path.name);
         names.push_back("audit_" + path.name);
@@ -186,13 +210,19 @@ int main(int argc, char **argv) try {
     test(plan.eof() && !menu.empty(), "manifest");
     if (stats)
         cout << "pipeline,executable,statistic,value\n";
-    Renderer gpu(names, stats);
+    if (codes)
+        for (string key : {"pack0", "pack1", "pack2", "pack3", "inspect"})
+            names.push_back(key);
+    Renderer gpu(names, stats, codes);
     if (stats)
         return 0;
     if (check) {
         cout
             << "path,phase,visibility_sum,partial,ties,box_solved,wide_solved,wrong_center,changed,"
-               "pixel_checks,rgba_errors,visibility_errors\n";
+               "pixel_checks,rgba_errors,visibility_errors";
+        if (codes)
+            cout << ",certified,wrong_binary";
+        cout << "\n";
         for (int s = 0; s < int(paths.size()); s++) {
             vector<U> previous;
             for (int t = 0; t < 8; t++)

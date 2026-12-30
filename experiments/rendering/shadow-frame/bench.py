@@ -170,15 +170,15 @@ def report(logs, detail):
     print("checked pixels per output type", sum(v["pixel_checks"] for v in checks.values()))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(folder="results", description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", action="store_true")
     mode.add_argument("--check-only", action="store_true")
     parser.add_argument("--sdk", type=Path, default=os.environ.get("VULKAN_SDK"))
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--save", type=Path)
-    parser.add_argument("--read", type=Path, default=ROOT/"results")
+    parser.add_argument("--read", type=Path, default=ROOT/folder)
     args = parser.parse_args()
     if args.save and (args.save.exists() or not args.run):
         parser.error("use --save with --run and a fresh directory")

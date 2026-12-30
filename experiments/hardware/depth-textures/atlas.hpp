@@ -18,7 +18,8 @@ struct Atlas : Device {
     VkImageSubresourceRange sub{VK_IMAGE_ASPECT_DEPTH_BIT, 0, 1, 0, 1};
     bool uploaded = false;
 
-    Atlas(const vector<string> &kernels, bool stats, bool frameConstants = false)
+    Atlas(const vector<string> &kernels, bool stats, bool frameConstants = false,
+          bool attachment = false)
         : Device(1, {}, 1, stats, {}, false,
                  {16 * total, 8 * tiles, 8 * tiles, 4 * total,
                   4 * pixels + 16 * total, 4}) {
@@ -50,6 +51,11 @@ struct Atlas : Device {
         ic.samples = VK_SAMPLE_COUNT_1_BIT;
         ic.tiling = VK_IMAGE_TILING_OPTIMAL;
         ic.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT;
+        if (attachment) {
+            test(fmt.optimalTilingFeatures & VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT,
+                 "D32 depth attachment unavailable");
+            ic.usage |= VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
+        }
         ok(vkCreateImage(dev, &ic, nullptr, &image));
         VkPhysicalDeviceMemoryProperties mp;
         vkGetPhysicalDeviceMemoryProperties(gpu, &mp);
@@ -121,6 +127,8 @@ struct Atlas : Device {
         pl.setLayoutCount = 2;
         pl.pSetLayouts = layouts;
         VkPushConstantRange frame{VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(U)};
+        if (attachment)
+            frame.stageFlags |= VK_SHADER_STAGE_FRAGMENT_BIT;
         if (frameConstants) {
             pl.pushConstantRangeCount = 1;
             pl.pPushConstantRanges = &frame;
