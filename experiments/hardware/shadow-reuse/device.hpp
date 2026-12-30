@@ -1,5 +1,6 @@
 #pragma once
 #include "../shadow-packets/packets.hpp"
+#include "../shadow-packets/stats.hpp"
 // Fixed-size batches. The dispatch base selects disjoint receiver and result
 // ranges while all batches address the same depth and summary planes.
 struct Device {
@@ -8,7 +9,7 @@ struct Device {
     VkQueue queue;
     VkDescriptorSetLayout sl;
     VkDescriptorPool pool;
-    VkDescriptorSet set;
+    vector<VkDescriptorSet> sets;
     VkPipelineLayout layout;
     map<string, VkPipeline> pipelines;
     VkQueryPool timer;
@@ -21,7 +22,13 @@ struct Device {
     static constexpr VkDeviceSize bytes = N * sizeof(int);
     Device(const Device &) = delete;
     Device &operator=(const Device &) = delete;
-    Device(U batches, initializer_list<const char *> entries) {
+    Device(U batches, const vector<string> &entries, U views = 1, bool diagnostics = false,
+           vector<VkDeviceSize> offsets = {}) {
+        test(views > 0 && views <= 8, "Invalid view count");
+        if (offsets.empty())
+            for (U i = 0; i < views; i++)
+                offsets.push_back(i * bytes * 64);
+        test(offsets.size() == views, "Invalid view offsets");
         VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
         app.apiVersion = VK_API_VERSION_1_2;
         VkInstanceCreateInfo ici{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
@@ -61,6 +68,11 @@ struct Device {
         di.queueCreateInfoCount = 1;
         di.pQueueCreateInfos = &qi;
 
+        VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR feature{
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR};
+        bool capture = diagnostics && enableStats(gpu, di, feature);
+        if (diagnostics && !capture)
+            cerr << "No pipeline statistics available\n";
         ok(vkCreateDevice(gpu, &di, nullptr, &dev));
 
         vkGetDeviceQueue(dev, family, 0, &queue);
@@ -104,7 +116,10 @@ struct Device {
         bufs[2] = createBuffer(bytes * 4, false);
         bufs[3] = createBuffer(bytes * batches, false);
         bufs[4] = createBuffer(bytes * (128 + 3 * batches), true);
-        bufs[5] = createBuffer(bytes * 64, false);
+        for (auto off : offsets)
+            test(off % prop.limits.minStorageBufferOffsetAlignment == 0,
+                 "Unsupported storage descriptor alignment");
+        bufs[5] = createBuffer(*max_element(offsets.begin(), offsets.end()) + bytes * 64, false);
         ok(vkMapMemory(dev, bufs[4].mem, 0, VK_WHOLE_SIZE, 0, &ptr));
         VkDescriptorSetLayoutBinding binds[5]{};
         for (U j = 0; j < 5; j++)
@@ -114,9 +129,9 @@ struct Device {
         li.pBindings = binds;
 
         ok(vkCreateDescriptorSetLayout(dev, &li, nullptr, &sl));
-        VkDescriptorPoolSize psz{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 5};
+        VkDescriptorPoolSize psz{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 5 * views};
         VkDescriptorPoolCreateInfo pi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
-        pi.maxSets = 1;
+        pi.maxSets = views;
         pi.poolSizeCount = 1;
         pi.pPoolSizes = &psz;
 
@@ -126,16 +141,24 @@ struct Device {
         si.descriptorSetCount = 1;
         si.pSetLayouts = &sl;
 
-        ok(vkAllocateDescriptorSets(dev, &si, &set));
-        for (U j = 0; j < 5; j++) {
-            VkDescriptorBufferInfo bi{bufs[j == 4 ? 5 : j].id, 0, VK_WHOLE_SIZE};
-            VkWriteDescriptorSet w{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
-            w.dstSet = set;
-            w.dstBinding = j;
-            w.descriptorCount = 1;
-            w.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
-            w.pBufferInfo = &bi;
-            vkUpdateDescriptorSets(dev, 1, &w, 0, nullptr);
+        // Extra views allow comparison of several prepacked layouts in random order.
+        sets.resize(views);
+        for (U v = 0; v < views; ++v) {
+            ok(vkAllocateDescriptorSets(dev, &si, &sets[v]));
+            for (U j = 0; j < 5; j++) {
+                VkDescriptorBufferInfo bi{bufs[j == 4 ? 5 : j].id, 0, VK_WHOLE_SIZE};
+                if (j == 4) {
+                    bi.offset = offsets[v];
+                    bi.range = bytes * 64;
+                }
+                VkWriteDescriptorSet w{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
+                w.dstSet = sets[v];
+                w.dstBinding = j;
+                w.descriptorCount = 1;
+                w.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+                w.pBufferInfo = &bi;
+                vkUpdateDescriptorSets(dev, 1, &w, 0, nullptr);
+            }
         }
         VkPushConstantRange range{VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(Config)};
         VkPipelineLayoutCreateInfo lc{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
@@ -146,7 +169,7 @@ struct Device {
 
         ok(vkCreatePipelineLayout(dev, &lc, nullptr, &layout));
 
-        for (auto file : entries) {
+        for (const auto &file : entries) {
             ifstream in(string(file) + ".spv", ios::binary | ios::ate);
             test(in.good(), "Missing shader");
             size_t len = size_t(in.tellg());
@@ -161,6 +184,8 @@ struct Device {
             ok(vkCreateShaderModule(dev, &mi, nullptr, &module));
             VkComputePipelineCreateInfo pc{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
             pc.flags = VK_PIPELINE_CREATE_DISPATCH_BASE_BIT;
+            if (capture)
+                pc.flags |= VK_PIPELINE_CREATE_CAPTURE_STATISTICS_BIT_KHR;
             pc.layout = layout;
             pc.stage.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
             pc.stage.stage = VK_SHADER_STAGE_COMPUTE_BIT;
@@ -169,6 +194,8 @@ struct Device {
             VkPipeline pipeline;
             ok(vkCreateComputePipelines(dev, {}, 1, &pc, nullptr, &pipeline));
 
+            if (capture)
+                inspect(dev, pipeline, file.c_str());
             pipelines.emplace(file, pipeline);
             vkDestroyShaderModule(dev, module, nullptr);
         }
@@ -209,9 +236,10 @@ struct Device {
     }
     static constexpr U CS = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, TR = VK_PIPELINE_STAGE_TRANSFER_BIT;
 
-    void bind() {
-        Config cfg{N - 1};
-        vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0, 1, &set, 0, nullptr);
+    void bind(U v = 0, U tiles = N) {
+        Config cfg{tiles - 1};
+        vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0, 1, &sets.at(v), 0,
+                                nullptr);
         vkCmdPushConstants(cb, layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(cfg), &cfg);
     }
     void dispatch(const string &kernel, U batch = 0) {
@@ -235,9 +263,9 @@ struct Device {
                                  VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT));
         return double((ticks[1] - ticks[0]) & mask) * prop.limits.timestampPeriod / 1e3;
     }
-    void upload(U index, U destWords, const void *values, U words) {
+    void upload(U index, U destWords, const void *values, U words, U dstOffset = 0) {
         memcpy(static_cast<int *>(ptr) + destWords, values, words * 4);
-        VkBufferCopy region{destWords * 4ull, 0, 4ull * words};
+        VkBufferCopy region{destWords * 4ull, dstOffset * 4ull, 4ull * words};
         vkCmdCopyBuffer(cb, bufs[4].id, bufs[index].id, 1, &region);
     }
     void readback(U index, VkDeviceSize length) {

@@ -33,11 +33,13 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 
 **Start small.** Use the shadow test as the first workload. [Search design and controls](QUESTIONS.md#can-a-search-find-a-better-memory-layout)
 
-- [ ] Compare one, two, four and eight consecutive samples per tile. Hold logical order, comparison arithmetic and output fixed. Vary scalar versus vector loads on the same packed representation, then vary unrolling and accumulation independently. Check compiled code for variants the compiler merged.
+- [x] [Compare one, two, four and eight consecutive samples](experiments/hardware/layout-search/) with independent load width, accumulation, unrolling and selected workgroup sizes. All normalized SPIR-V hashes differed. Native instruction identity remains unknown.
+- [x] [Shift just the depth descriptor](experiments/hardware/layout-search/#change-just-the-starting-offset) by 0, 16 and 32 bytes. Rotate buffer slots, check every answer and compare with an aligned-sector model.
 - [ ] Test CPU SIMD across queries, across samples and with a switch on the unresolved mask. Test GPU workgroup size, lane assignment and optional work compaction. Charge for queue construction and restoring order.
 - [ ] Sweep alignment, padding, blocking, traversal order and precision. Keep exact integer variants separate from lossy compression and approximations with error budgets.
 - [ ] Record CPU vector instructions and spills, GPU registers and actual subgroup participation. When supported, capture cache hit rates by level, DRAM traffic, memory stalls and occupancy in separate profiler runs. Record unavailable counters explicitly.
-- [ ] Select on training fixtures. Compare the winner with the hand-tuned control and the best single fixed variant on unseen scenes and another architecture. Report search time, binary size and runtime selection cost. Retain direct fallback.
+- [x] [Select one fixed shader](experiments/hardware/layout-search/) and compare against a hand-tuned control, the best fixed choice in hindsight and direct controls on unseen fixtures. Include offline tuning time and binary size.
+- [ ] Repeat selection and alignment tests on a different GPU architecture. Include conversion and test runtime fallback decisions.
 - [ ] Extend the search to algebraic rewrites, common subexpressions, minimax fits and computation frequency. Recheck numerical error under the compiled rounding rules. Test whether a lower register count improves measured performance.
 
 ## Other workloads to test
@@ -80,3 +82,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [10 · Test analytic light controls](experiments/rendering/panel-control/) with independent seeds, biased-looking outliers rechecked, and a rectangle sweep.
 - [x] [11 · Recover moving binary signals](experiments/linear-algebra/crossing-shadows/) at equal storage budgets with unknown shifts and missing data.
 - [x] [12 · Replay measured lighting choices](experiments/scheduling/phase-budget/) under explicit assumptions about switching and an empirical error allowance.
+- [x] [13 · Search 70 shader variants](experiments/hardware/layout-search/) on a GTX 970 and test the selected layout with offsets of 0, 16 and 32 bytes.

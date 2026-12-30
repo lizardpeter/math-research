@@ -22,6 +22,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Reducing noise in partial shadows](experiments/rendering/panel-control/) | Control variates, stratification, interval proofs and exact integration | A good guessed edge halved RMS error. A reversed edge increased it. For simple projected masks the exact sweep was competitive. |
 | [Tracking moving shadows with gaps](experiments/linear-algebra/crossing-shadows/) | Equal-byte tests of quantized SVD, 2D Haar, runs, templates and estimated motion | With missing observations, fitting one moving template worked well on translating slats. It failed when blockers appeared. |
 | [Choosing when to change methods](experiments/scheduling/phase-budget/) | Dynamic programming, error allowance and peak constraints | An offline replay moved one switch earlier to reduce the worst phase. Against new timing samples the predicted deadline still failed. |
+| [Searching layouts and shader instructions](experiments/hardware/layout-search/) | 70 proof variants, held-out GPU timings, controlled buffer offsets | Eight adjacent words and four-word loads cut held-out query time by 11.6%. A 16-byte shift made the same shader 38.4% slower on random half fallback. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
@@ -42,6 +43,8 @@ python verify.py --shaders --bin /path/to/sdk/bin
 ```
 
 The runner checks numerical assertions and reports the results. It leaves the recorded observations untouched. The individual experiment pages also explain how to run just one study. The [panel grid](experiments/rendering/panel-grid-gpu/), [moving shadows](experiments/rendering/visibility-reuse-gpu/), [CPU and GPU packet](experiments/hardware/shadow-packets/), [reuse](experiments/hardware/shadow-reuse/), [motion](experiments/geometry/motion-expiry/) and [area-light](experiments/rendering/panel-control/) benchmarks have opt-in hardware runners. Run `python bench.py` inside any of those folders to inspect the recorded measurements with Python alone.
+
+The [shader search](experiments/hardware/layout-search/) has two readers. Use `python bench.py` for the search and `python offset.py` for its controlled alignment test.
 
 [Crossing shadows](experiments/linear-algebra/crossing-shadows/) includes an offline NumPy benchmark with equal byte budgets and extra observation masks.
 
