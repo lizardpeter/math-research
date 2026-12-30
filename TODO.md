@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How much structural churn can a packed entity layout tolerate before an indexed update is cheaper? [Research log](reports/2026-12-30.md)
+**Next decision.** Does packing hot light fields pay after animation, cluster construction, missing lights and per-sample accumulation? [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -59,8 +59,8 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 
 - [x] [Skinning eight characters at a time](experiments/engine/character-simd/). Compare SIMD across characters with independent skeleton traversal. Charge packing and skinning.
 - [x] [Choosing a ray order for SIMD traversal](experiments/engine/ray-order/). Measure ray sorting, traversal and restoration of pixel order.
-- [ ] Compare record and component layouts with structural changes and sparse access.
-- [ ] Test conservative mesh visibility and triangle order with depth ties and vertex reuse.
+- [x] [Entity movement and stable IDs](experiments/engine/entity-migration/). Compare record and component layouts with structural changes and sparse access.
+- [x] [Conservative visibility for mesh groups](experiments/engine/mesh-visibility/). Test conservative mesh visibility and triangle order with depth ties and vertex reuse.
 - [ ] Include cluster updates and omissions in a light record layout comparison.
 - [ ] Measure equality saturation candidates against a compiled arithmetic baseline.
 - [ ] Select a traversal with a measured working-set crossover, including decision cost.
@@ -162,3 +162,5 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [55 · Serving receivers as they arrive](experiments/hardware/receiver-arrivals/). With 350 µs gaps, waiting for four missed 150 of 200 deadlines. Immediate service missed none.
 - [x] [56 · Skinning eight characters at a time](experiments/engine/character-simd/). Batching across characters saved 58.04% with conversion and 58.72% on a new seed.
 - [x] [57 · Choosing a ray order for SIMD traversal](experiments/engine/ray-order/). On shuffled parallel rays, sorting by origin saved 63.01%. In original order it cost 17.35% more.
+- [x] [58 · Entity movement and stable IDs](experiments/engine/entity-migration/). Packed updates saved 86.45% against an active list under modest churn and cost 66.74% more with heavy churn.
+- [x] [59 · Conservative visibility for mesh groups](experiments/engine/mesh-visibility/). With grouped geometry the partial occluder saved 47.21%. Open space cost an extra 5.30%.

@@ -67,6 +67,8 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Serving receivers as they arrive](experiments/hardware/receiver-arrivals/) | Wall-clock release, staging, shared reads and scatter | With 350 µs gaps, waiting for four missed 150 of 200 deadlines. Immediate service missed none. |
 | [Skinning eight characters at a time](experiments/engine/character-simd/) | 3D hierarchy traversal, packing and two-bone skinning | Batching across characters saved 58.04% with conversion and 58.72% on a new seed. |
 | [Choosing a ray order for SIMD traversal](experiments/engine/ray-order/) | Origin, direction and joint counting sorts including scatter | On shuffled parallel rays, sorting by origin saved 63.01%. In original order it cost 17.35% more. |
+| [Entity movement and stable IDs](experiments/engine/entity-migration/) | 64-byte records, active lists, AVX2 columns and a synchronized worker | Packed updates saved 86.45% against an active list under modest churn and cost 66.74% more with heavy churn. |
+| [Conservative visibility for mesh groups](experiments/engine/mesh-visibility/) | Triangle order, vertex reuse, tiled depth and deterministic ties | With grouped geometry the partial occluder saved 47.21%. Open space cost an extra 5.30%. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

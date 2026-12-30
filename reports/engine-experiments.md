@@ -29,3 +29,15 @@ AVX2 across characters with pose conversion reduced 999.9 to 419.6 µs on 512 ma
 Including sorting and restoring IDs, origin sorting saved 63.01% on shuffled parallel rays while adding 17.35% in their original order. Direction sorting saved 80.01% from one origin. A joint key worked better on two mixed seeds. A separate integer brute-force search checked every closest hit.
 
 [Method, controls and data](../experiments/engine/ray-order/)
+
+## 58 · Entity movement and stable IDs
+
+Packing the active prefix saved 86.45% over an active list across 16 ticks at 128 pair swaps per tick. Starting from records and charging conversion still saved 70.12%. At 16,384 swaps, packing instead cost 66.74% extra. A persistent second thread lost on the tested updates including its barriers.
+
+[Method, controls and data](../experiments/engine/entity-migration/)
+
+## 59 · Conservative visibility for mesh groups
+
+An 8×8 hierarchy skipped 273 of 512 patches on Partial. It saved 47.21% with resident geometry, repeated at 46.36% on a second seed. With one hole per cell no patches passed the proof and it lost 4.37%. Dropping depth ties would have changed 54,930 primitive IDs.
+
+[Method, controls and data](../experiments/engine/mesh-visibility/)

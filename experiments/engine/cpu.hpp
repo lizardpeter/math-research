@@ -34,7 +34,13 @@ int runSuite(int argc, char **argv, vector<string> scenes, const vector<string> 
     vector<int> jobs(methods.size());
     iota(jobs.begin(), jobs.end(), 0);
     cout << setprecision(12);
-    cout << (check ? "case,method,items,max_error\n" : "case,round,method,us\n");
+    if (check) {
+        cout << "case,method,items,max_error";
+#ifdef EXTRA_FIELDS
+        cout << EXTRA_FIELDS;
+#endif
+        cout << "\n";
+    } else cout << "case,round,method,us\n";
     for (auto &s : scenes) {
         Fixture fixture(s);
         for (int r = check ? 0 : -2; r < (check ? 1 : 5); r++) {
@@ -45,8 +51,13 @@ int runSuite(int argc, char **argv, vector<string> scenes, const vector<string> 
                 fixture.run(m);
                 double us = chrono::duration<double, micro>(Tick::now() - start).count();
                 auto [items, error] = fixture.verify();
-                if (check)
-                    cout << s << "," << methods[m] << "," << items << "," << error << "\n";
+                if (check) {
+                    cout << s << "," << methods[m] << "," << items << "," << error;
+#ifdef EXTRA_FIELDS
+                    fixture.details();
+#endif
+                    cout << "\n";
+                }
                 else if (r >= 0)
                     cout << s << "," << r << "," << methods[m] << "," << us << "\n";
             }
