@@ -53,4 +53,4 @@ Index beat direct, wide and record on all five launches in these three cases. On
 
 Five launches used two warm-up and seven measured rounds with randomized case and method orders. The 17,010 GPU intervals include construction, barriers, all shader work and output restoration. Input permutation describes a supplied workload and is generated outside timing. Upload, persistent allocation and readback are also excluded. Report median of launch medians and nearest-rank p95 across 35 rounds. The [driver statistics](results/stats.csv) report 53 registers for direct, 47 for record and 56 for index, plus 14 in either placement pass. These paths change both memory traffic and generated instructions. Build and driver match the [atlas study](../depth-textures/).
 
-**Next test.** Allow duplicate and empty cells. Compare coarse counting bins with the cost of sorting and preserving the caller's order. Start from irregular coordinates and keep a direct baseline.
+**Follow-up.** [Spatial bins with duplicate and empty cells](../texture-bins/) measures two prefix scans and three ways to reserve positions. All paths return results to the original caller.

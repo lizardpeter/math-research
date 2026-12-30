@@ -50,6 +50,7 @@ The [shadow memory layout walkthrough](experiments/hardware/shadow-packets/LAYOU
 | [Depth images and comparison samplers](experiments/hardware/depth-textures/) | Overlapping footprints, exact weights, atlas clamps, min/max | Sixteen gathers saved 56.53% over 49 native samples. Reordering the same receivers made direct filtering 16.24 times slower. |
 | [Query order at two scales](experiments/hardware/texture-order/) | Controlled permutations, charged placement and result scatter | Keeping every group of 32 intact while shuffling group order caused a 4.44× slowdown at stride 32. An inverse index helped on a scrambled grid. |
 | [Grouping projected shadows](experiments/rendering/shadow-groups/) | Connected components, three-cycles and analytic solver selection | The absence of any three-cycle made a seven-triangle chain cheap. Testing that condition saved 35.95% over choosing by group size. |
+| [Spatial bins with duplicate queries](experiments/hardware/texture-bins/) | One- and two-level scans, atomic reservations and original-order writes | Near contact, 16×16 bins saved 72.18%. The same method lost to a visibility proof when most queries were easy. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

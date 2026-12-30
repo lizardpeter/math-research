@@ -1,6 +1,6 @@
 # Research backlog
 
-**Next decision.** How much does restoring spatial locality save when many receivers share cells and other cells are empty? Charge for constructing bins on the GPU and returning answers to the caller. [Research log](reports/2026-12-30.md)
+**Next decision.** What does assigning moving blockers to tiles cost when their lists are unknown? Start from unassigned geometry and compare full reconstruction with conservative updates when the base depth can also change. [Research log](reports/2026-12-30.md)
 
 Checked items link to reproducible findings. Open items are proposed tests. A negative result closes a task when the evidence and limitations are recorded. [Study template](STUDY.md) · [Research questions](QUESTIONS.md)
 
@@ -32,7 +32,7 @@ Checked items link to reproducible findings. Open items are proposed tests. A ne
 - [x] [Compare two stored directions and delayed replacement](experiments/geometry/slope-chords/). Charge reads and writes, test compact records, weighted bounds and integer thresholds.
 - [x] [Test depth textures](experiments/hardware/depth-textures/) with overlapping footprints, partial coverage, bilinear comparisons, slope bias, near and far limits, atlas borders and three filter widths in separate dispatches. Bound the entire possible final filter or evaluate the reference path.
 - [x] [Vary query order and distance](experiments/hardware/texture-order/) while holding the filter and answer distribution fixed. Separate grouping from address locality.
-- [ ] Charge for binning queries with duplicate or empty cells and restoring the original order. Compare with direct and proof-only controls.
+- [x] [Charge for binning queries](experiments/hardware/texture-bins/) with duplicate or empty cells and restoring the original order. Compare with direct and proof-only controls.
 - [ ] Compare a complete soft-shadow pass against its strongest direct implementation on held-out camera paths. Record whole-frame times, the slowest phases and any image differences. Separate results by hardware and driver.
 
 **Decision rule.** Retain an exact fast path only for regimes with zero incorrect classifications and repeatable total-time savings after setup. Flag any tail regression. If an inexpensive selector cannot reliably identify a winning regime, keep direct filtering as the default. A speedup on a prepacked buffer alone is insufficient for an engine recommendation.
@@ -129,3 +129,4 @@ Each row is a candidate for the same measurement approach. The existing shadow r
 - [x] [38 · Test filters on D32 depth textures](experiments/hardware/depth-textures/) with overlapping footprints, three radii, atlas edges, slope bias, ties and depth limits.
 - [x] [39 · Test query order at two scales](experiments/hardware/texture-order/) with paid inverse placement, record movement, proof construction and restoring output order.
 - [x] [40 · Select analytic solvers per component](experiments/rendering/shadow-groups/) including graph construction, false overlaps, mixed scenes and tests for three-cycles.
+- [x] [41 · Build spatial bins with collisions](experiments/hardware/texture-bins/) including empty bins, prefix scans, workgroup costs, single-bin pressure and the final scatter.

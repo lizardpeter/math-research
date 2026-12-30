@@ -49,6 +49,7 @@ def verify_records():
         "hardware/shadow-updates/bench.py",
         "hardware/simd-fallback/bench.py",
         "hardware/texture-order/bench.py",
+        "hardware/texture-bins/bench.py",
         "linear-algebra/crossing-shadows/bench.py",
         "linear-algebra/online-shadows/bench.py",
         "linear-algebra/piecewise-motion/bench.py",
@@ -68,7 +69,7 @@ def verify_records():
         "scheduling/probe-cost/hold.py",
     ]
     # Reject broken tables even if a particular reader uses only some columns.
-    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/stress/*.csv", "*/*/hold/*.csv", "*/*/results*.csv", "*/*/boundaries.csv", "*/*/replay.csv")
+    tables = sorted(table for pattern in ("*/*/results/*.csv", "*/*/fine/*.csv", "*/*/stress/*.csv", "*/*/hold/*.csv", "*/*/results*.csv", "*/*/boundaries.csv", "*/*/replay.csv")
                     for table in ROOT.glob(pattern))
     for table in tables:
         with table.open(encoding="utf-8", newline="") as stream:
@@ -83,12 +84,15 @@ def verify_records():
     for name in readers:
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / name)], stdout=subprocess.DEVNULL, check=True)
+    fine = ROOT / "hardware" / "texture-bins" / "bench.py"
+    print("Checking the two-level binning results", flush=True)
+    subprocess.run([sys.executable, "-B", str(fine), "--fine"], stdout=subprocess.DEVNULL, check=True)
     scheduler = ROOT / "scheduling" / "phase-budget"
     actual = subprocess.check_output([sys.executable, "-B", str(scheduler / "schedule.py")], text=True)
     expected = (scheduler / "replay.csv").read_text(encoding="utf-8")
     if actual != expected:
         raise ValueError("The scheduling replay no longer matches the timing inputs")
-    print(f"Passed {len(readers)} recorded result readers and the scheduling replay.")
+    print(f"Passed {len(readers)} recorded result readers, the additional fine binning replay and the scheduling replay.")
 
 
 def main():
