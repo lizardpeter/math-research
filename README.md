@@ -90,6 +90,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Bounding the width of a soft shadow](experiments/hardware/shadow-intervals/) | Depth intervals before blocker search and filtering | At one million queries the hybrid saved 31.16% at contact and lost 10.79% on random depth. |
 | [Searching compiled lighting shaders](experiments/hardware/kernel-search/) | 36 variants, three calibration cases and five held-out workloads | Visiting set bits saved 14.34% over the same specialized arithmetic with a fixed light scan on the held-out set. |
 | [Continuous soft shadows in perspective depth](experiments/hardware/continuous-shadows/) | Projected depth bounds, incremental updates and GPU selection | At one million contact queries a full rebuild saved 29.49%. At 131,072 queries updating one tile won and two lost. |
+| [Restoring only the last shadow footprint](experiments/hardware/atlas-restore/) | Projected spheres, depth copies and rectangle cost | On 12 fresh workloads a rule charging for both area and extra copies saved 22–87% of GPU restore and redraw time. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 
