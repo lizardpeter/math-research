@@ -61,6 +61,7 @@ def verify_records():
         "hardware/continuous-shadows/decide.py",
         "hardware/continuous-shadows/proof.py",
         "hardware/atlas-restore/bench.py",
+        "hardware/filter-groups/bench.py",
         "hardware/relative-lights/steady.py",
         "hardware/relative-lights/prefix/bench.py",
         "hardware/temporal-field/steady.py",
@@ -142,6 +143,9 @@ def verify_records():
     restore = ROOT / "hardware" / "atlas-restore" / "bench.py"
     print("Checking the partial shadow restore holdout", flush=True)
     subprocess.run([sys.executable, "-B", str(restore), "--holdout"], stdout=subprocess.DEVNULL, check=True)
+    groups = ROOT / "hardware" / "filter-groups" / "bench.py"
+    print("Checking the grouped filter controls", flush=True)
+    subprocess.run([sys.executable, "-B", str(groups), "--controls"], stdout=subprocess.DEVNULL, check=True)
     fine = ROOT / "hardware" / "texture-bins" / "bench.py"
     print("Checking the two-level binning results", flush=True)
     subprocess.run([sys.executable, "-B", str(fine), "--fine"], stdout=subprocess.DEVNULL, check=True)
@@ -151,7 +155,7 @@ def verify_records():
     if actual != expected:
         raise ValueError("The scheduling replay no longer matches the timing inputs")
     run(sys.executable, "-B", ROOT.parent / "reports" / "comparisons.py")
-    print(f"Passed {len(readers)} recorded result readers, the restore holdout, fine binning and scheduling replays.")
+    print(f"Passed {len(readers)} recorded result readers, the restore holdout, filter controls, fine binning and scheduling replays.")
 
 
 def main():
