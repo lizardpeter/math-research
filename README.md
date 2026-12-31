@@ -92,6 +92,7 @@ The [fixed-pipeline test](experiments/hardware/lane-permutation/) shows one stor
 | [Continuous soft shadows in perspective depth](experiments/hardware/continuous-shadows/) | Projected depth bounds, incremental updates and GPU selection | At one million contact queries a full rebuild saved 29.49%. At 131,072 queries updating one tile won and two lost. |
 | [Restoring only the last shadow footprint](experiments/hardware/atlas-restore/) | Projected spheres, depth copies and rectangle cost | On 12 fresh workloads a rule charging for both area and extra copies saved 22–87% of GPU restore and redraw time. |
 | [Skipping groups of shadow comparisons](experiments/hardware/filter-groups/) | Depth bounds for four eight-tap sectors | Proving sectors saved 13.39% on shuffled queries with cached bounds but cost 12.93% on the same queries in spatial order. |
+| [Scheduling continuous shadow queries on the GPU](experiments/hardware/receiver-order/) | Counting sort by light, source size and texture position | Including grouping and scatter, 32² bins cut shuffled queries from 35.16 to 3.44 ms and cost 41.19% extra on a small ordered batch. |
 
 All studies use synthetic inputs. Hardware timings measure isolated compute workloads. Full application performance remains an open question.
 

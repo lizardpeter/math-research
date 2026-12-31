@@ -203,3 +203,9 @@ The area links go to the corresponding studies. Each timing applies to its own w
 - [x] [78 · Continuous soft shadows in perspective depth](experiments/hardware/continuous-shadows/). At one million contact queries a full rebuild saved 29.49%. At 131,072 queries updating one tile won and two lost.
 - [x] [79 · Restoring only the last shadow footprint](experiments/hardware/atlas-restore/). On 12 fresh workloads a rule charging for both area and extra copies saved 22–87% of GPU restore and redraw time.
 - [x] [80 · Skipping groups of shadow comparisons](experiments/hardware/filter-groups/). Proving sectors saved 13.39% on shuffled queries with cached bounds but cost 12.93% on the same queries in spatial order.
+- [x] [81 · Scheduling continuous shadow queries on the GPU](experiments/hardware/receiver-order/). Including grouping and scatter, 32² bins cut shuffled queries from 35.16 to 3.44 ms and cost 41.19% extra on a small ordered batch.
+
+## Next measurements
+
+- [ ] 82 · Bound interpolation error for smooth lighting with curvature. Test the cost of classification and full-resolution fallback on moving silhouettes, glossy highlights and normal-map detail.
+- [ ] 83 · Search compiled shader variants for an expensive measured operation. Keep a held-out accuracy test, then compare register use, GPU time and tail cost against the direct version.

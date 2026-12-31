@@ -1,0 +1,116 @@
+pipeline,executable,statistic,value
+reduce32,0,"Register Count",17
+reduce32,0,"Binary Size",1664
+reduce32,0,"Stack Size",0
+reduce32,0,"Local Memory Size",68719476736
+reduce32,0,"Shared Memory Size",8
+reduce128,0,"Register Count",42
+reduce128,0,"Binary Size",2240
+reduce128,0,"Stack Size",0
+reduce128,0,"Local Memory Size",68719476736
+reduce128,0,"Shared Memory Size",0
+full,0,"Register Count",40
+full,0,"Binary Size",4096
+full,0,"Stack Size",1536
+full,0,"Local Memory Size",68719476736
+full,0,"Shared Memory Size",0
+hybrid,0,"Register Count",40
+hybrid,0,"Binary Size",5952
+hybrid,0,"Stack Size",1536
+hybrid,0,"Local Memory Size",68719476736
+hybrid,0,"Shared Memory Size",0
+scan,0,"Register Count",40
+scan,0,"Binary Size",5440
+scan,0,"Stack Size",0
+scan,0,"Local Memory Size",68719476736
+scan,0,"Shared Memory Size",8192
+sorted,0,"Register Count",40
+sorted,0,"Binary Size",4160
+sorted,0,"Stack Size",1536
+sorted,0,"Local Memory Size",68719476736
+sorted,0,"Shared Memory Size",0
+countlight,0,"Register Count",14
+countlight,0,"Binary Size",576
+countlight,0,"Stack Size",0
+countlight,0,"Local Memory Size",68719476736
+countlight,0,"Shared Memory Size",0
+writelight,0,"Register Count",14
+writelight,0,"Binary Size",448
+writelight,0,"Stack Size",0
+writelight,0,"Local Memory Size",68719476736
+writelight,0,"Shared Memory Size",0
+countcost,0,"Register Count",14
+countcost,0,"Binary Size",576
+countcost,0,"Stack Size",0
+countcost,0,"Local Memory Size",68719476736
+countcost,0,"Shared Memory Size",0
+writecost,0,"Register Count",14
+writecost,0,"Binary Size",448
+writecost,0,"Stack Size",0
+writecost,0,"Local Memory Size",68719476736
+writecost,0,"Shared Memory Size",0
+counttile128,0,"Register Count",14
+counttile128,0,"Binary Size",576
+counttile128,0,"Stack Size",0
+counttile128,0,"Local Memory Size",68719476736
+counttile128,0,"Shared Memory Size",0
+writetile128,0,"Register Count",14
+writetile128,0,"Binary Size",448
+writetile128,0,"Stack Size",0
+writetile128,0,"Local Memory Size",68719476736
+writetile128,0,"Shared Memory Size",0
+counttile64,0,"Register Count",14
+counttile64,0,"Binary Size",576
+counttile64,0,"Stack Size",0
+counttile64,0,"Local Memory Size",68719476736
+counttile64,0,"Shared Memory Size",0
+writetile64,0,"Register Count",14
+writetile64,0,"Binary Size",448
+writetile64,0,"Stack Size",0
+writetile64,0,"Local Memory Size",68719476736
+writetile64,0,"Shared Memory Size",0
+counttile32,0,"Register Count",14
+counttile32,0,"Binary Size",576
+counttile32,0,"Stack Size",0
+counttile32,0,"Local Memory Size",68719476736
+counttile32,0,"Shared Memory Size",0
+writetile32,0,"Register Count",14
+writetile32,0,"Binary Size",448
+writetile32,0,"Stack Size",0
+writetile32,0,"Local Memory Size",68719476736
+writetile32,0,"Shared Memory Size",0
+countjoint,0,"Register Count",14
+countjoint,0,"Binary Size",640
+countjoint,0,"Stack Size",0
+countjoint,0,"Local Memory Size",68719476736
+countjoint,0,"Shared Memory Size",0
+writejoint,0,"Register Count",14
+writejoint,0,"Binary Size",512
+writejoint,0,"Stack Size",0
+writejoint,0,"Local Memory Size",68719476736
+writejoint,0,"Shared Memory Size",0
+probe,0,"Register Count",14
+probe,0,"Binary Size",1280
+probe,0,"Stack Size",0
+probe,0,"Local Memory Size",68719476736
+probe,0,"Shared Memory Size",8
+countauto,0,"Register Count",14
+countauto,0,"Binary Size",768
+countauto,0,"Stack Size",0
+countauto,0,"Local Memory Size",68719476736
+countauto,0,"Shared Memory Size",0
+scanAuto,0,"Register Count",40
+scanAuto,0,"Binary Size",5568
+scanAuto,0,"Stack Size",0
+scanAuto,0,"Local Memory Size",68719476736
+scanAuto,0,"Shared Memory Size",8192
+writeauto,0,"Register Count",14
+writeauto,0,"Binary Size",640
+writeauto,0,"Stack Size",0
+writeauto,0,"Local Memory Size",68719476736
+writeauto,0,"Shared Memory Size",0
+sortedAuto,0,"Register Count",40
+sortedAuto,0,"Binary Size",4288
+sortedAuto,0,"Stack Size",1536
+sortedAuto,0,"Local Memory Size",68719476736
+sortedAuto,0,"Shared Memory Size",0
